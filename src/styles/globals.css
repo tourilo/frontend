@@ -7,23 +7,14 @@
 
 @theme {
   /* — Fonts — */
-  --font-sans: "Inter", "IranSans", ui-sans-serif, system-ui, sans-serif;
-
+  --font-sans: 'var(--font-iranyekanx)', "IranYekanX", ui-sans-serif, system-ui, sans-serif;
+  --font-modam:'var(--font-modam)';
+  --shadow-main-bule: '0 12px 30px 0 rgba(0, 110, 220, 0.1)';
   /* — Brand colours — */
-  --color-main-green:  #006a71;   /* bg-main-green  | text-main-green  | … */
-  --color-side-green:  #11aba9;   /* bg-side-green  | text-side-green  | … */
-  --color-main-yellow: #ffde60;   /* bg-main-yellow | text-main-yellow | … */
+  --color-main-blue:  #006EDC;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: white;
 }

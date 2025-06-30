@@ -2,7 +2,7 @@ import React from "react";
 import type {Metadata} from "next";
 import {Providers} from "@/components/Providers";
 import "../styles/globals.css"
-import {iranSans, robotoCondensed} from '@/utils/fonts';
+import {iranYekanX,modam, robotoCondensed} from '@/utils/fonts';
 
 export const metadata: Metadata = {
     title: "Tourilo",
@@ -15,7 +15,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="fa" dir="rtl" className={`${iranSans.variable} ${robotoCondensed.variable} ${iranSans.className}`}>
+        <html lang="fa" dir="rtl" className={`${iranYekanX.variable} ${robotoCondensed.variable} ${iranYekanX.className} ${modam.variable}`}>
             <body>
                 <Providers>
                     {children}

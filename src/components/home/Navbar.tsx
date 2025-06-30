@@ -1,0 +1,114 @@
+"use client"
+import React, {useState} from 'react';
+import {Button, Drawer} from 'antd';
+import Link from "next/link";
+import {AiOutlineHome, AiOutlineSearch} from "react-icons/ai";
+import {MdEmail, MdMenu, MdOutlineTextSnippet} from "react-icons/md";
+import {usePathname} from "next/navigation";
+import Image from "next/image";
+import {IoMenu} from "react-icons/io5";
+
+const Navbar: React.FC = () => {
+    const pathname = usePathname()
+    const [drawerOpen, setDrawerOpen] = useState(false);
+    const toggleDrawer = () => {
+        setDrawerOpen(!drawerOpen);
+    };
+    return (
+        <nav className="flex flex-row-reverse md:flex-row items-center justify-between bg-white shadow px-5 md:px-20 h-16">
+            <div className="logo-brand">
+                <Link href="/">
+                    <Image src="/logo.png" width="100" height="50" alt='logo'/>
+                </Link>
+            </div>
+
+            <div className="flex flex-row-reverse md:flex-row  items-center gap-10">
+                <div className="hidden md:flex gap-10 items-center text-[0.9rem]">
+                    <Link
+                        href="/"
+                        className={`flex gap-2 items-center py-2  ${pathname === '/' ? 'text-main-blue border-b border-main-blue' : 'text-black'}`}>
+                        <span>صفحه اصلی</span>
+                    </Link>
+                    <Link
+                        href="/destinations"
+                        className={`flex gap-2 items-center py-2  ${pathname === '/destinations' ? 'text-main-blue border-b border-main-blue' : 'text-black'}`}>
+                        <span>مقاصد گردشگری</span>
+                    </Link>
+                    <Link
+                        href="/contact-us"
+                        className={`flex gap-2 items-center py-2  ${pathname === '/contact-us' ? 'text-main-blue border-b border-main-blue' : 'text-black'}`}>
+                        <span>تماس با ما</span>
+                    </Link>
+                    <Link
+                        href="/about-us"
+                        className={`flex gap-2 items-center py-2  ${pathname === '/about-us' ? 'text-main-blue border-b border-main-blue' : 'text-black'}`}>
+                        <span>درباره ما</span>
+                    </Link>
+                    <Link
+                        href="/blog"
+                        className={`flex gap-2 items-center py-2  ${pathname === '/blog' ? 'text-main-blue border-b border-main-blue' : 'text-black'}`}>
+                        <span>بلاگ</span>
+                    </Link>
+                </div>
+                <div>
+                    <div>
+                        <Button type="primary">
+                            ورود و ثبت نام
+                        </Button>
+                    </div>
+                </div>
+                <div className="flex items-center block md:hidden">
+                    <button className="text-2xl" onClick={toggleDrawer}>
+                        <MdMenu />
+                    </button>
+                </div>
+            </div>
+            {/* Drawer for mobile menu */}
+            <Drawer
+                placement="right"
+                onClose={toggleDrawer}
+                open={drawerOpen}
+            >
+                <div className="mb-10">
+                    <Link href="/">
+                        <Image src="/logo.png" width="100" height="50" alt='logo'/>
+                    </Link>
+                </div>
+                <div className="flex flex-col gap-10">
+                    <Link
+                        href="/"
+                        onClick={toggleDrawer}
+                        className={`flex gap-2 items-center py-2  ${pathname === '/' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
+                        <span>صفحه اصلی</span>
+                    </Link>
+                    <Link
+                        href="/destinations"
+                        onClick={toggleDrawer}
+                        className={`flex gap-2 items-center py-2  ${pathname === '/destinations' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
+                        <span>مقاصد گردشگری</span>
+                    </Link>
+                    <Link
+                        href="/contact-us"
+                        onClick={toggleDrawer}
+                        className={`flex gap-2 items-center py-2  ${pathname === '/contact-us' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
+                        <span>تماس با ما</span>
+                    </Link>
+                    <Link
+                        href="/about-us"
+                        onClick={toggleDrawer}
+                        className={`flex gap-2 items-center py-2  ${pathname === '/about-us' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
+                        <span>درباره ما</span>
+                    </Link>
+                    <Link
+                        href="/blog"
+                        onClick={toggleDrawer}
+                        className={`flex gap-2 items-center py-2  ${pathname === '/blog' ? '!text-main-blue border-b border-main-blue' : '!text-black'}`}>
+                        <span>بلاگ</span>
+                    </Link>
+                </div>
+            </Drawer>
+        </nav>
+    );
+};
+
+export default Navbar;
