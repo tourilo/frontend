@@ -2,49 +2,76 @@
 import React from 'react';
 import {Button} from "antd";
 import Image from "next/image";
+import GalleryStrip from "@/components/home/GalleryStrip";
 
 
 const Hero: React.FC = () => {
 
     return (
-        <section className="py-10 flex justify-between">
-            <div className="flex-1">
-                <div className="w-30 p-3 flex flex-col items-center justify-center shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
-                    <span className="text-main-blue text-2xl font-[700]">+500</span>
-                    <span className="font-[700]">تور متنوع</span>
+        <section>
+            <div className="min-h-80 py-10 flex flex-col md:flex-row justify-between">
+                <div className="hidden md:block relative flex-1">
+                    <div className="absolute top-6 left-5 w-30 p-3 flex flex-col items-center justify-center shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
+                        <span className="text-main-blue text-2xl font-[700]">+500</span>
+                        <span className="font-[700]">تور متنوع</span>
+                    </div>
+                    <div className="absolute bottom-0 left-10 w-50 p-2 flex gap-2 items-center justify-center shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
+                        <Image  src="/starBlue.svg" width="17" height="20" alt="star"/>
+                        <h3 className="text-[0.9rem]">
+                            مبتنی بر <span className="bg-[linear-gradient(87.53deg,_#5701AD_10.97%,_#006EDC_51.68%)] bg-clip-text text-transparent">هوش منصوعی</span>
+                        </h3>
+                    </div>
                 </div>
-                <div className="w-50 p-2 flex flex-col items-center justify-center shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
-                    <h3 className="text-[0.9rem]">
-                        مبتنی بر <span className="bg-[linear-gradient(87.53deg,_#5701AD_10.97%,_#006EDC_51.68%)] bg-clip-text text-transparent">هوش منصوعی</span>
-                    </h3>
-                </div>
-            </div>
 
-            <div className="flex-[1.3] flex flex-col items-center gap-10">
-                <div className="">
-                    <h2 className="font-modam font-black text-3xl">
-                        هر سفر، فرصتی‌ که <span className="text-main-blue">خودت</span> رو پیدا کنی
-                        <br/>
-                        بیا تا با هم مسیرهای تازه را زندگی کنیم
-                    </h2>
+                <div className="px-4 md:flex-[1.3] flex flex-col items-center justify-between gap-7">
+                    <div className="">
+                        <h2 className="font-modam font-black text-xl sm:text-2xl lg:text-3xl leading-10 md:leading-15">
+                            هر سفر، فرصتی‌ که <span className="text-main-blue">خودت</span> رو پیدا کنی
+                            <br/>
+                            بیا تا با هم مسیرهای تازه را زندگی کنیم
+                        </h2>
+                    </div>
+                    <div className="max-w-100 gap-4 relative p-2 flex items-center justify-around shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
+                        <div className="absolute -top-4 -right-2">
+                            <Image  src="/starBlue.svg" width="20" height="20" alt="star"/>
+                        </div>
+                        <div className="absolute top-0 right-2">
+                            <Image src="/starBlue.svg" width="15" height="20" alt="star"/>
+                        </div>
+                        <h3 className="font-modam font-bold">
+                            دوست داری بدونی چه سفری مناسبته؟
+                        </h3>
+                        <Button type="primary" className="!py-5 !px-7 !font-bold">
+                            شروع کن
+                        </Button>
+                    </div>
                 </div>
-                <div className="w-100 p-2 flex items-center justify-around 	shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
-                    <h3 className="font-modam font-bold">
-                        دوست داری بدونی چه سفری مناسبته؟
-                    </h3>
-                    <Button type="primary">
-                        شروع کن
-                    </Button>
-                </div>
-            </div>
 
-            <div className="flex-1 relative">
-                <div className="gap-2 py-3 px-2 w-50 flex flex-col items-center justify-center shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
-                    <Image src="/people.png" width="80" height="10" alt="people"/>
-                    <span className="text-[0.9rem] font-[500] font-[400]">
+                <div className="mt-10 md:flex-1">
+                    <div className="block md:hidden w-50 p-1 flex gap-2 items-center justify-center shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
+                        <Image  src="/starBlue.svg" width="17" height="20" alt="star"/>
+                        <h3 className="text-[0.8rem] md:text-[0.9rem]">
+                            مبتنی بر <span className="bg-[linear-gradient(87.53deg,_#5701AD_10.97%,_#006EDC_51.68%)] bg-clip-text text-transparent">هوش منصوعی</span>
+                        </h3>
+                    </div>
+                    <div className="float-left md:float-none ml-10 mt-5 gap-2 py-1 px-1 md:py-3 md:px-2 w-50 flex flex-col items-center justify-center shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
+                        <Image src="/people.png" width="80" height="10" alt="people"/>
+                        <span className="text-[0.8rem] md:text-[0.9rem] font-[500] font-[400]">
                        بیش از ۵ هزار تجربه‌کننده
                     </span>
+                    </div>
+                    <div className="w-full relative">
+                        <div className="absolute -top-2 left-10 md:top-10 md:right-30">
+                            <Image  src="/starYellow.svg" width="25" height="20" alt="star"/>
+                        </div>
+                        <div className="absolute top-7 left-3 md:top-20 md:right-25">
+                            <Image src="/starYellow.svg" width="15" height="20" alt="star"/>
+                        </div>
+                    </div>
                 </div>
+            </div>
+            <div>
+                <GalleryStrip/>
             </div>
         </section>
     );

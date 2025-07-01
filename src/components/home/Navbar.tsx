@@ -15,7 +15,7 @@ const Navbar: React.FC = () => {
         setDrawerOpen(!drawerOpen);
     };
     return (
-        <nav className="flex flex-row-reverse md:flex-row items-center justify-between bg-white shadow px-5 md:px-20 h-16">
+        <nav className="flex flex-row-reverse md:flex-row items-center justify-between bg-white shadow px-5 lg:px-20 h-16">
             <div className="logo-brand">
                 <Link href="/">
                     <Image src="/logo.png" width="100" height="50" alt='logo'/>
