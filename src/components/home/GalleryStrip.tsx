@@ -3,21 +3,19 @@
 import Image from "next/image";
 import clsx from "clsx";
 
-/* ───────── ارتفاع ثابت برای همهٔ تصاویر ───────── */
 const CARD_HEIGHT = "h-40";
 
-/* ───────── عرض‌های متنوع (فقط کلاس w-*) ───────── */
+
 const sizes = [
-    "w-50", // 224 px
-    "w-30", // 192 px
-    "w-45", // 240 px
-    "w-70", // 176 px
-    "w-30", // 208 px
-    "w-45", // 256 px
-    "w-60", // 192 px
+    "w-50",
+    "w-30",
+    "w-45",
+    "w-70",
+    "w-30",
+    "w-45",
+    "w-60",
 ];
 
-/* ───────── مسیر و برچسب تصاویر ───────── */
 const imgs = [
     { src: "/gallery/1.jpg" },
     { src: "/gallery/2.jpg" },
@@ -28,9 +26,8 @@ const imgs = [
     { src: "/gallery/7.jpg" },
 ];
 
-/* ───────── ترتیب دو ردیف (ایندکس‌های imgs) ───────── */
-const row1Order = [4, 2, 0, 1, 2, 0, 3, 2, 4];
-const row2Order = [0, 6, 5, 4, 1, 5 ,2, 6];
+const row1Order = [4, 2, 0, 1, 2, 0, 3, 2, 4, 2, 0, 1, 2, 0, 3, 2, 4];
+const row2Order = [0, 6, 5, 4, 1, 5 ,2, 6,0, 6, 5, 4, 1, 5 ,2, 6];
 
 const OFFSETS = ["-translate-x-5", "translate-x-10"];
 export default function GalleryTwoRowsStatic() {
@@ -46,8 +43,8 @@ export default function GalleryTwoRowsStatic() {
                         )}
                     >
                         {order.map((imgIdx, colIdx) => {
-                            const { src, label } = imgs[imgIdx];
-                            const widthClass = sizes[colIdx % sizes.length]; // عرض از آرایه
+                            const { src } = imgs[imgIdx];
+                            const widthClass = sizes[colIdx % sizes.length];
                             return (
                                 <li
                                     key={colIdx}
@@ -59,7 +56,7 @@ export default function GalleryTwoRowsStatic() {
                                 >
                                     <Image
                                         src={src}
-                                        alt={label ?? `gallery-${rIdx}-${colIdx}`}
+                                        alt={`gallery-${rIdx}-${colIdx}`}
                                         fill
                                         sizes="224px"
                                         className="object-cover"

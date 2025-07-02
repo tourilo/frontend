@@ -2,11 +2,10 @@
 import React, {useState} from 'react';
 import {Button, Drawer} from 'antd';
 import Link from "next/link";
-import {AiOutlineHome, AiOutlineSearch} from "react-icons/ai";
-import {MdEmail, MdMenu, MdOutlineTextSnippet} from "react-icons/md";
+import {MdMenu} from "react-icons/md";
 import {usePathname} from "next/navigation";
 import Image from "next/image";
-import {IoMenu} from "react-icons/io5";
+
 
 const Navbar: React.FC = () => {
     const pathname = usePathname()
