@@ -23,11 +23,9 @@ apiClient.interceptors.response.use(
             return Promise.reject(err);
         }
 
-        // 401 ⇒ سعی برای رفرش
         config._retry = true;
         const store = useAuthStore.getState();
 
-        // اگر هم‌زمان چند درخواست 401 شد
         if (isRefreshing) {
             return new Promise((resolve) => {
                 queue.push((token: string) => {
@@ -49,7 +47,7 @@ apiClient.interceptors.response.use(
             return apiClient(config);
         } catch (refreshErr) {
             store.clearTokens();
-            if (typeof window !== "undefined") window.location.href = "/sign-in";
+            if (typeof window !== "undefined") window.location.href = "/auth";
             return Promise.reject(refreshErr);
         } finally {
             isRefreshing = false;

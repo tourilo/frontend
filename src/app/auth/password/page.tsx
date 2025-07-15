@@ -1,3 +1,4 @@
+// app/(auth)/password/page.tsx
 "use client";
 
 import { Button, Input } from "antd";
@@ -8,9 +9,9 @@ import { FiArrowRight } from "react-icons/fi";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { toastError } from "@/utils/toast";
+import {toastError} from "@/utils/toast";
+import {useLoginPassword, useSendOtp} from "@/hooks/users/useUser";
 
-/* ───── yup schema ───── */
 const schema = yup.object({
     password: yup
         .string()
@@ -22,7 +23,6 @@ type FormValues = yup.InferType<typeof schema>;
 export default function PasswordPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
-
     const phone = searchParams.get("phone") ?? "";
 
 
@@ -30,24 +30,34 @@ export default function PasswordPage() {
         control,
         handleSubmit,
         watch,
-        formState: { errors, isSubmitting },
+        formState: { errors },
     } = useForm<FormValues>({
         defaultValues: { password: "" },
         resolver: yupResolver(schema),
     });
 
 
-    const onSubmit = async (data: FormValues) => {
-        const res = await fetch("/api/auth/login", {
-            method: "POST",
-            body: JSON.stringify({ phone, password: data.password }),
-        }).then((r) => r.json());
+    const {
+        mutateAsync: loginPw,
+        isPending: isSubmitting,
+    } = useLoginPassword();
 
-        if (!res.success) {
+    const {
+        mutateAsync: sendOtp,
+    } = useSendOtp();
+
+
+    const onSubmit = async (data: FormValues) => {
+        try {
+            await loginPw({ username: phone, password: data.password });
+            router.push("/");
+        } catch {
             toastError("رمز عبور نادرست است.");
-            return;
         }
-        router.push("/");
+    };
+
+    const handleSendOtp = () => {
+        sendOtp({ username: phone }).catch(() => toastError("ارسال کد ناموفق بود"));
     };
 
     const passwordValue = watch("password");
@@ -78,7 +88,6 @@ export default function PasswordPage() {
                 onSubmit={handleSubmit(onSubmit)}
                 className="mt-6 w-full max-w-xs flex flex-col items-center space-y-6"
             >
-
                 <Controller
                     name="password"
                     control={control}
@@ -108,14 +117,13 @@ export default function PasswordPage() {
                     </button>
                 </div>
 
-
                 <Link
                     href={`/auth/otp?phone=${phone}&mode=login`}
+                    onClick={handleSendOtp}
                     className="text-main-blue text-xs hover:underline"
                 >
                     ورود با کد یک‌بارمصرف
                 </Link>
-
 
                 <Button
                     type="primary"
@@ -123,7 +131,8 @@ export default function PasswordPage() {
                     block
                     size="large"
                     loading={isSubmitting}
-                    disabled={!passwordValue}>
+                    disabled={!passwordValue}
+                >
                     ورود
                 </Button>
             </form>

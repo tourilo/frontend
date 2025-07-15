@@ -1,3 +1,4 @@
+// app/(auth)/set-password/page.tsx
 "use client";
 
 import { Button, Input } from "antd";
@@ -9,6 +10,8 @@ import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toastError, toastSuccess } from "@/utils/toast";
+import { useRegisterUser } from "@/hooks/users/useUser";
+
 
 const schema = yup
     .object({
@@ -22,7 +25,6 @@ const schema = yup
             .required("تأیید رمز الزامی است."),
     })
     .required();
-
 type FormValues = yup.InferType<typeof schema>;
 
 export default function SetPasswordPage() {
@@ -30,31 +32,37 @@ export default function SetPasswordPage() {
     const searchParams = useSearchParams();
     const phone = searchParams.get("phone") ?? "";
 
+
     const {
         control,
         handleSubmit,
-        formState: { errors, isSubmitting, isValid },
+        formState: { errors, isValid },
     } = useForm<FormValues>({
         mode: "onChange",
         defaultValues: { password: "", confirm: "" },
         resolver: yupResolver(schema),
     });
 
-    /* ارسال فرم */
-    const onSubmit = async (data: FormValues) => {
-        const res = await fetch("/api/auth/set-password", {
-            method: "POST",
-            body: JSON.stringify({ phone, password: data.password }),
-        }).then((r) => r.json());
 
-        if (!res.success) return toastError("خطایی رخ داد؛ دوباره تلاش کنید.");
+    const {
+        mutateAsync: registerUser,
+        isPending: isSubmitting,
+    } = useRegisterUser();
 
-        toastSuccess("ثبت‌نام با موفقیت انجام شد!");
-        router.push("/");
+
+    const onSubmit = async ({ password }: FormValues) => {
+        try {
+            await registerUser({ password });
+            toastSuccess("ثبت‌نام با موفقیت انجام شد!");
+            router.push("/");
+        } catch {
+            toastError("خطایی رخ داد؛ دوباره تلاش کنید.");
+        }
     };
 
     return (
         <div className="relative sm:border-1 sm:border-gray-400/40 rounded-2xl bg-white flex flex-col items-center justify-center sm:px-20 sm:py-22">
+
             <button
                 onClick={() => router.back()}
                 className="absolute top-4 right-4 text-gray-600 hover:text-gray-800 transition-colors"
@@ -68,12 +76,10 @@ export default function SetPasswordPage() {
                 <Image src="/logo.png" alt="Company Logo" width={150} height={150} />
             </div>
 
-
             <h4 className="mb-2 text-lg font-bold">رمز عبور جدید را تعیین کنید</h4>
             <p className="mt-2 text-main-gray text-sm">
                 برای تکمیل ثبت‌نام، یک رمز عبور حداقل ۸ کاراکتری انتخاب کنید.
             </p>
-
 
             <form
                 onSubmit={handleSubmit(onSubmit)}
@@ -115,6 +121,7 @@ export default function SetPasswordPage() {
                     <span className="text-red-500 text-xs">{errors.confirm.message}</span>
                 )}
 
+
                 <Link
                     href={`/auth/otp?phone=${phone}&mode=register`}
                     className="text-main-blue text-xs hover:underline"
@@ -122,7 +129,7 @@ export default function SetPasswordPage() {
                     برگشت به دریافت کد یک‌بارمصرف
                 </Link>
 
-                {/* دکمهٔ ثبت */}
+
                 <Button
                     type="primary"
                     htmlType="submit"

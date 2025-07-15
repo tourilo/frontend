@@ -7,6 +7,9 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { FiArrowRight } from "react-icons/fi";
 import { useRouter } from "next/navigation";
+import { useVerifyUser } from "@/hooks/users/useUser";
+import {toastError} from "@/utils/toast";
+
 
 const schema = yup.object({
     phone: yup
@@ -14,7 +17,6 @@ const schema = yup.object({
         .required("شماره موبایل الزامی است.")
         .matches(/^(\+98|0)?9\d{9}$/, "شماره موبایل معتبر نیست."),
 });
-
 type FormValues = yup.InferType<typeof schema>;
 
 export default function LoginPage() {
@@ -28,19 +30,24 @@ export default function LoginPage() {
         defaultValues: { phone: "" },
         resolver: yupResolver(schema),
     });
-
+    const verifyUser = useVerifyUser();
     const onSubmit = async (data: FormValues) => {
-        console.log("✓ دادهٔ معتبر:", data);
-        const exists = false;
-        if (exists) {
-            router.push(`/auth/password?phone=${data.phone}`);
-        } else {
-            router.push(`/auth/otp?phone=${data.phone}&mode=register`);
+        try {
+            const res = await verifyUser.mutateAsync({ username: data.phone });
+            if (res.system_user) {
+                router.push(`/auth/password?phone=${data.phone}`);
+            } else {
+                router.push(`/auth/otp?phone=${data.phone}&mode=register`);
+            }
+        } catch (err) {
+            console.log(err)
+            toastError("خطا در ارتباط با سرور. دوباره تلاش کنید.");
         }
     };
 
     return (
         <div className="relative sm:border-1 sm:border-gray-400/40 rounded-2xl bg-white flex flex-col items-center justify-center sm:px-20 sm:py-22">
+
             <button
                 onClick={() => router.back()}
                 aria-label="بازگشت"
@@ -48,6 +55,7 @@ export default function LoginPage() {
             >
                 <FiArrowRight className="text-2xl" />
             </button>
+
 
             <div className="mb-16 flex flex-col items-center">
                 <Image src="/logo.png" alt="Company Logo" width={150} height={150} />
@@ -58,6 +66,7 @@ export default function LoginPage() {
             <p className="mt-4 text-right text-main-gray text-sm">
                 خوش آمدید، لطفاً شماره موبایل خود را وارد کنید.
             </p>
+
 
             <form
                 onSubmit={handleSubmit(onSubmit)}
@@ -88,8 +97,7 @@ export default function LoginPage() {
                     htmlType="submit"
                     size="large"
                     block
-                    loading={isSubmitting}
-                >
+                    loading={isSubmitting}>
                     تأیید و ادامه
                 </Button>
             </form>

@@ -1,15 +1,18 @@
+// app/(auth)/otp/page.tsx
 "use client";
 
 import { Button, Input } from "antd";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FiArrowRight } from "react-icons/fi";
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { toastError, toastSuccess } from "@/utils/toast";
+import {useEffect, useState} from "react";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
+import { toastError, toastSuccess } from "@/utils/toast";
+import { useSendOtp, useLoginOtp } from "@/hooks/users/useUser";
+
 
 const schema = yup.object({
     code: yup
@@ -24,8 +27,17 @@ export default function OtpPage() {
     const searchParams = useSearchParams();
 
     const phone = searchParams.get("phone") ?? "";
-    const mode = searchParams.get("mode") ?? "login";
+    const mode = searchParams.get("mode") ?? "login"; // login | register
 
+    const {
+        mutateAsync: loginOtp,
+        isPending: isSubmitting,
+    } = useLoginOtp();
+
+    const {
+        mutateAsync: sendOtp,
+        isPending: isSendingOtp,
+    } = useSendOtp();
 
     const [seconds, setSeconds] = useState(120);
     useEffect(() => {
@@ -39,31 +51,34 @@ export default function OtpPage() {
         control,
         handleSubmit,
         watch,
-        formState: { errors, isSubmitting },
+        formState: { errors },
     } = useForm<FormValues>({
         defaultValues: { code: "" },
         resolver: yupResolver(schema),
     });
 
-    const handleResend = async () => {
-        setSeconds(120);
-        await fetch("/api/auth/send-otp", {
-            method: "POST",
-            body: JSON.stringify({ phone, mode }),
-        });
-        toastSuccess("کد جدید ارسال شد");
+
+    const handleResend = () => {
+        sendOtp({ username: phone })
+            .then(() => {
+                toastSuccess("کد جدید ارسال شد");
+                setSeconds(120);
+            })
+            .catch(() => toastError("ارسال مجدد ناموفق بود"));
     };
 
+
     const onSubmit = async (data: FormValues) => {
-        const res = await fetch("/api/auth/verify-otp", {
-            method: "POST",
-            body: JSON.stringify({ phone, code: data.code, mode }),
-        }).then((r) => r.json());
-
-        if (!res.success) return toastError("کد اشتباه است.");
-
-        if (res.isNewUser) router.push(`/auth/set-password?phone=${phone}`);
-        else router.push("/");
+        try {
+            await loginOtp({ username: phone, otp: data.code });
+            if (mode === "login") {
+                router.push("/");
+            } else {
+                router.push(`/auth/set-password?phone=${phone}`);
+            }
+        } catch {
+            toastError("کد اشتباه است.");
+        }
     };
 
     const codeValue = watch("code");
@@ -89,12 +104,10 @@ export default function OtpPage() {
                 کد تأیید برای شماره {phone} ارسال شد.
             </p>
 
-
             <form
                 onSubmit={handleSubmit(onSubmit)}
                 className="mt-6 w-full max-w-xs flex flex-col items-center space-y-6"
             >
-
                 <Controller
                     name="code"
                     control={control}
@@ -112,6 +125,7 @@ export default function OtpPage() {
                     <span className="text-red-500 text-xs">{errors.code.message}</span>
                 )}
 
+
                 <div className="text-xs text-center">
                     <span>شماره موبایل اشتباه است؟ </span>
                     <button
@@ -122,6 +136,7 @@ export default function OtpPage() {
                         ویرایش
                     </button>
                 </div>
+
 
                 {mode === "login" && (
                     <Link
@@ -148,11 +163,13 @@ export default function OtpPage() {
                     <button
                         type="button"
                         onClick={handleResend}
+                        disabled={isSendingOtp}
                         className="text-main-blue text-xs hover:underline"
                     >
                         ارسال مجدد کد
                     </button>
                 )}
+
 
                 <Button
                     type="primary"
