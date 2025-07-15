@@ -1,0 +1,170 @@
+"use client";
+
+import { Button, Input } from "antd";
+import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+import { FiArrowRight } from "react-icons/fi";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { toastError, toastSuccess } from "@/utils/toast";
+import { useForm, Controller } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import * as yup from "yup";
+
+const schema = yup.object({
+    code: yup
+        .string()
+        .required("کد الزامی است.")
+        .matches(/^\d{5}$/, "کد باید ۵ رقمی باشد."),
+});
+type FormValues = yup.InferType<typeof schema>;
+
+export default function OtpPage() {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+
+    const phone = searchParams.get("phone") ?? "";
+    const mode = searchParams.get("mode") ?? "login";
+
+
+    const [seconds, setSeconds] = useState(120);
+    useEffect(() => {
+        if (seconds === 0) return;
+        const t = setInterval(() => setSeconds((s) => s - 1), 1_000);
+        return () => clearInterval(t);
+    }, [seconds]);
+
+
+    const {
+        control,
+        handleSubmit,
+        watch,
+        formState: { errors, isSubmitting },
+    } = useForm<FormValues>({
+        defaultValues: { code: "" },
+        resolver: yupResolver(schema),
+    });
+
+    const handleResend = async () => {
+        setSeconds(120);
+        await fetch("/api/auth/send-otp", {
+            method: "POST",
+            body: JSON.stringify({ phone, mode }),
+        });
+        toastSuccess("کد جدید ارسال شد");
+    };
+
+    const onSubmit = async (data: FormValues) => {
+        const res = await fetch("/api/auth/verify-otp", {
+            method: "POST",
+            body: JSON.stringify({ phone, code: data.code, mode }),
+        }).then((r) => r.json());
+
+        if (!res.success) return toastError("کد اشتباه است.");
+
+        if (res.isNewUser) router.push(`/auth/set-password?phone=${phone}`);
+        else router.push("/");
+    };
+
+    const codeValue = watch("code");
+
+    return (
+        <div className="relative sm:border-1 sm:border-gray-400/40 rounded-2xl bg-white flex flex-col items-center justify-center sm:px-20 sm:py-22">
+
+            <button
+                onClick={() => router.back()}
+                className="absolute top-4 right-4 text-gray-600 hover:text-gray-800 transition-colors"
+                aria-label="بازگشت"
+            >
+                <FiArrowRight className="text-2xl" />
+            </button>
+
+
+            <div className="mb-12 flex flex-col items-center">
+                <Image src="/logo.png" alt="Company Logo" width={150} height={150} />
+            </div>
+
+            <h4 className="mb-2 text-lg font-bold">کد تأیید را وارد کنید</h4>
+            <p className="mt-2 text-main-gray text-sm">
+                کد تأیید برای شماره {phone} ارسال شد.
+            </p>
+
+
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="mt-6 w-full max-w-xs flex flex-col items-center space-y-6"
+            >
+
+                <Controller
+                    name="code"
+                    control={control}
+                    render={({ field }) => (
+                        <Input.OTP
+                            {...field}
+                            length={5}
+                            size="large"
+                            dir="ltr"
+                            status={errors.code ? "error" : undefined}
+                        />
+                    )}
+                />
+                {errors.code && (
+                    <span className="text-red-500 text-xs">{errors.code.message}</span>
+                )}
+
+                <div className="text-xs text-center">
+                    <span>شماره موبایل اشتباه است؟ </span>
+                    <button
+                        type="button"
+                        onClick={() => router.push("/auth")}
+                        className="text-main-blue hover:underline"
+                    >
+                        ویرایش
+                    </button>
+                </div>
+
+                {mode === "login" && (
+                    <Link
+                        href={`/auth/password?phone=${phone}`}
+                        className="text-main-blue text-xs hover:underline"
+                    >
+                        ورود با رمز عبور
+                    </Link>
+                )}
+
+
+                {seconds > 0 ? (
+                    <p className="text-gray-500 text-xs">
+                        {Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 }).format(
+                            Math.floor(seconds / 60)
+                        )}
+                        :
+                        {Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 }).format(
+                            seconds % 60
+                        )}{" "}
+                        مانده تا دریافت مجدد کد
+                    </p>
+                ) : (
+                    <button
+                        type="button"
+                        onClick={handleResend}
+                        className="text-main-blue text-xs hover:underline"
+                    >
+                        ارسال مجدد کد
+                    </button>
+                )}
+
+                <Button
+                    type="primary"
+                    htmlType="submit"
+                    block
+                    size="large"
+                    loading={isSubmitting}
+                    disabled={codeValue.length !== 5}
+                >
+                    تأیید
+                </Button>
+            </form>
+        </div>
+    );
+}

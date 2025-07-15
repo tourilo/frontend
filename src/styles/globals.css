@@ -13,9 +13,18 @@
   /* — Brand colours — */
   --color-main-blue:  #006EDC;
   --color-main-gray: #434343
+
 }
 
 
 body {
   background: white;
+}
+/* styles/antd-overrides.css */
+:where(.ant-form) .ant-form-item-explain,
+:where(.ant-form) .ant-form-item-extra,
+:where(.ant-form) .ant-form-item-explain-error,
+:where(.ant-form) .ant-form-item-explain-success,
+:where(.ant-form) .ant-form-item-explain-warning {
+  font-size: 0.7rem !important ;
 }

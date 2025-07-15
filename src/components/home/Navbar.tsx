@@ -3,12 +3,13 @@ import React, {useState} from 'react';
 import {Button, Drawer} from 'antd';
 import Link from "next/link";
 import {MdMenu} from "react-icons/md";
-import {usePathname} from "next/navigation";
+import {usePathname, useRouter} from "next/navigation";
 import Image from "next/image";
 
 
 const Navbar: React.FC = () => {
-    const pathname = usePathname()
+    const pathname = usePathname();
+    const router = useRouter();
     const [drawerOpen, setDrawerOpen] = useState(false);
     const toggleDrawer = () => {
         setDrawerOpen(!drawerOpen);
@@ -51,7 +52,7 @@ const Navbar: React.FC = () => {
                 </div>
                 <div>
                     <div>
-                        <Button type="primary">
+                        <Button onClick={()=>router.push("/auth")} type="primary">
                             ورود و ثبت نام
                         </Button>
                     </div>
