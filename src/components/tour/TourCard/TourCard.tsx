@@ -4,7 +4,7 @@ import { BsCalendar4 } from "react-icons/bs";
 import Image from "next/image";
 import {IoLocationOutline} from "react-icons/io5";
 
-type Tour = {
+export type Tour = {
     id: number;
     title: string;
     city: string;

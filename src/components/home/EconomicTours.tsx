@@ -1,9 +1,11 @@
-// src/components/PopularTours.tsx
+// src/components/PopularTours.tsx          (یا EconomicTours.tsx)
 "use client";
 
-import {FiArrowLeft} from "react-icons/fi";
-import TourCard from "@/components/tour/TourCard/TourCard";
+import { FiArrowLeft } from "react-icons/fi";
+import { Swiper, SwiperSlide } from "swiper/react";
+import {  Autoplay } from "swiper/modules";
 
+import TourCard from "@/components/tour/TourCard/TourCard";
 
 const tours = [
     {
@@ -54,11 +56,36 @@ const tours = [
         price: "11,498,000",
         image: "/gallery/3.jpg",
     },
+    {
+        id: 5,
+        title: "تور ساحل یاس",
+        city: "چابهار",
+        province: "سیستان",
+        start: "۱۴ خرداد",
+        end: "۱۸ خرداد",
+        rating: 4.5,
+        votes: 72,
+        price: "11,498,000",
+        image: "/gallery/3.jpg",
+    },
+    {
+        id: 6,
+        title: "تور ساحل یاس",
+        city: "چابهار",
+        province: "سیستان",
+        start: "۱۴ خرداد",
+        end: "۱۸ خرداد",
+        rating: 4.5,
+        votes: 72,
+        price: "11,498,000",
+        image: "/gallery/4.jpg",
+    },
 ];
 
 export default function EconomicTours() {
     return (
         <section className="mx-auto max-w-7xl px-4 py-10">
+            {/* هِدر */}
             <header className="mb-6 flex items-center justify-between">
                 <h2 className="font-modam text-xl font-bold sm:text-2xl">
                     سفرهای اقتصادی
@@ -66,21 +93,29 @@ export default function EconomicTours() {
 
                 <a href="#" className="flex items-center gap-1 text-main-blue hover:underline">
                     مشاهده‌ همه
-                    <FiArrowLeft className="text-lg"/>
+                    <FiArrowLeft className="text-lg" />
                 </a>
             </header>
 
-            <div
-                className="
-          grid gap-6
-          sm:grid-cols-2
-          md:grid-cols-3
-          xl:grid-cols-4"
+            {/* --- اسلایدر --- */}
+            <Swiper
+                modules={[Autoplay]}
+                autoplay={{ delay: 3000, disableOnInteraction: false }}
+                spaceBetween={24}
+                centeredSlides={false}
+                breakpoints={{
+                    0:   { slidesPerView: 1.2 },
+                    640: { slidesPerView: 2.2 },
+                    768: { slidesPerView: 3.2 },
+                    1280:{ slidesPerView: 4 },
+                }}
             >
-                {tours.map((tour) => (
-                    <TourCard key={tour.id} tour={tour}/>
+                {tours.map((t) => (
+                    <SwiperSlide key={t.id} className="h-auto">
+                        <TourCard tour={t} />
+                    </SwiperSlide>
                 ))}
-            </div>
+            </Swiper>
         </section>
     );
 }

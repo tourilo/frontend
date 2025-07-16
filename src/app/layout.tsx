@@ -4,6 +4,7 @@ import {Providers} from "@/components/Providers";
 import "../styles/globals.css"
 import {iranYekanX,modam, robotoCondensed} from '@/utils/fonts';
 
+
 export const metadata: Metadata = {
     title: "Tourilo",
     description: "Tourilo",

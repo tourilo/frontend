@@ -3,6 +3,8 @@
 
 import {FiArrowLeft} from "react-icons/fi";
 import TourCard from "@/components/tour/TourCard/TourCard";
+import { Swiper, SwiperSlide } from "swiper/react";
+import {  Autoplay } from "swiper/modules";
 
 
 const tours = [
@@ -54,6 +56,30 @@ const tours = [
         price: "11,498,000",
         image: "/gallery/3.jpg",
     },
+    {
+        id: 5,
+        title: "تور ساحل یاس",
+        city: "چابهار",
+        province: "سیستان",
+        start: "۱۴ خرداد",
+        end: "۱۸ خرداد",
+        rating: 4.5,
+        votes: 72,
+        price: "11,498,000",
+        image: "/gallery/3.jpg",
+    },
+    {
+        id: 6,
+        title: "تور ساحل یاس",
+        city: "چابهار",
+        province: "سیستان",
+        start: "۱۴ خرداد",
+        end: "۱۸ خرداد",
+        rating: 4.5,
+        votes: 72,
+        price: "11,498,000",
+        image: "/gallery/4.jpg",
+    },
 ];
 
 export default function PopularTours() {
@@ -70,17 +96,24 @@ export default function PopularTours() {
                 </a>
             </header>
 
-            <div
-                className="
-          grid gap-6
-          sm:grid-cols-2
-          md:grid-cols-3
-          xl:grid-cols-4"
+            <Swiper
+                modules={[Autoplay]}
+                autoplay={{ delay: 5000, disableOnInteraction: false }}
+                spaceBetween={24}
+                centeredSlides={false}
+                breakpoints={{
+                    0:   { slidesPerView: 1.2 },
+                    640: { slidesPerView: 2.2 },
+                    768: { slidesPerView: 3.2 },
+                    1280:{ slidesPerView: 4 },
+                }}
             >
-                {tours.map((tour) => (
-                    <TourCard key={tour.id} tour={tour}/>
+                {tours.map((t) => (
+                    <SwiperSlide key={t.id} className="h-auto">
+                        <TourCard tour={t} />
+                    </SwiperSlide>
                 ))}
-            </div>
+            </Swiper>
         </section>
     );
 }

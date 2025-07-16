@@ -5,17 +5,20 @@ import Link from "next/link";
 import {MdMenu} from "react-icons/md";
 import {usePathname, useRouter} from "next/navigation";
 import Image from "next/image";
+import {useAuthStore} from "@/store/authStore";
+import UserDropdown from "@/components/home/UserDropdown";
 
 
 const Navbar: React.FC = () => {
     const pathname = usePathname();
     const router = useRouter();
     const [drawerOpen, setDrawerOpen] = useState(false);
+    const { accessToken } = useAuthStore();
     const toggleDrawer = () => {
         setDrawerOpen(!drawerOpen);
     };
     return (
-        <nav className="flex flex-row-reverse md:flex-row items-center justify-between bg-white shadow px-5 lg:px-20 h-16">
+        <nav className="flex flex-row-reverse md:flex-row items-center justify-between px-5 lg:px-20 h-16">
             <div className="logo-brand">
                 <Link href="/">
                     <Image src="/logo.png" width="100" height="50" alt='logo'/>
@@ -52,9 +55,13 @@ const Navbar: React.FC = () => {
                 </div>
                 <div>
                     <div>
-                        <Button onClick={()=>router.push("/auth")} type="primary">
-                            ورود و ثبت نام
-                        </Button>
+                        {accessToken ? (
+                            <UserDropdown />
+                        ) : (
+                            <Button onClick={() => router.push("/auth")} type="primary">
+                                ورود و ثبت نام
+                            </Button>
+                        )}
                     </div>
                 </div>
                 <div className="flex items-center block md:hidden">
