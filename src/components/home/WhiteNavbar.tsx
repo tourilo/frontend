@@ -13,8 +13,8 @@ import UserDropdown from "@/components/home/UserDropdown";
 const links = [
     {href: "/", label: "صفحه اصلی"},
     {href: "/destinations", label: "مقاصد گردشگری"},
-    {href: "/contact-us", label: "تماس با ما"},
     {href: "/about-us", label: "درباره ما"},
+    {href: "/contact-us", label: "تماس با ما"},
     {href: "/blog", label: "بلاگ"},
 ];
 
@@ -94,16 +94,16 @@ export default function WhiteNavbar() {
                         <span>مقاصد گردشگری</span>
                     </Link>
                     <Link
-                        href="/contact-us"
-                        onClick={toggleDrawer}
-                        className={`flex gap-2 items-center py-2  ${pathname === '/contact-us' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
-                        <span>تماس با ما</span>
-                    </Link>
-                    <Link
                         href="/about-us"
                         onClick={toggleDrawer}
                         className={`flex gap-2 items-center py-2  ${pathname === '/about-us' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
                         <span>درباره ما</span>
+                    </Link>
+                    <Link
+                        href="/contact-us"
+                        onClick={toggleDrawer}
+                        className={`flex gap-2 items-center py-2  ${pathname === '/contact-us' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
+                        <span>تماس با ما</span>
                     </Link>
                     <Link
                         href="/blog"

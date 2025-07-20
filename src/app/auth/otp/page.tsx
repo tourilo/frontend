@@ -72,7 +72,7 @@ export default function OtpPage() {
         try {
             await loginOtp({ username: phone, otp: data.code });
             if (mode === "login") {
-                router.push("/");
+                router.push("/dashboard");
             } else {
                 router.push(`/auth/set-password?phone=${phone}`);
             }

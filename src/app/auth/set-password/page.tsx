@@ -54,7 +54,7 @@ export default function SetPasswordPage() {
         try {
             await registerUser({ password });
             toastSuccess("ثبت‌نام با موفقیت انجام شد!");
-            router.push("/");
+            router.push("/dashboard");
         } catch {
             toastError("خطایی رخ داد؛ دوباره تلاش کنید.");
         }

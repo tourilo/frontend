@@ -11,6 +11,7 @@ import {
 } from "react-icons/fi";
 import { TbPlaneDeparture } from "react-icons/tb";
 import { RiCustomerService2Line } from "react-icons/ri";
+import {useAuthStore} from "@/store/authStore";
 
 
 type User = { name: string; phone: string };
@@ -18,10 +19,14 @@ const user: User = { name: "نام کاربری", phone: "09123456789" };
 
 export default function UserDropdown() {
     const [open, setOpen] = useState(false);
+    const {clearTokens} = useAuthStore();
 
+    const handleLogout = () =>{
+        clearTokens()
+    }
     const overlay = (
         <div className="w-64 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
-            <div className="flex items-start justify-between">
+            <div  className="flex items-start justify-between">
                 <div className="flex items-start gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
                         {user.name.charAt(0)}
@@ -64,7 +69,8 @@ export default function UserDropdown() {
 
             {/* خروج */}
             <button
-                className="my-3 flex w-full items-center gap-3 text-sm text-red-600 hover:text-red-700">
+                onClick={handleLogout}
+                className="my-3 cursor-pointer flex w-full items-center gap-3 text-sm text-red-600 hover:text-red-700">
                 <FiLogOut size={18} className="rotate-180" />
                 خروج از حساب
             </button>

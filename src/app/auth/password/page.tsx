@@ -50,7 +50,7 @@ export default function PasswordPage() {
     const onSubmit = async (data: FormValues) => {
         try {
             await loginPw({ username: phone, password: data.password });
-            router.push("/");
+            router.push("/dashboard");
         } catch {
             toastError("رمز عبور نادرست است.");
         }

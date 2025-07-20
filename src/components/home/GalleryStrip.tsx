@@ -22,7 +22,7 @@ const imgs = [
     { src: "/gallery/3.jpg"},
     { src: "/gallery/4.jpg" },
     { src: "/gallery/5.jpg" },
-    { src: "/gallery/6.png" },
+    { src: "/gallery/6.jpg" },
     { src: "/gallery/7.jpg" },
 ];
 

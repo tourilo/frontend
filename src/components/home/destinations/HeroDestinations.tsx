@@ -1,7 +1,7 @@
 // src/components/home/destinations/HeroDestinations.tsx
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import { Input } from "antd";
 import {
     HomeOutlined,
@@ -10,8 +10,19 @@ import {
     UserOutlined,
     CompassOutlined,
 } from "@ant-design/icons";
+import type { ComponentType } from "react";
 
-const categories = [
+interface Category {
+    id: string;
+    label: string;
+    icon: ComponentType<{ className?: string }>;
+}
+interface ChipProps {
+    id: string;
+    label: string;
+    Icon: ComponentType<{ className?: string }>;
+}
+const categories : Category[]  = [
     { id: "beach",   label: "ساحل",      icon: UserOutlined },
     { id: "jungle",  label: "جنگل",      icon: CompassOutlined },
     { id: "desert",  label: "کویر",      icon: BellOutlined },
@@ -27,7 +38,7 @@ export default function HeroDestinations() {
     const [active, setActive] = useState("beach");
 
 
-    const Chip = ({ id, label, Icon }: any) => {
+    const Chip : React.FC<ChipProps> = ({ id, label, Icon }) => {
         const selected = id === active;
         return (
             <button

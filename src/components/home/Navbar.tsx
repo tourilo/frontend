@@ -38,14 +38,14 @@ const Navbar: React.FC = () => {
                         <span>مقاصد گردشگری</span>
                     </Link>
                     <Link
-                        href="/contact-us"
-                        className={`flex gap-2 items-center py-2  ${pathname === '/contact-us' ? 'text-main-blue border-b border-main-blue' : 'text-black'}`}>
-                        <span>تماس با ما</span>
-                    </Link>
-                    <Link
                         href="/about-us"
                         className={`flex gap-2 items-center py-2  ${pathname === '/about-us' ? 'text-main-blue border-b border-main-blue' : 'text-black'}`}>
                         <span>درباره ما</span>
+                    </Link>
+                    <Link
+                        href="/contact-us"
+                        className={`flex gap-2 items-center py-2  ${pathname === '/contact-us' ? 'text-main-blue border-b border-main-blue' : 'text-black'}`}>
+                        <span>تماس با ما</span>
                     </Link>
                     <Link
                         href="/blog"
@@ -70,7 +70,7 @@ const Navbar: React.FC = () => {
                     </button>
                 </div>
             </div>
-            {/* Drawer for mobile menu */}
+
             <Drawer
                 placement="right"
                 onClose={toggleDrawer}
@@ -95,16 +95,16 @@ const Navbar: React.FC = () => {
                         <span>مقاصد گردشگری</span>
                     </Link>
                     <Link
-                        href="/contact-us"
-                        onClick={toggleDrawer}
-                        className={`flex gap-2 items-center py-2  ${pathname === '/contact-us' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
-                        <span>تماس با ما</span>
-                    </Link>
-                    <Link
                         href="/about-us"
                         onClick={toggleDrawer}
                         className={`flex gap-2 items-center py-2  ${pathname === '/about-us' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
                         <span>درباره ما</span>
+                    </Link>
+                    <Link
+                        href="/contact-us"
+                        onClick={toggleDrawer}
+                        className={`flex gap-2 items-center py-2  ${pathname === '/contact-us' ? '!text-main-blue !border-b !border-main-blue' : '!text-black'}`}>
+                        <span>تماس با ما</span>
                     </Link>
                     <Link
                         href="/blog"
