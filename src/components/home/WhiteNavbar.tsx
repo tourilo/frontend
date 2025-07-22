@@ -35,7 +35,7 @@ export default function WhiteNavbar() {
         <nav className="absolute inset-x-0 top-0 z-50 h-16 px-5 lg:px-20 text-white">
             <div className="flex h-full flex-row-reverse items-center justify-between md:flex-row">
                 <Link href="/" className="flex items-center">
-                    <Image src="/logo.png" alt="logo" width={110} height={54} priority/>
+                    <Image src="/whiteLogo.svg" alt="logo" width={100} height={50} priority/>
                 </Link>
 
                 <div className="flex flex-row-reverse md:flex-row  items-center gap-10">
@@ -77,7 +77,7 @@ export default function WhiteNavbar() {
             >
                 <div className="mb-10">
                     <Link href="/">
-                        <Image src="/logo.png" width="100" height="50" alt='logo'/>
+                        <Image src="/whiteLogo.svg" width="100" height="50" alt='logo'/>
                     </Link>
                 </div>
                 <div className="flex flex-col gap-10">

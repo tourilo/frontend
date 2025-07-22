@@ -44,8 +44,8 @@ export default function HeroDestinations() {
             <button
                 onClick={() => setActive(id)}
                 className={`bg-white flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl border text-xs shadow
-          ${selected ? "border-main-blue text-main-blue" : "border-gray-200 text-gray-600"}
-          hover:border-main-blue/60 hover:text-main-blue/80 transition`}
+          ${selected ? "border-2 border-main-orange text-main-orange" : "border-gray-200 text-gray-600"}
+          hover:border-main-orange/60 hover:text-main-orange/80 transition`}
             >
                 <Icon className="text-lg" />
                 <span className="mt-1 font-bold">{label}</span>

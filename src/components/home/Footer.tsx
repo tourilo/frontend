@@ -23,7 +23,7 @@ export default function SiteFooter() {
                 <div className="space-y-4">
                     <div className="flex items-center gap-2">
                         <Image
-                            src="/logo.png"
+                            src="/logo.svg"
                             alt="لوگو"
                             width={100}
                             height={20}

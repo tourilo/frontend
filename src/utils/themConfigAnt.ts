@@ -5,7 +5,7 @@ const theme: ThemeConfig = {
     token: {
         fontFamily: `var(--font-iranyekanx), var(--font-roboto-condensed), sans-serif`,
         fontSize: 13,
-        colorPrimary: '#006EDC',
+        colorPrimary: '#273b84',
     },
     components:{
         Pagination: {

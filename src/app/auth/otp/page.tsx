@@ -95,7 +95,7 @@ export default function OtpPage() {
 
 
             <div className="mb-12 flex flex-col items-center">
-                <Image src="/logo.png" alt="Company Logo" width={150} height={150} />
+                <Image src="/logo.svg" alt="Company Logo" width={150} height={150} />
             </div>
 
             <h4 className="mb-2 text-lg font-bold">کد تأیید را وارد کنید</h4>

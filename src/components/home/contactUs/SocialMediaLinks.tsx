@@ -60,7 +60,7 @@ export default function SocialMediaLinks() {
                         href={href}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex flex-col items-center gap-3 text-main-blue hover:opacity-80"
+                        className="flex flex-col items-center gap-3 text-main-orange hover:opacity-80"
                     >
                         {icon}
                         <span className="font-bold text-gray-700">{title}</span>

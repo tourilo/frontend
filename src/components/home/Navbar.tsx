@@ -21,7 +21,7 @@ const Navbar: React.FC = () => {
         <nav className="flex flex-row-reverse md:flex-row items-center justify-between px-5 lg:px-20 h-16">
             <div className="logo-brand">
                 <Link href="/">
-                    <Image src="/logo.png" width="100" height="50" alt='logo'/>
+                    <Image src="/logo.svg" width="100" height="50" alt='logo'/>
                 </Link>
             </div>
 
@@ -78,7 +78,7 @@ const Navbar: React.FC = () => {
             >
                 <div className="mb-10">
                     <Link href="/">
-                        <Image src="/logo.png" width="100" height="50" alt='logo'/>
+                        <Image src="/logo.svg" width="100" height="50" alt='logo'/>
                     </Link>
                 </div>
                 <div className="flex flex-col gap-10">
