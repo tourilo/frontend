@@ -9,7 +9,7 @@ import { FiArrowRight } from "react-icons/fi";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { toastError, toastSuccess } from "@/utils/toast";
+import { toastSuccess } from "@/utils/toast";
 import { useRegisterUser } from "@/hooks/users/useUser";
 
 
@@ -56,7 +56,6 @@ export default function SetPasswordPage() {
             toastSuccess("ثبت‌نام با موفقیت انجام شد!");
             router.push("/dashboard");
         } catch {
-            toastError("خطایی رخ داد؛ دوباره تلاش کنید.");
         }
     };
 

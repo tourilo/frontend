@@ -1,6 +1,8 @@
+// lib/apiClient.ts
 import axios from "axios";
 import { useAuthStore } from "@/store/authStore";
 import { refreshToken as refreshTokenApi } from "@/api/users/userService";
+import {toastError} from "@/utils/toast";
 
 const apiClient = axios.create({
     baseURL: process.env.NEXT_PUBLIC_BACKEND_URL,
@@ -9,19 +11,37 @@ const apiClient = axios.create({
 let isRefreshing = false;
 let queue: Array<(token: string) => void> = [];
 
+
 apiClient.interceptors.request.use((config) => {
     const { accessToken } = useAuthStore.getState();
-    if (accessToken) config.headers.Authorization = `Bearer ${accessToken}`;
+    if (!config.headers?.Authorization && accessToken) {
+        config.headers.Authorization = `Bearer ${accessToken}`;
+    }
     return config;
 });
+
 
 apiClient.interceptors.response.use(
     (res) => res,
     async (err) => {
         const { response, config } = err;
-        if (!response || response.status !== 401 || config._retry) {
+        const status = response?.status;
+
+        if (status && status !== 401) {
+            const faMsg =
+                response?.data?.error?.fa ??
+                response?.data?.message ??
+                err.message ??
+                "خطای ناشناخته‌ای رخ داد";
+            toastError(faMsg);
             return Promise.reject(err);
         }
+
+
+        if (!response || config._retry) {
+            return Promise.reject(err);
+        }
+
 
         config._retry = true;
         const store = useAuthStore.getState();
@@ -45,10 +65,11 @@ apiClient.interceptors.response.use(
 
             config.headers.Authorization = `Bearer ${data.access_token}`;
             return apiClient(config);
-        } catch (refreshErr) {
+        } catch {
             store.clearTokens();
+            toastError("نشست به پایان رسید؛ لطفاً دوباره وارد شوید");
             if (typeof window !== "undefined") window.location.href = "/auth";
-            return Promise.reject(refreshErr);
+            return Promise.reject(err);
         } finally {
             isRefreshing = false;
         }

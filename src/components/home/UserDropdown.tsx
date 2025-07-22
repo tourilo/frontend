@@ -1,56 +1,64 @@
 "use client";
 
 import { useState } from "react";
-import {Divider, Dropdown} from "antd";
+import { Divider, Dropdown } from "antd";
 import {
+    FiBell,
     FiChevronDown,
     FiChevronUp,
     FiHeart,
-    FiBell,
     FiLogOut,
+    FiUser,
 } from "react-icons/fi";
 import { TbPlaneDeparture } from "react-icons/tb";
-import { RiCustomerService2Line } from "react-icons/ri";
-import {useAuthStore} from "@/store/authStore";
-
-
-type User = { name: string; phone: string };
-const user: User = { name: "نام کاربری", phone: "09123456789" };
+import { useLogout } from "@/hooks/users/useUser";
+import { useRouter } from "next/navigation";
+import { useAuthStore } from "@/store/authStore";
 
 export default function UserDropdown() {
     const [open, setOpen] = useState(false);
-    const {clearTokens} = useAuthStore();
+    const router = useRouter();
+    const { user } = useAuthStore();
+    const logout = useLogout();
 
-    const handleLogout = () =>{
-        clearTokens()
-    }
-    const overlay = (
+    const handleLogout = async () => {
+        try {
+            await logout.mutateAsync();
+            setOpen(false);
+            router.push("/");
+        } catch {
+        }
+    };
+
+    const displayName =
+        user?.first_name || user?.last_name
+            ? `${user?.first_name ?? ""} ${user?.last_name ?? ""}`.trim()
+            : user?.username ?? "کاربر";
+
+    const phoneOrUsername = user?.username ?? "------";
+
+    const content = (
         <div className="w-64 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
-            <div  className="flex items-start justify-between">
-                <div className="flex items-start gap-2">
+            <div className="flex items-start justify-between">
+                <div className="flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
-                        {user.name.charAt(0)}
+                        {displayName.charAt(0)}
                     </div>
                     <div>
-                        <p className="font-bold">{user.name}</p>
-                        <p className="text-xs text-gray-500 ltr:text-left">
-                            {user.phone}
-                        </p>
+                        <p className="font-bold">{displayName}</p>
+                        {(user?.first_name || user?.last_name) && (
+                            <p className="text-xs text-gray-500 ltr:text-left">{phoneOrUsername}</p>
+                        )}
                     </div>
-                </div>
-                <div>
-
                 </div>
             </div>
 
             <Divider className="my-3" />
 
-            {/* آیتم‌های منو */}
             <ul className="space-y-3 text-sm text-gray-700">
                 <li className="flex cursor-pointer items-center gap-3 hover:text-main-blue">
                     <FiHeart size={18} />
                     <span>علاقه‌مندی‌های من</span>
-
                 </li>
                 <li className="flex cursor-pointer items-center gap-3 hover:text-main-blue">
                     <FiBell size={18} />
@@ -59,18 +67,19 @@ export default function UserDropdown() {
                 <li className="flex cursor-pointer items-center gap-3 hover:text-main-blue">
                     <TbPlaneDeparture size={18} />
                     <span>تاریخچه سفر من</span>
-
                 </li>
                 <li className="flex cursor-pointer items-center gap-3 hover:text-main-blue">
-                    <RiCustomerService2Line size={18} />
-                    <span>پشتیبانی</span>
+                    <FiUser size={18} />
+                    <span>پروفایل</span>
                 </li>
             </ul>
 
-            {/* خروج */}
+
             <button
                 onClick={handleLogout}
-                className="my-3 cursor-pointer flex w-full items-center gap-3 text-sm text-red-600 hover:text-red-700">
+                disabled={logout.isPending}
+                className="my-3 flex w-full cursor-pointer items-center gap-3 text-sm text-red-600 hover:text-red-700 disabled:opacity-50"
+            >
                 <FiLogOut size={18} className="rotate-180" />
                 خروج از حساب
             </button>
@@ -81,15 +90,19 @@ export default function UserDropdown() {
         <Dropdown
             open={open}
             onOpenChange={setOpen}
-            overlay={overlay}
+            menu={{ items: [] }}
+            popupRender={() => content}
             placement="bottomLeft"
-            arrow
             trigger={["click"]}
+            arrow
         >
             <button className="flex items-center gap-2">
-                {/* آواتار کوچک */}
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-xs font-semibold text-white">{user.name.charAt(0)}</span>
-                <span className="hidden sm:inline-block text-sm font-medium">{user.name}</span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-xs font-semibold text-white">
+          {displayName.charAt(0)}
+        </span>
+                <span className="hidden text-sm font-medium sm:inline-block">
+          {displayName}
+        </span>
                 {open ? <FiChevronUp /> : <FiChevronDown />}
             </button>
         </Dropdown>

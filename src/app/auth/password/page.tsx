@@ -51,8 +51,7 @@ export default function PasswordPage() {
         try {
             await loginPw({ username: phone, password: data.password });
             router.push("/dashboard");
-        } catch {
-            toastError("رمز عبور نادرست است.");
+        } catch{
         }
     };
 

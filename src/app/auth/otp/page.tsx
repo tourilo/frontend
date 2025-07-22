@@ -13,7 +13,6 @@ import * as yup from "yup";
 import { toastError, toastSuccess } from "@/utils/toast";
 import { useSendOtp, useLoginOtp } from "@/hooks/users/useUser";
 
-
 const schema = yup.object({
     code: yup
         .string()
@@ -27,7 +26,7 @@ export default function OtpPage() {
     const searchParams = useSearchParams();
 
     const phone = searchParams.get("phone") ?? "";
-    const mode = searchParams.get("mode") ?? "login"; // login | register
+    const mode = searchParams.get("mode") ?? "login";
 
     const {
         mutateAsync: loginOtp,

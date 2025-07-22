@@ -28,3 +28,20 @@ export interface TokenPair {
     access_token: string;
     refresh_token: string;
 }
+
+export interface UserProfile {
+    age: number | null;
+    email: string | null;
+    first_name: string | null;
+    last_name: string | null;
+    id: string;
+    role: "user" | "admin" | string;
+    username: string;
+}
+
+export interface UpdateUserPayload {
+    first_name?: string | null;
+    last_name?: string | null;
+    age?: number | null;
+    email?: string | null;
+}

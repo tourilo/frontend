@@ -6,8 +6,9 @@ import type {
     SendOtpPayload,
     SendOtpResponse,
     RegisterUserPayload,
-    RegisterUserResponse,
+    RegisterUserResponse, UserProfile, UpdateUserPayload,
 } from "@/types/types";
+import {useAuthStore} from "@/store/authStore";
 
 export async function verifyUser(
     payload: VerifyUserPayload
@@ -50,5 +51,22 @@ export const refreshToken = async (refreshToken: string) => {
 };
 
 export const logoutApi = async () => {
-    await apiClient.post("/users/logout");
+    const { refreshToken } = useAuthStore.getState();
+    await apiClient.post(
+        "/users/logout",
+        null,
+        {
+            headers: { Authorization: `Bearer ${refreshToken}` },
+        }
+    );
+};
+
+export const getProfile = async (): Promise<UserProfile> => {
+    const { data } = await apiClient.get("/users/profile");
+    return data;
+};
+
+export const updateProfile = async (payload: UpdateUserPayload) => {
+    const { data } = await apiClient.put("/users/update", payload);
+    return data;
 };

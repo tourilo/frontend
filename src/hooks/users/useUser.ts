@@ -6,7 +6,7 @@ import {
     registerUser,
     loginWithPassword,
     loginWithOtp,
-    logoutApi,
+    logoutApi, getProfile, updateProfile,
 } from "@/api/users/userService";
 
 import { useAuthStore } from "@/store/authStore";
@@ -16,7 +16,7 @@ import type {
     SendOtpPayload,
     SendOtpResponse,
     RegisterUserPayload,
-    RegisterUserResponse, TokenPair,
+    RegisterUserResponse, TokenPair, UpdateUserPayload,
 } from "@/types/types";
 
 
@@ -40,23 +40,30 @@ export function useRegisterUser() {
 
 
 export function useLoginPassword() {
-    const { setTokens } = useAuthStore();
+    const { setUser ,setTokens } = useAuthStore();
 
     return useMutation<TokenPair, Error, { username: string; password: string }>({
         mutationFn: ({ username, password }) => loginWithPassword(username, password),
-        onSuccess: ({ access_token, refresh_token }) => {
+        onSuccess: async ({ access_token, refresh_token }) => {
             setTokens(access_token, refresh_token);
+            try {
+                const profile = await getProfile();
+                setUser(profile);
+            } catch{}
         },
     });
 }
 
 export function useLoginOtp() {
-    const { setTokens } = useAuthStore();
-
+    const { setTokens,setUser } = useAuthStore();
     return useMutation<TokenPair, Error, { username: string; otp: string }>({
         mutationFn: ({ username, otp }) => loginWithOtp(username, otp),
-        onSuccess: ({ access_token, refresh_token }) => {
+        onSuccess: async ({ access_token, refresh_token }) => {
             setTokens(access_token, refresh_token);
+            try {
+                const profile = await getProfile();
+                setUser(profile);
+            } catch {}
         },
     });
 }
@@ -67,5 +74,23 @@ export function useLogout() {
     return useMutation({
         mutationFn: logoutApi,
         onSettled: () => clearTokens(),
+    });
+}
+
+export function useUpdateProfile() {
+    const { setUser } = useAuthStore();
+    return useMutation<
+        { message: { en: string; fa: string } },
+        Error,
+        UpdateUserPayload
+        >({
+        mutationFn: (payload) => updateProfile(payload),
+
+        onSuccess: async () => {
+            try {
+                const profile = await getProfile();
+                setUser(profile);
+            } catch {}
+        },
     });
 }
