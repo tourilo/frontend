@@ -11,6 +11,8 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import {toastError} from "@/utils/toast";
 import {useLoginPassword, useSendOtp} from "@/hooks/users/useUser";
+import {useAuthStore} from "@/store/authStore";
+import {useEffect} from "react";
 
 const schema = yup.object({
     password: yup
@@ -24,8 +26,7 @@ export default function PasswordPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const phone = searchParams.get("phone") ?? "";
-
-
+    const {user} = useAuthStore()
     const {
         control,
         handleSubmit,
@@ -47,10 +48,23 @@ export default function PasswordPage() {
     } = useSendOtp();
 
 
+    useEffect(() => {
+        if (!user?.role) return;
+        switch (user?.role) {
+            case "admin":
+                router.replace("/dashboard/admin");
+                break;
+            case "manager":
+                router.replace("/dashboard/manager");
+                break;
+            default:
+                router.replace("/dashboard/user");
+        }
+    }, [user?.role, router]);
+
     const onSubmit = async (data: FormValues) => {
         try {
-            await loginPw({ username: phone, password: data.password });
-            router.push("/dashboard");
+            await loginPw({ username: phone, password: data.password })
         } catch{
         }
     };

@@ -7,7 +7,25 @@ import {ConfigProvider} from "antd";
 import theme from "../utils/themConfigAnt";
 import {ToastContainer} from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
+import "dayjs/locale/fa";
+import updateLocale from "dayjs/plugin/updateLocale";
+import "dayjs/locale/fa";
+import dayjs from "dayjs";
 
+dayjs.extend(updateLocale);
+
+dayjs.updateLocale("fa", {
+    months: [
+        "فروردین", "اردیبهشت", "خرداد", "تیر",
+        "مرداد", "شهریور", "مهر", "آبان",
+        "آذر", "دی", "بهمن", "اسفند",
+    ],
+    monthsShort: [
+        "فرو", "ارد", "خرد", "تیر",
+        "مرد", "شهر", "مهر", "آبا",
+        "آذر", "دی", "بهم", "اسف",
+    ],
+});
 
 const queryClient = new QueryClient({
     defaultOptions: {

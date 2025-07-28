@@ -1,48 +1,54 @@
+// src/components/mobile/BottomNav.tsx
 "use client";
 
-import { Menu } from "antd";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
-    HomeOutlined,
-    EnvironmentOutlined,
-    BellOutlined,
-    HeartOutlined,
-    UserOutlined,
-} from "@ant-design/icons";
-import { usePathname, useRouter } from "next/navigation";
-import { useAuthStore } from "@/store/authStore";
+    HiOutlineHome,
+    HiOutlineMap,
+    HiOutlineBell,
+    HiOutlineHeart,
+    HiOutlineUser,
+} from "react-icons/hi2";
+import { useAuthStore } from "@/store/authStore";           // ← فروشگاه سادهٔ ورود
 
 const items = [
-    { key: "/",            label: "خانه",         icon: <HomeOutlined /> },
-    { key: "/destinations",label: "مقاصد",       icon: <EnvironmentOutlined /> },
-    { key: "/notifications",label:"اعلانات",     icon: <BellOutlined /> },
-    { key: "/favorites",   label: "علاقه‌مندی‌ها", icon: <HeartOutlined /> },
-    { key: "/profile",     label: "پروفایل",     icon: <UserOutlined /> },
+    { href: "/",                     label: "خانه",            Icon: HiOutlineHome },
+    { href: "/destinations",         label: "مقاصد",           Icon: HiOutlineMap },
+    { href: "/dashboard/user/notifications", label: "اعلانات",     Icon: HiOutlineBell },
+    { href: "/dashboard/user/favorites",  label: "علاقه‌مندی‌ها",  Icon: HiOutlineHeart },
+    { href: "/dashboard/user",            label: "پروفایل",        Icon: HiOutlineUser },
 ];
 
 export default function BottomNav() {
+    /** اگر می‌خواهید فقط لاگین‌ها ببینند: const { accessToken } = useAuthStore(); */
+    const pathname = usePathname();
     const { accessToken } = useAuthStore();   // وضعیت لاگین
-    const pathname        = usePathname();
-    const router          = useRouter();
 
+    // اگر می‌خواهید ناشناس‌ها هم ببینند، این if را بردارید.
     if (!accessToken) return null;
 
-    const activeKey =
-        pathname === "/" ? "/" : `/${pathname.split("/")[1]}`;
-
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-50 border-t bg-white md:hidden">
-            <Menu
-                mode="horizontal"
-                selectedKeys={[activeKey]}
-                onClick={({ key }) => router.push(key as string)}
-                className="flex justify-around py-1 text-[13px] leading-tight"
-            >
-                {items.map(({ key, label, icon }) => (
-                    <Menu.Item key={key} icon={icon} className="!flex-1 !text-center">
-                        {label}
-                    </Menu.Item>
-                ))}
-            </Menu>
-        </div>
+        <nav
+            className="
+        fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md
+        border-t border-gray-200 flex justify-around md:hidden
+        pb-[env(safe-area-inset-bottom)]
+      "
+        >
+            {items.map(({ href, label, Icon }) => {
+                const active = pathname === href;
+                return (
+                    <Link
+                        key={href}
+                        href={href}
+                        className="flex flex-col items-center py-2 text-xs font-bold"
+                    >
+                        <Icon className={`h-6 w-6 ${active ? "text-main-blue" : "text-gray-500"}`} />
+                        <span className={active ? "text-main-blue" : "text-gray-500"}>{label}</span>
+                    </Link>
+                );
+            })}
+        </nav>
     );
 }

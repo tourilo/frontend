@@ -3,6 +3,7 @@ import type {Metadata} from "next";
 import {Providers} from "@/components/Providers";
 import "../styles/globals.css"
 import {iranYekanX,modam, robotoCondensed} from '@/utils/fonts';
+import BottomNav from "@/components/mobile/BottomNav";
 
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({
             <body>
                 <Providers>
                     {children}
+                    <BottomNav/>
                 </Providers>
             </body>
         </html>

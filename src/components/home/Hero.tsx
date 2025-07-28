@@ -26,7 +26,7 @@ const Hero: React.FC = () => {
                 <div className="px-4 md:flex-[1.3] flex flex-col items-center justify-between gap-7">
                     <div className="">
                         <h2 className="font-modam font-black text-xl sm:text-2xl lg:text-3xl leading-10 md:leading-15">
-                            هر سفر، فرصتی‌ که <span className="text-main-orange">خودت</span> رو پیدا کنی
+                            هر سفر، فرصتی‌ که <span className="text-main-orange bg-main-orange/15 rounded-xl px-2 border-2 border-main-orange">خودت</span> رو پیدا کنی
                             <br/>
                             بیا تا با هم مسیرهای تازه را زندگی کنیم
                         </h2>

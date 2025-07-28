@@ -6,7 +6,7 @@ import {
     registerUser,
     loginWithPassword,
     loginWithOtp,
-    logoutApi, getProfile, updateProfile,
+    logoutApi, getProfile, updateProfile, sendChangePassOtp, changePassword,
 } from "@/api/users/userService";
 
 import { useAuthStore } from "@/store/authStore";
@@ -16,8 +16,14 @@ import type {
     SendOtpPayload,
     SendOtpResponse,
     RegisterUserPayload,
-    RegisterUserResponse, TokenPair, UpdateUserPayload,
+    RegisterUserResponse,
+    TokenPair,
+    UpdateUserPayload,
+    SendChangePassOtpResponse,
+    ChangePasswordResponse,
+    ChangePasswordPayload,
 } from "@/types/types";
+
 
 
 export function useVerifyUser() {
@@ -56,6 +62,7 @@ export function useLoginPassword() {
 
 export function useLoginOtp() {
     const { setTokens,setUser } = useAuthStore();
+
     return useMutation<TokenPair, Error, { username: string; otp: string }>({
         mutationFn: ({ username, otp }) => loginWithOtp(username, otp),
         onSuccess: async ({ access_token, refresh_token }) => {
@@ -92,5 +99,18 @@ export function useUpdateProfile() {
                 setUser(profile);
             } catch {}
         },
+    });
+}
+
+export function useSendChangePassOtp() {
+    return useMutation<SendChangePassOtpResponse, Error, void>({
+        mutationFn: () => sendChangePassOtp(),
+    });
+}
+
+
+export function useChangePassword() {
+    return useMutation<ChangePasswordResponse, Error, ChangePasswordPayload>({
+        mutationFn: (payload) => changePassword(payload),
     });
 }

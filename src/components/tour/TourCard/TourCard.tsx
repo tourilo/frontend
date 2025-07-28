@@ -31,8 +31,8 @@ export default function TourCard({ tour }: { tour: Tour }) {
                 </h3>
 
                 <div className="flex justify-between text-gray-600">
-                    <span className="flex items-center gap-1" ><IoLocationOutline />{`${tour.city}، ${tour.province}`}</span>
-                    <span className="flex items-center gap-1"><BsCalendar4 className="text-[0.7rem]"/> {tour.start} تا {tour.end} </span>
+                    <span className="flex items-center gap-1" ><IoLocationOutline className="text-main-orange"/>{`${tour.city}، ${tour.province}`}</span>
+                    <span className="flex items-center gap-1"><BsCalendar4 className="text-main-orange text-[0.7rem]"/> {tour.start} تا {tour.end} </span>
                 </div>
 
                 <div className="flex items-center justify-between pt-2 text-xs text-gray-500">

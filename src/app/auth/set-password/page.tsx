@@ -11,6 +11,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toastSuccess } from "@/utils/toast";
 import { useRegisterUser } from "@/hooks/users/useUser";
+import {useAuthStore} from "@/store/authStore";
 
 
 const schema = yup
@@ -31,7 +32,7 @@ export default function SetPasswordPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const phone = searchParams.get("phone") ?? "";
-
+    const {user} = useAuthStore();
 
     const {
         control,
@@ -49,12 +50,20 @@ export default function SetPasswordPage() {
         isPending: isSubmitting,
     } = useRegisterUser();
 
-
     const onSubmit = async ({ password }: FormValues) => {
         try {
             await registerUser({ password });
             toastSuccess("ثبت‌نام با موفقیت انجام شد!");
-            router.push("/dashboard");
+            switch (user?.role) {
+                case "admin":
+                    router.replace("/dashboard/admin");
+                    break;
+                case "manager":
+                    router.replace("/dashboard/manager");
+                    break;
+                default:
+                    router.replace("/dashboard/user");
+            }
         } catch {
         }
     };

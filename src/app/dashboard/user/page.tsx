@@ -1,5 +1,5 @@
-// src/app/(dashboard)/dashboard/page.tsx
-import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
+// src/app/(dashboard)/dashboard/user/page.tsx
+import DashboardSidebar from "@/components/dashboard/user/DashboardSidebar";
 
 
 export default function DashboardHome() {

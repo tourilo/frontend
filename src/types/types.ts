@@ -35,13 +35,28 @@ export interface UserProfile {
     first_name: string | null;
     last_name: string | null;
     id: string;
-    role: "user" | "admin" | string;
+    birthday:string | null;
+    role: "user" | "admin" | "manager" | string;
     username: string;
 }
 
 export interface UpdateUserPayload {
     first_name?: string | null;
     last_name?: string | null;
-    age?: number | null;
+    gender?: number | null;
+    birthday?:string | null;
     email?: string | null;
 }
+
+export interface GenericMessage {
+    message: { en: string; fa: string };
+}
+
+export type SendChangePassOtpResponse = GenericMessage;
+
+export interface ChangePasswordPayload {
+    otp: string;
+    new_password: string;
+}
+
+export type ChangePasswordResponse = GenericMessage;

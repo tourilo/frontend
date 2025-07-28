@@ -6,7 +6,12 @@ import type {
     SendOtpPayload,
     SendOtpResponse,
     RegisterUserPayload,
-    RegisterUserResponse, UserProfile, UpdateUserPayload,
+    RegisterUserResponse,
+    UserProfile,
+    UpdateUserPayload,
+    SendChangePassOtpResponse,
+    ChangePasswordResponse,
+    ChangePasswordPayload,
 } from "@/types/types";
 import {useAuthStore} from "@/store/authStore";
 
@@ -68,5 +73,17 @@ export const getProfile = async (): Promise<UserProfile> => {
 
 export const updateProfile = async (payload: UpdateUserPayload) => {
     const { data } = await apiClient.put("/users/update", payload);
+    return data;
+};
+
+export const sendChangePassOtp = async (): Promise<SendChangePassOtpResponse> => {
+    const { data } = await apiClient.post("/users/change-password/send-otp");
+    return data;
+};
+
+export const changePassword = async (
+    payload: ChangePasswordPayload
+): Promise<ChangePasswordResponse> => {
+    const { data } = await apiClient.post("/users/change-password/new-password", payload);
     return data;
 };

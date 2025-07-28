@@ -1,4 +1,4 @@
-// src/components/dashboard/DashboardSidebar.tsx
+// src/components/dashboard/user/userSidebar.tsx
 "use client";
 
 import Link from "next/link";
@@ -7,12 +7,14 @@ import {FiBell, FiHeart, FiLogOut,FiUser} from "react-icons/fi";
 import {useLogout} from "@/hooks/users/useUser";
 import {useAuthStore} from "@/store/authStore";
 import {TbPlaneDeparture} from "react-icons/tb";
+import {IoChevronBackOutline} from "react-icons/io5";
+import {Divider} from "antd";
 
 const menu = [
-    {href: "/dashboard/favorites", label: "علاقه‌مندی‌های من", icon: FiHeart},
-    {href: "/dashboard/notifications", label: "اعلانات", icon: FiBell},
-    {href: "/dashboard/history", label: "تاریخچه سفر من", icon: TbPlaneDeparture},
-    {href: "/dashboard/profile", label: "پروفايل", icon: FiUser},
+    {href: "/dashboard/user/favorites", label: "علاقه‌مندی‌های من", icon: FiHeart},
+    {href: "/dashboard/user/notifications", label: "اعلانات", icon: FiBell},
+    {href: "/dashboard/user/history", label: "تاریخچه سفر من", icon: TbPlaneDeparture},
+    {href: "/dashboard/user/profile", label: "پروفايل", icon: FiUser},
 ];
 
 export default function DashboardSidebar() {
@@ -34,8 +36,8 @@ export default function DashboardSidebar() {
 
     return (
         <aside className="w-full md:w-80 shrink-0 md:rounded-2xl md:border border-gray-200 bg-white p-6 md:shadow-sm">
-            <Link href="/dashboard/profile">
-                <div className="mb-8 flex items-center gap-3">
+            <Link href="/dashboard/user/profile" className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
                     <div
                         className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
                         {displayName.charAt(0)}
@@ -46,9 +48,11 @@ export default function DashboardSidebar() {
                             <div className="text-gray-500 ltr:text-left">{phoneOrUsername}</div>)}
                     </div>
                 </div>
-
+                <div className="mt-2">
+                    <IoChevronBackOutline className='text-main-blue text-xl'/>
+                </div>
             </Link>
-
+            <Divider className="!my-4"/>
             <nav className="space-y-5 text-sm font-medium text-gray-700">
                 {menu.map(({href, label, icon: Icon}) => (
                     <Link

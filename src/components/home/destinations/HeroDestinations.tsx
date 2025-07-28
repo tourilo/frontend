@@ -3,14 +3,12 @@
 
 import React, { useState } from "react";
 import { Input } from "antd";
-import {
-    HomeOutlined,
-    EnvironmentOutlined,
-    BellOutlined,
-    UserOutlined,
-    CompassOutlined,
-} from "@ant-design/icons";
 import type { ComponentType } from "react";
+import {TbBeach} from "react-icons/tb";
+import {MdOutlineForest} from "react-icons/md";
+import {FiSun} from "react-icons/fi";
+import {PiAirplaneTilt, PiCity, PiMosque, PiMountains} from "react-icons/pi";
+import {GiVikingLonghouse} from "react-icons/gi";
 
 interface Category {
     id: string;
@@ -23,15 +21,15 @@ interface ChipProps {
     Icon: ComponentType<{ className?: string }>;
 }
 const categories : Category[]  = [
-    { id: "beach",   label: "ساحل",      icon: UserOutlined },
-    { id: "jungle",  label: "جنگل",      icon: CompassOutlined },
-    { id: "desert",  label: "کویر",      icon: BellOutlined },
-    { id: "city",    label: "شهری",      icon: HomeOutlined },
+    { id: "beach",   label: "ساحل",      icon: TbBeach },
+    { id: "jungle",  label: "جنگل",      icon: MdOutlineForest },
+    { id: "desert",  label: "کویر",      icon: FiSun  },
+    { id: "city",    label: "شهری",      icon: PiCity },
 
-    { id: "foreign", label: "خارجی",     icon: EnvironmentOutlined },
-    { id: "relig",   label: "مذهبی",     icon: BellOutlined },
-    { id: "mount",   label: "کوهستانی",  icon: CompassOutlined },
-    { id: "history", label: "تاریخی",    icon: UserOutlined },
+    { id: "foreign", label: "خارجی",     icon: PiAirplaneTilt },
+    { id: "relig",   label: "مذهبی",     icon: PiMosque  },
+    { id: "mount",   label: "کوهستانی",  icon: PiMountains  },
+    { id: "history", label: "تاریخی",    icon: GiVikingLonghouse  },
 ];
 
 export default function HeroDestinations() {
@@ -47,7 +45,7 @@ export default function HeroDestinations() {
           ${selected ? "border-2 border-main-orange text-main-orange" : "border-gray-200 text-gray-600"}
           hover:border-main-orange/60 hover:text-main-orange/80 transition`}
             >
-                <Icon className="text-lg" />
+                <Icon className="text-[1.4rem]" />
                 <span className="mt-1 font-bold">{label}</span>
             </button>
         );

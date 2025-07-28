@@ -12,6 +12,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toastError, toastSuccess } from "@/utils/toast";
 import { useSendOtp, useLoginOtp } from "@/hooks/users/useUser";
+import {useAuthStore} from "@/store/authStore";
 
 const schema = yup.object({
     code: yup
@@ -25,6 +26,8 @@ export default function OtpPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
 
+    const {user} = useAuthStore();
+    const [hasLoggedIn, setHasLoggedIn] = useState(false);
     const phone = searchParams.get("phone") ?? "";
     const mode = searchParams.get("mode") ?? "login";
 
@@ -56,7 +59,6 @@ export default function OtpPage() {
         resolver: yupResolver(schema),
     });
 
-
     const handleResend = () => {
         sendOtp({ username: phone })
             .then(() => {
@@ -70,15 +72,30 @@ export default function OtpPage() {
     const onSubmit = async (data: FormValues) => {
         try {
             await loginOtp({ username: phone, otp: data.code });
-            if (mode === "login") {
-                router.push("/dashboard");
-            } else {
-                router.push(`/auth/set-password?phone=${phone}`);
-            }
+            setHasLoggedIn(true);
         } catch {
-            toastError("کد اشتباه است.");
         }
     };
+
+    useEffect(() => {
+        if (!hasLoggedIn) return;
+        if (!user?.role)   return;
+
+        if (mode === "login") {
+            switch (user.role) {
+                case "admin":
+                    router.replace("/dashboard/admin");
+                    break;
+                case "manager":
+                    router.replace("/dashboard/manager");
+                    break;
+                default:
+                    router.replace("/dashboard/user");
+            }
+        } else {
+            router.push(`/auth/set-password?phone=${phone}`);
+        }
+    }, [hasLoggedIn, user?.role, mode, phone, router]);
 
     const codeValue = watch("code");
 
