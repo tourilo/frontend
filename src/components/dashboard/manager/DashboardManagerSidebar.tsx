@@ -18,7 +18,7 @@ const menu = [
     { href: "/dashboard/manager/questions",      label: "سؤالات",   icon: HiOutlineQuestionMarkCircle },
     { href: "/dashboard/manager/admins",         label: "مدیریت ادمین‌ها",   icon: HiOutlineUserPlus },
     { href: "/dashboard/manager/gpt",            label: "ویرایش پرامپ GPT",  icon: SiOpenai },
-    { href: "/dashboard/manager/pages",          label: "ویرایش متن صفحات",  icon: FiEdit2 },
+    { href: "/dashboard/manager/edit-text-pages",          label: "ویرایش متن صفحات",  icon: FiEdit2 },
     { href: "/dashboard/manager/notifications",  label: "اعلانات",          icon: FiBell },
 ];
 

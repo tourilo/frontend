@@ -50,3 +50,11 @@ body {
     overflow-y: auto;
   }
 }
+
+
+
+
+/* مثال واکنشی (mobile / desktop) */
+@media (max-width: 768px){
+  body:not(.gf-chat-open) #goftino_w{bottom:60px!important;}
+}
