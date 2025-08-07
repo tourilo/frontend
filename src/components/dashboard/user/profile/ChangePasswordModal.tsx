@@ -90,7 +90,7 @@ export default function ChangePasswordModal({ open, onClose }: Props) {
             centered
             title="ویرایش کلمه عبور"
             className="change-pass-modal"
-            destroyOnClose
+            destroyOnHidden
         >
             <Form layout="vertical" onFinish={handleSubmit(onSubmit)}>
                 <div className="flex flex-col md:flex-row items-center gap-3">

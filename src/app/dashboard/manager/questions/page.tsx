@@ -16,8 +16,9 @@ import {
 } from "@ant-design/icons";
 import { FiEdit2 } from "react-icons/fi";
 import { twMerge } from "tailwind-merge";
+import QuestionModal from "@/components/dashboard/manager/questions/QuestionModal";
 
-type QuestionType =
+export type QuestionType =
     | "numeric"
     | "single_choice"
     | "multiple_choice"
@@ -41,7 +42,7 @@ const kindLabel: Record<QuestionType, string> = {
     date:            "پاسخ تاریخ",
 };
 
-/* دادهٔ فیکِ نمونه */
+
 const mock: Question[] = [
     {
         id: 1,
@@ -67,17 +68,14 @@ const mock: Question[] = [
     },
 ];
 
-/* ------------------------------------------------------------------ */
-/* 2. کامپوننت صفحه                                                   */
-/* ------------------------------------------------------------------ */
+
 export default function QuestionsPage() {
-    /* state جست‌وجو، فیلتر و صفحه‌بندی */
+
     const [query, setQuery]   = useState("");
     const [kind, setKind]     = useState<QuestionType | "all">("all");
     const [page, setPage]     = useState(1);
     const pageSize = 4;
 
-    /* فیلتر هوشمند */
     const filtered = useMemo(() => {
         const q = query.trim();
         return mock.filter((item) => {
@@ -88,135 +86,134 @@ export default function QuestionsPage() {
         });
     }, [query, kind]);
 
-    /* صفحه‌بندی */
+    const [openModalAddQuestionModal, setOpenAddQuestionModal] = useState(false);
+
     const paged = filtered.slice((page - 1) * pageSize, page * pageSize);
 
     return (
-        <section className="space-y-6">
-            <div className="w-full flex justify-between flex-row ">
-                <h1 className="text-lg font-bold">سؤالات</h1>
-                <div>
-                    <Button
-                        type="primary"
-                        icon={<PlusOutlined />}
-                        className="sm:ml-auto"
-                        onClick={() => {/* TODO: open create modal */}}
-                    >
-                        ایجاد سوال جدید
-                    </Button>
-                </div>
-            </div>
-            <div className="flex justify-between flex-col gap-4 sm:flex-row">
-                <Input.Search
-                    placeholder="جست و جو سوالات"
-                    allowClear
-                    onSearch={(v) => {
-                        setQuery(v);
-                        setPage(1);
-                    }}
-                    className="sm:max-w-sm"
-                />
-
-                <Select
-                    value={kind}
-                    onChange={(v) => {
-                        setKind(v as QuestionType | "all");
-                        setPage(1);
-                    }}
-                    options={[
-                        { value: "all", label: "تمام سوالات" },
-                        ...(
-                            [
-                                "single_choice",
-                                "multiple_choice",
-                                "numeric",
-                                "range",
-                                "string",
-                                "date",
-                            ] as QuestionType[]
-                        ).map((k) => ({ value: k, label: kindLabel[k] })),
-                    ]}
-                    className="sm:w-56"
-                />
-
-
-            </div>
-
-            {/* لیست یا EmptyView */}
-            {filtered.length === 0 ? (
-                <Empty
-                    description={
-                        <div className="space-y-2">
-                            <QuestionCircleOutlined className="text-4xl text-gray-400" />
-                            <div className="font-bold">هیچ سوالی وجود ندارد</div>
-                        </div>
-                    }
-                />
-            ) : (
-                <>
-                    {/* گرید ریسپانسیو */}
-                    <div
-                        className="
-              grid gap-6
-              grid-cols-1
-              sm:grid-cols-2
-              lg:grid-cols-3
-            "
-                    >
-                        {paged.map((q, idx) => (
-                            <Card
-                                key={q.id}
-                                bodyStyle={{ padding: "1rem" }}
-                                className="rounded-2xl border-gray-200 shadow-sm"
-                                title={
-                                    <div className="flex items-center justify-between"><span className="text-main-blue font-bold">{`سوال ${((page - 1) * pageSize + idx + 1).toLocaleString("fa-IR")}`}</span>
-                                        <Button
-                                            type="text"
-                                            size="small"
-                                            icon={<FiEdit2 className="!text-main-blue" />}
-                                            onClick={() => {/* TODO : edit handler */}}
-                                        />
-                                    </div>
-                                }>
-                                <div className="mb-2 text-sm font-bold">{kindLabel[q.question_type]}</div>
-                                <p className="mb-4 text-gray-700">{q.question_title}</p>
-
-                                {["single_choice", "multiple_choice"].includes(q.question_type) && q.options && (
-                                    <div className="space-y-2 text-sm">
-                                        {q.options.map((opt, i) => (
-                                            <div
-                                                key={i}
-                                                className={twMerge(
-                                                    "rounded-lg border px-3 py-1",
-                                                    q.question_type === "single_choice"
-                                                        ? "border-gray-300"
-                                                        : "border-dashed border-gray-300"
-                                                )}
-                                            >
-                                                {opt}
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
-                                {["numeric", "range", "string", "date"].includes(q.question_type) && (
-                                    <Tag>{kindLabel[q.question_type as QuestionType]}</Tag>
-                                )}
-                            </Card>
-                        ))}
+        <>
+            <section className="space-y-6">
+                <div className="w-full flex justify-between flex-row ">
+                    <h1 className="text-lg font-bold">سؤالات</h1>
+                    <div>
+                        <Button
+                            type="primary"
+                            icon={<PlusOutlined />}
+                            className="sm:ml-auto"
+                            onClick={() => {setOpenAddQuestionModal(true)}}
+                        >
+                            ایجاد سوال جدید
+                        </Button>
                     </div>
+                </div>
+                <div className="flex justify-between flex-col gap-4 sm:flex-row">
+                    <Input.Search
+                        placeholder="جست و جو سوالات"
+                        allowClear
+                        onSearch={(v) => {
+                            setQuery(v);
+                            setPage(1);
+                        }}
+                        className="sm:max-w-sm"
+                    />
 
-                    {/* pagination */}
-                    {filtered.length > pageSize && (
-                        <Pagination
-                            current={page}
-                            pageSize={pageSize}
-                            total={filtered.length}
-                            onChange={(p) => setPage(p)}
-                            className="text-center pt-6"
-                        />
-                    )}
-                </>
-            )}
-        </section>
+                    <Select
+                        value={kind}
+                        onChange={(v) => {
+                            setKind(v as QuestionType | "all");
+                            setPage(1);
+                        }}
+                        options={[
+                            { value: "all", label: "تمام سوالات" },
+                            ...(
+                                [
+                                    "single_choice",
+                                    "multiple_choice",
+                                    "numeric",
+                                    "range",
+                                    "string",
+                                    "date",
+                                ] as QuestionType[]
+                            ).map((k) => ({ value: k, label: kindLabel[k] })),
+                        ]}
+                        className="sm:w-56"
+                    />
+                </div>
+
+                {filtered.length === 0 ? (
+                    <Empty
+                        description={
+                            <div className="space-y-2">
+                                <QuestionCircleOutlined className="text-4xl text-gray-400" />
+                                <div className="font-bold">هیچ سوالی وجود ندارد</div>
+                            </div>
+                        }
+                    />
+                ) : (
+                    <>
+
+                        <div
+                            className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                        >
+                            {paged.map((q, idx) => (
+                                <Card
+                                    key={q.id}
+                                    bodyStyle={{ padding: "1rem" }}
+                                    className="rounded-2xl border-gray-200 shadow-sm"
+                                    title={
+                                        <div className="flex items-center justify-between"><span className="text-main-blue font-bold">{`سوال ${((page - 1) * pageSize + idx + 1).toLocaleString("fa-IR")}`}</span>
+                                            <Button
+                                                type="text"
+                                                size="small"
+                                                icon={<FiEdit2 className="!text-main-blue" />}
+                                                onClick={() => {/* TODO : edit handler */}}
+                                            />
+                                        </div>
+                                    }>
+                                    <div className="mb-2 text-sm font-bold">{kindLabel[q.question_type]}</div>
+                                    <p className="mb-4 text-gray-700">{q.question_title}</p>
+
+                                    {["single_choice", "multiple_choice"].includes(q.question_type) && q.options && (
+                                        <div className="space-y-2 text-sm">
+                                            {q.options.map((opt, i) => (
+                                                <div
+                                                    key={i}
+                                                    className={twMerge(
+                                                        "rounded-lg border px-3 py-1",
+                                                        q.question_type === "single_choice"
+                                                            ? "border-gray-300"
+                                                            : "border-dashed border-gray-300"
+                                                    )}
+                                                >
+                                                    {opt}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                    {["numeric", "range", "string", "date"].includes(q.question_type) && (
+                                        <Tag>{kindLabel[q.question_type as QuestionType]}</Tag>
+                                    )}
+                                </Card>
+                            ))}
+                        </div>
+
+                        {filtered.length > pageSize && (
+                            <Pagination
+                                current={page}
+                                pageSize={pageSize}
+                                total={filtered.length}
+                                onChange={(p) => setPage(p)}
+                                className="text-center pt-6"
+                            />
+                        )}
+                    </>
+                )}
+            </section>
+            <QuestionModal
+                open={openModalAddQuestionModal}
+                onClose={() => setOpenAddQuestionModal(false)}
+                initialData={null}
+            />
+        </>
     );
 }
