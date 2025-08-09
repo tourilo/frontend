@@ -4,7 +4,7 @@ import {
     getQuestions,
     getQuestion,
     updateQuestion,
-    getQuestionTypes, GetQuestionsParams,
+    getQuestionTypes, GetQuestionsParams,deleteQuestion
 } from "@/api/questions/questionService";
 
 import {
@@ -41,12 +41,15 @@ export function useQuestion(id: string) {
     });
 }
 
-export function useUpdateQuestion(id: string) {
+export function useUpdateQuestion() {
     const qc = useQueryClient();
-
-    return useMutation<Question, Error, UpdateQuestionPayload>({
-        mutationFn: (payload) => updateQuestion(id, payload),
-        onSuccess: () => {
+    return useMutation<
+        Question,
+        Error,
+        { id: string } & UpdateQuestionPayload
+        >({
+        mutationFn: ({ id, ...payload }) => updateQuestion(id, payload),
+        onSuccess: (_, { id }) => {
             qc.invalidateQueries({ queryKey: ["question", id] });
             qc.invalidateQueries({ queryKey: ["questions"] });
         },
@@ -58,5 +61,16 @@ export function useQuestionTypes() {
         queryKey: ["question-types"],
         queryFn: getQuestionTypes,
         staleTime: 24 * 60 * 60 * 1000,
+    });
+}
+
+export function useDeleteQuestion() {
+    const qc = useQueryClient();
+
+    return useMutation<void, Error, string>({
+        mutationFn:(id)=> deleteQuestion(id),
+        onSuccess: () => {
+            qc.invalidateQueries({ queryKey: ["questions"] });
+        },
     });
 }

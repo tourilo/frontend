@@ -17,7 +17,7 @@ import { useAuthStore } from "@/store/authStore";
 import {IoChevronBackOutline} from "react-icons/io5";
 import Link from "next/link";
 
-export default function UserDropdown() {
+export default function ManagerDropdown() {
     const [open, setOpen] = useState(false);
     const router = useRouter();
     const { user } = useAuthStore();
@@ -35,13 +35,13 @@ export default function UserDropdown() {
     const displayName =
         user?.first_name || user?.last_name
             ? `${user?.first_name ?? ""} ${user?.last_name ?? ""}`.trim()
-            : user?.username ?? "کاربر";
+            : user?.username ?? "مدیر";
 
     const phoneOrUsername = user?.username ?? "------";
 
     const content = (
         <div className="w-64 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
-            <Link href="/dashboard/user/profile" className="hover:bg-gray-400 flex items-start justify-between">
+            <Link href="/dashboard/admin/profile" className="hover:bg-gray-400 flex items-start justify-between">
                 <div className="flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
                         {displayName.charAt(0)}
@@ -61,21 +61,21 @@ export default function UserDropdown() {
             <Divider className="my-3" />
 
             <div className="space-y-3 text-sm ">
-                <Link href={"/dashboard/user/favorites"} className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
+                <Link href={"/dashboard/admin/questionnaires"} className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
                     <FiHeart size={18} />
-                    <span>علاقه‌مندی‌های من</span>
+                    <span>پرسشنامه‌ها</span>
                 </Link>
-                <Link href={"/dashboard/user/notifications"} className="flex  !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
+                <Link href={"/dashboard/admin/questions"} className="flex  !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
                     <FiBell size={18} />
-                    <span>اعلانات</span>
+                    <span>سؤالات</span>
                 </Link>
-                <Link href={"/dashboard/user/history"} className="flex  !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
+                <Link href={"/dashboard/admin/gpt"} className="flex  !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
                     <TbPlaneDeparture size={18} />
-                    <span>تاریخچه سفر من</span>
+                    <span>مدیریت GPT</span>
                 </Link>
-                <Link href={"/dashboard/user/profile"} className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
+                <Link href={"/dashboard/admin/notifications"} className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
                     <FiUser size={18} />
-                    <span>پروفایل</span>
+                    <span>اعلانات</span>
                 </Link>
             </div>
 

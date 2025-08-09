@@ -8,7 +8,7 @@ import {MdMenu} from "react-icons/md";
 import {usePathname, useRouter} from "next/navigation";
 import Image from "next/image";
 import {useAuthStore} from "@/store/authStore";
-import UserDropdown from "@/components/home/UserDropdown";
+import UserDropdown from "@/components/dashboard/user/UserDropdown";
 
 const links = [
     {href: "/", label: "صفحه اصلی"},

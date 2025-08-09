@@ -6,14 +6,16 @@ import {MdMenu} from "react-icons/md";
 import {usePathname, useRouter} from "next/navigation";
 import Image from "next/image";
 import {useAuthStore} from "@/store/authStore";
-import UserDropdown from "@/components/home/UserDropdown";
+import UserDropdown from "@/components/dashboard/user/UserDropdown";
+import ManagerDropdown from "@/components/dashboard/manager/ManagerDropdown";
+import AdminDropdown from "@/components/dashboard/admin/AdminDropdown";
 
 
 const Navbar: React.FC = () => {
     const pathname = usePathname();
     const router = useRouter();
     const [drawerOpen, setDrawerOpen] = useState(false);
-    const { accessToken } = useAuthStore();
+    const { accessToken,user } = useAuthStore();
     const toggleDrawer = () => {
         setDrawerOpen(!drawerOpen);
     };
@@ -56,10 +58,16 @@ const Navbar: React.FC = () => {
                 <div>
                     <div>
                         {accessToken ? (
-                            <UserDropdown />
+                            user?.role === "manager" ? (
+                                <ManagerDropdown />
+                            ) : user?.role === "admin" ? (
+                                <AdminDropdown />
+                            ) : (
+                                <UserDropdown />
+                            )
                         ) : (
                             <Button onClick={() => router.push("/auth")} type="primary">
-                                ورود و ثبت نام
+                                ورود و ثبت‌نام
                             </Button>
                         )}
                     </div>

@@ -1,15 +1,17 @@
 "use client";
+
 import { useState, useEffect } from "react";
 import {
-    Modal, Button, Select, Input, Space, Tooltip, Spin, message,
+    Modal, Button, Select, Input, Space, Tooltip,
 } from "antd";
 import { PlusOutlined, DeleteFilled } from "@ant-design/icons";
 import { useForm, Controller, useWatch } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { QuestionKind } from "@/types/types";
+import {useCreateQuestion, useUpdateQuestion} from "@/hooks/questions/useQuestion";
+import {toastError, toastSuccess} from "@/utils/toast";
 
-/* ─────────── اسکیما Yup ─────────── */
 const schema = yup.object({
     question_type: yup
         .mixed<QuestionKind>()
@@ -24,7 +26,7 @@ interface Props {
     open: boolean;
     onClose: () => void;
     initialData?: {
-        id: number;
+        id?: string | number;
         question_title: string;
         question_type: QuestionKind;
         options?: string[];
@@ -32,7 +34,6 @@ interface Props {
 }
 
 export default function QuestionModal({ open, onClose, initialData }: Props) {
-
     const {
         control, handleSubmit, reset,
         formState: { errors, isSubmitting },
@@ -44,29 +45,48 @@ export default function QuestionModal({ open, onClose, initialData }: Props) {
         },
     });
 
+    const createMutation = useCreateQuestion();
+    const updateMutation = useUpdateQuestion();
 
     const [options, setOptions] = useState<string[]>(
-        initialData?.options?.length ? initialData.options : ["", ""],
+        initialData?.options?.length ? initialData.options : ["", ""]
     );
-
 
     const qType = useWatch({ control, name: "question_type" });
     useEffect(() => {
-        if (!["single_choice","multiple_choice"].includes(qType)) {
+        if (!["single_choice","multiple_choice"].includes(qType as QuestionKind)) {
             setOptions([]);
         } else if (options.length === 0) {
             setOptions(["", ""]);
         }
-    }, [qType,options.length]);
+    }, [qType, options.length]);
 
     const onSubmit = async (vals: FormVals) => {
+        const payload = {
+            question_title: vals.question_title,
+            question_type: vals.question_type,
+            ...(["single_choice","multiple_choice"].includes(vals.question_type)
+                ? { options: options.filter((x) => x.trim().length > 0) }
+                : {}),
+        };
+
         try {
-            const payload = { ...vals, options };
-            console.table(payload);  // TODO: call API
-            message.success("ذخیره شد");
+            if (initialData?.id) {
+                await updateMutation.mutateAsync({
+                    id: String(initialData.id),
+                    ...payload,
+                });
+                toastSuccess("سؤال ویرایش شد");
+            } else {
+                await createMutation.mutateAsync(payload);
+                toastSuccess("سؤال ایجاد شد");
+            }
             onClose();
-            reset(); setOptions(["", ""]);
-        } catch { message.error("خطا در ذخیره"); }
+            reset();
+            setOptions(["", ""]);
+        } catch {
+            toastError("ذخیره با خطا مواجه شد");
+        }
     };
 
     useEffect(() => {
@@ -75,12 +95,9 @@ export default function QuestionModal({ open, onClose, initialData }: Props) {
                 question_type: initialData?.question_type ?? "single_choice",
                 question_title: initialData?.question_title ?? "",
             });
-            setOptions(
-                initialData?.options?.length ? initialData.options : ["", ""],
-            );
+            setOptions(initialData?.options?.length ? initialData.options : ["", ""]);
         }
-    }, [open, initialData,reset]);
-
+    }, [open, initialData, reset]);
 
     return (
         <Modal
@@ -102,6 +119,7 @@ export default function QuestionModal({ open, onClose, initialData }: Props) {
                         render={({ field }) => (
                             <Select
                                 {...field}
+                                disabled={Boolean(initialData?.id)}
                                 className="w-full"
                                 options={[
                                     { value: "single_choice",   label: "تک گزینه‌ای" },
@@ -116,15 +134,17 @@ export default function QuestionModal({ open, onClose, initialData }: Props) {
                     />
                 </div>
 
-
                 <div>
                     <label className="mb-1 block text-sm font-bold">متن سؤال</label>
                     <Controller
                         control={control}
                         name="question_title"
                         render={({ field }) => (
-                            <Input.TextArea {...field} rows={3}
-                                            status={errors.question_title ? "error" : ""} />
+                            <Input.TextArea
+                                {...field}
+                                rows={3}
+                                status={errors.question_title ? "error" : ""}
+                            />
                         )}
                     />
                     {errors.question_title && (
@@ -134,8 +154,7 @@ export default function QuestionModal({ open, onClose, initialData }: Props) {
                     )}
                 </div>
 
-
-                {["single_choice","multiple_choice"].includes(qType) && (
+                {["single_choice","multiple_choice"].includes(qType as QuestionKind) && (
                     <div>
                         {options.map((opt, i) => (
                             <Space.Compact key={i} block className="mb-3">
@@ -144,7 +163,7 @@ export default function QuestionModal({ open, onClose, initialData }: Props) {
                                     placeholder={`گزینه ${i + 1}`}
                                     onChange={(e) =>
                                         setOptions((arr) =>
-                                            arr.map((v, idx) => (idx === i ? e.target.value : v)),
+                                            arr.map((v, idx) => (idx === i ? e.target.value : v))
                                         )
                                     }
                                 />
@@ -170,11 +189,10 @@ export default function QuestionModal({ open, onClose, initialData }: Props) {
                     </div>
                 )}
 
-
                 <div className="flex gap-4">
                     <Button onClick={onClose} block disabled={isSubmitting}>انصراف</Button>
-                    <Button htmlType="submit" type="primary" block disabled={isSubmitting}>
-                        {isSubmitting ? <Spin /> : "ذخیره"}
+                    <Button loading={isSubmitting} htmlType="submit" type="primary" block disabled={isSubmitting}>
+                       ذخیره
                     </Button>
                 </div>
             </form>

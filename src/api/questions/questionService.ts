@@ -46,3 +46,7 @@ export const getQuestionTypes = async (): Promise<QuestionTypesResponse> => {
     const { data } = await apiClient.get("/questions/question-types");
     return data;
 };
+
+export const deleteQuestion = async (id: string): Promise<void> => {
+    await apiClient.delete(`/questions/${id}`);
+};

@@ -3,6 +3,7 @@
 import { HiOutlineBell } from "react-icons/hi2";
 
 type Notif = { id: number; title: string; body: string; unread: boolean };
+
 const notifications: Notif[] = [
     { id: 1, title: "توریلو",     body: "به توریلو خوش اومدی!",           unread: true  },
     { id: 2, title: "۲۰٪ تخفیف",   body: "۲۰٪ تخفیف برای اولین سفر!",       unread: false },
