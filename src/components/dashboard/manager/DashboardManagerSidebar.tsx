@@ -4,7 +4,7 @@
 import Link from "next/link";
 import {usePathname, useRouter} from "next/navigation";
 import {FiBell, FiEdit2, FiLogOut, } from "react-icons/fi";
-import {useLogout} from "@/hooks/users/useUser";
+import {useLogout} from "@/hooks/auth/useAuth";
 import {useAuthStore} from "@/store/authStore";
 import {IoChevronBackOutline} from "react-icons/io5";
 import {Divider} from "antd";

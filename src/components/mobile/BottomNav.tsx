@@ -10,7 +10,7 @@ import {
     HiOutlineHeart,
     HiOutlineUser,
 } from "react-icons/hi2";
-import { useAuthStore } from "@/store/authStore";           // ← فروشگاه سادهٔ ورود
+import { useAuthStore } from "@/store/authStore";
 
 const items = [
     { href: "/",                     label: "خانه",            Icon: HiOutlineHome },
@@ -21,12 +21,10 @@ const items = [
 ];
 
 export default function BottomNav() {
-    /** اگر می‌خواهید فقط لاگین‌ها ببینند: const { accessToken } = useAuthStore(); */
     const pathname = usePathname();
-    const { accessToken } = useAuthStore();   // وضعیت لاگین
+    const {user} = useAuthStore();
 
-    // اگر می‌خواهید ناشناس‌ها هم ببینند، این if را بردارید.
-    if (!accessToken) return null;
+    if (!user) return null;
 
     return (
         <nav

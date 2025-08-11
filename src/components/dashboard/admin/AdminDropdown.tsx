@@ -11,11 +11,11 @@ import {
     FiUser,
 } from "react-icons/fi";
 import { TbPlaneDeparture } from "react-icons/tb";
-import { useLogout } from "@/hooks/users/useUser";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/authStore";
 import {IoChevronBackOutline} from "react-icons/io5";
 import Link from "next/link";
+import {useLogout} from "@/hooks/auth/useAuth";
 
 export default function ManagerDropdown() {
     const [open, setOpen] = useState(false);

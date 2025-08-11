@@ -11,6 +11,7 @@ import "dayjs/locale/fa";
 import updateLocale from "dayjs/plugin/updateLocale";
 import "dayjs/locale/fa";
 import dayjs from "dayjs";
+import SessionHydrator from "@/components/auth/SessionHydrator";
 
 dayjs.extend(updateLocale);
 
@@ -42,6 +43,7 @@ export function Providers({children}: { children: React.ReactNode }) {
         <QueryClientProvider client={queryClient}>
             <AntdRegistry>
                 <ConfigProvider theme={theme}>
+                    <SessionHydrator />
                     {children}
                     <ToastContainer newestOnTop closeOnClick draggable/>
                 </ConfigProvider>

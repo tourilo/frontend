@@ -21,7 +21,7 @@ const links = [
 export default function WhiteNavbar() {
     const pathname = usePathname();
     const router = useRouter();
-    const {accessToken} = useAuthStore();
+    const {user} = useAuthStore();
     const [open, setOpen] = useState(false);
     const toggleDrawer = () => {
         setOpen(!open);
@@ -48,7 +48,7 @@ export default function WhiteNavbar() {
                     </div>
 
                     <div>
-                        {accessToken ? (
+                        {user ? (
                             <UserDropdown/>
                         ) : (
                             <Button

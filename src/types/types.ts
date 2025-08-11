@@ -133,6 +133,7 @@ export interface UpdateExamPayload {
 export interface Examination {
     id: string;
     title: string;
+    default_examination:boolean;
     questions: Question[];     // از تایپ Question موجود
     created_at: string;
     updated_at: string | null;

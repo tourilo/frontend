@@ -1,81 +1,50 @@
-// lib/apiClient.ts
-import axios from "axios";
+// src/lib/apiClient.ts
+import axios, { AxiosError, AxiosRequestConfig } from "axios";
+import { toastError } from "@/utils/toast";
 import { useAuthStore } from "@/store/authStore";
-import { refreshToken as refreshTokenApi } from "@/api/users/userService";
-import {toastError} from "@/utils/toast";
 
-const apiClient = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_BACKEND_URL,
-    headers:{
+type BackendError = {
+    error?: { fa?: string; en?: string };
+    message?: string;
+} & Record<string, unknown>;
 
-    }
-});
+type RetriableConfig = AxiosRequestConfig & { _retry?: boolean };
 
-let isRefreshing = false;
-let queue: Array<(token: string) => void> = [];
-
-
-apiClient.interceptors.request.use((config) => {
-    const { accessToken } = useAuthStore.getState();
-    if (!config.headers?.Authorization && accessToken) {
-        config.headers.Authorization = `Bearer ${accessToken}`;
-    }
-    return config;
-});
-
+const apiClient = axios.create({ baseURL: "/api/proxy" });
 
 apiClient.interceptors.response.use(
     (res) => res,
-    async (err) => {
-        const { response, config } = err;
+    async (err: unknown) => {
+        const axiosErr = err as AxiosError<BackendError>;
+        const response = axiosErr.response;
         const status = response?.status;
+        const cfg = (axiosErr.config ?? {}) as RetriableConfig;
+
+        if (axiosErr.code === "ERR_CANCELED") return Promise.reject(axiosErr);
+
+
+        if (status === 401 && !cfg._retry) {
+            cfg._retry = true;
+            try {
+                const resp = await fetch("/api/refresh", { method: "GET", credentials: "include" });
+                if (!resp.ok) throw new Error("refresh-failed");
+                return apiClient(cfg);
+            } catch {
+                useAuthStore.getState().setUser(null);
+                if (typeof window !== "undefined") window.location.href = "/auth";
+                return Promise.reject(axiosErr);
+            }
+        }
+
 
         if (status && status !== 401) {
             const faMsg =
                 response?.data?.error?.fa ??
-                response?.data?.message ??
-                err.message ??
                 "خطای ناشناخته‌ای رخ داد";
             toastError(faMsg);
-            return Promise.reject(err);
         }
 
-
-        if (!response || config._retry) {
-            return Promise.reject(err);
-        }
-
-
-        config._retry = true;
-        const store = useAuthStore.getState();
-
-        if (isRefreshing) {
-            return new Promise((resolve) => {
-                queue.push((token: string) => {
-                    config.headers.Authorization = `Bearer ${token}`;
-                    resolve(apiClient(config));
-                });
-            });
-        }
-
-        isRefreshing = true;
-        try {
-            const data = await refreshTokenApi(store.refreshToken!);
-            store.setTokens(data.access_token, store.refreshToken!);
-
-            queue.forEach((cb) => cb(data.access_token));
-            queue = [];
-
-            config.headers.Authorization = `Bearer ${data.access_token}`;
-            return apiClient(config);
-        } catch {
-            store.clearTokens();
-            toastError("نشست به پایان رسید؛ لطفاً دوباره وارد شوید");
-            if (typeof window !== "undefined") window.location.href = "/auth";
-            return Promise.reject(err);
-        } finally {
-            isRefreshing = false;
-        }
+        return Promise.reject(axiosErr);
     }
 );
 

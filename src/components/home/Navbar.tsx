@@ -15,7 +15,7 @@ const Navbar: React.FC = () => {
     const pathname = usePathname();
     const router = useRouter();
     const [drawerOpen, setDrawerOpen] = useState(false);
-    const { accessToken,user } = useAuthStore();
+    const { user } = useAuthStore();
     const toggleDrawer = () => {
         setDrawerOpen(!drawerOpen);
     };
@@ -57,7 +57,7 @@ const Navbar: React.FC = () => {
                 </div>
                 <div>
                     <div>
-                        {accessToken ? (
+                        {user ? (
                             user?.role === "manager" ? (
                                 <ManagerDropdown />
                             ) : user?.role === "admin" ? (

@@ -7,13 +7,11 @@ import type {
     SendOtpResponse,
     RegisterUserPayload,
     RegisterUserResponse,
-    UserProfile,
     UpdateUserPayload,
     SendChangePassOtpResponse,
     ChangePasswordResponse,
-    ChangePasswordPayload,
+    ChangePasswordPayload, UserProfile,
 } from "@/types/types";
-import {useAuthStore} from "@/store/authStore";
 
 export async function verifyUser(
     payload: VerifyUserPayload
@@ -36,16 +34,6 @@ export async function registerUser(
     return res.data;
 }
 
-export const loginWithPassword = async (username: string, password: string) => {
-    const { data } = await apiClient.post("/users/login", { username, password });
-    return data;
-};
-
-export const loginWithOtp = async (username: string, otp: string) => {
-    const { data } = await apiClient.post("/users/otp-login", { username, otp });
-    return data;
-};
-
 export const refreshToken = async (refreshToken: string) => {
     const { data } = await apiClient.post(
         "/users/refresh",
@@ -55,16 +43,6 @@ export const refreshToken = async (refreshToken: string) => {
     return data;
 };
 
-export const logoutApi = async () => {
-    const { refreshToken } = useAuthStore.getState();
-    await apiClient.post(
-        "/users/logout",
-        null,
-        {
-            headers: { Authorization: `Bearer ${refreshToken}` },
-        }
-    );
-};
 
 export const getProfile = async (): Promise<UserProfile> => {
     const { data } = await apiClient.get("/users/profile");
@@ -87,3 +65,4 @@ export const changePassword = async (
     const { data } = await apiClient.post("/users/change-password/new-password", payload);
     return data;
 };
+

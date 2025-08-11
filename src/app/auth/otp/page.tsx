@@ -11,8 +11,9 @@ import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { toastError, toastSuccess } from "@/utils/toast";
-import { useSendOtp, useLoginOtp } from "@/hooks/users/useUser";
+import { useSendOtp } from "@/hooks/users/useUser";
 import {useAuthStore} from "@/store/authStore";
+import {useLoginOtp} from "@/hooks/auth/useAuth";
 
 const schema = yup.object({
     code: yup
