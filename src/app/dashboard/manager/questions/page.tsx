@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-    Input, Select, Button, Card, Pagination, Tag, Empty
+    Input, Select, Button, Card, Pagination, Tag, Empty, Skeleton
 } from "antd";
 import {
     DeleteOutlined, PlusOutlined, QuestionCircleOutlined, SearchOutlined,
@@ -110,7 +110,15 @@ export default function QuestionsPage() {
                     />
                 </div>
 
-                {(!items || items.length === 0) && !isLoading ? (
+                {isLoading ? (
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {Array.from({ length: 6 }).map((_, i) => (
+                            <Card key={i} className="rounded-2xl border-gray-200 shadow-sm" bodyStyle={{ padding: 16 }}>
+                                <Skeleton active />
+                            </Card>
+                        ))}
+                    </div>)
+                    : (!items || items.length === 0)? (
                     <Empty
                         description={
                             <div className="space-y-2">

@@ -17,12 +17,6 @@ function redirectToAuth(req: NextRequest) {
     return res;
 }
 
-function roleHome(role?: string) {
-    if (role === "admin") return "/dashboard/admin";
-    if (role === "manager") return "/dashboard/manager";
-    return "/dashboard/user";
-}
-
 async function tryRefreshAccess(refreshToken: string): Promise<string | null> {
     try {
         const r = await fetch(`${backend}/users/refresh`, {
@@ -53,31 +47,24 @@ export async function middleware(req: NextRequest) {
     const access = req.cookies.get("accessToken")?.value;
     const refresh = req.cookies.get("refreshToken")?.value;
 
-    // --- صفحات احراز هویت ---
     if (pathname === "/auth" || pathname.startsWith("/auth/")) {
-        if (!access) return NextResponse.next();
 
-        try {
-            const { payload } = await jwtVerify(access, new TextEncoder().encode(jwtSecret));
-            return NextResponse.redirect(new URL(roleHome(payload.role as string | undefined), req.url));
-        } catch {
-            if (refresh) {
-                const newAccess = await tryRefreshAccess(refresh);
-                if (newAccess) {
-                    let role: string | undefined;
-                    try {
-                        const { payload } = await jwtVerify(newAccess, new TextEncoder().encode(jwtSecret));
-                        role = payload.role as string | undefined;
-                    } catch {
-                        role = undefined;
+        if (access) {
+            try {
+                await jwtVerify(access, new TextEncoder().encode(jwtSecret));
+                return NextResponse.next();
+            } catch {
+                if (refresh) {
+                    const newAccess = await tryRefreshAccess(refresh);
+                    if (newAccess) {
+                        const res = NextResponse.next();
+                        setAccessCookie(res, newAccess);
+                        return res;
                     }
-                    const res = NextResponse.redirect(new URL(roleHome(role), req.url));
-                    setAccessCookie(res, newAccess);
-                    return res;
                 }
             }
-            return NextResponse.next();
         }
+        return NextResponse.next();
     }
 
     if (!pathname.startsWith("/dashboard")) return NextResponse.next();
@@ -99,6 +86,7 @@ export async function middleware(req: NextRequest) {
         if (payload.sub) res.headers.set("x-user-id", String(payload.sub));
         return res;
     } catch {
+
         if (refresh) {
             const newAccess = await tryRefreshAccess(refresh);
             if (newAccess) {

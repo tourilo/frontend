@@ -19,6 +19,9 @@ export default function RootLayout({
     return (
         <html lang="fa" dir="rtl"
               className={`${iranYekanX.variable} ${robotoCondensed.variable} ${iranYekanX.className} ${modam.variable}`}>
+        <head>
+            <meta name="apple-mobile-web-app-title" content="Tourilo" />
+        </head>
         <body>
         <Script id="goftino-toggle-bottom" strategy="afterInteractive">
             {`window.addEventListener('goftino_openWidget',()=>document.body.classList.add('gf-chat-open'));window.addEventListener('goftino_closeWidget',()=>document.body.classList.remove('gf-chat-open'));`}

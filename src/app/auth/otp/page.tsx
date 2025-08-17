@@ -81,7 +81,6 @@ export default function OtpPage() {
     useEffect(() => {
         if (!hasLoggedIn) return;
         if (!user?.role)   return;
-
         if (mode === "login") {
             switch (user.role) {
                 case "admin":

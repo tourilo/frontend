@@ -1,16 +1,15 @@
 "use client";
 
 import { Modal, Empty, Tag } from "antd";
+import { Question } from "@/types/types";
 
-type QuestionKind =
-    | "numeric" | "single_choice" | "multiple_choice"
-    | "range"   | "string"        | "date";
-
-type Question = {
-    id: string;
-    question_title: string;
-    question_type: QuestionKind;
-    options?: string[];
+const KIND_LABEL: Record<Question["question_type"], string> = {
+    numeric:         "پاسخ عددی",
+    single_choice:   "تک گزینه‌ای",
+    multiple_choice: "چند گزینه‌ای",
+    range:           "پاسخ بازه‌ای",
+    string:          "پاسخ متنی",
+    date:            "پاسخ تاریخ",
 };
 
 export default function QuestionnaireViewModal({
@@ -41,11 +40,14 @@ export default function QuestionnaireViewModal({
                         <div key={q.id} className="rounded-lg border p-3">
                             <div className="mb-1 flex items-center justify-between">
                                 <div className="font-bold">{q.question_title}</div>
-                                <Tag>{q.question_type}</Tag>
+                                <Tag className="!bg-main-blue !text-white">{KIND_LABEL[q.question_type]}</Tag>
                             </div>
+
                             {q.options && q.options.length > 0 && (
                                 <ul className="list-inside list-disc pr-3 text-sm text-gray-600">
-                                    {q.options.map((o, i) => <li key={i}>{o}</li>)}
+                                    {q.options.map((o, i) => (
+                                        <li key={i}>{o}</li>
+                                    ))}
                                 </ul>
                             )}
                         </div>

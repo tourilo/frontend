@@ -1,8 +1,8 @@
 
 import React from 'react';
-import {Button} from "antd";
 import Image from "next/image";
 import GalleryStrip from "@/components/home/GalleryStrip";
+import Link from "next/link";
 
 
 const Hero: React.FC = () => {
@@ -31,19 +31,22 @@ const Hero: React.FC = () => {
                             بیا تا با هم مسیرهای تازه را زندگی کنیم
                         </h2>
                     </div>
-                    <div className="max-w-100 gap-4 relative p-2 flex items-center justify-around shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
+                    <div className="max-w-200 gap-4 relative p-2 flex items-center justify-around shadow-[0_12px_30px_rgba(0,110,220,0.1)] rounded">
                         <div className="absolute -top-4 -right-2">
-                            <Image  src="/starBlue.svg" width="20" height="20" alt="star"/>
+                            <Image src="/starBlue.svg" width="20" height="20" alt="star" />
                         </div>
                         <div className="absolute top-0 right-2">
-                            <Image src="/starBlue.svg" width="15" height="20" alt="star"/>
+                            <Image src="/starBlue.svg" width="15" height="20" alt="star" />
                         </div>
                         <h3 className="font-modam font-bold">
                             دوست داری بدونی چه سفری مناسبته؟
                         </h3>
-                        <Button type="primary" className="!py-5 !px-7 !font-bold">
+                        <Link
+                            href="/questionnaires/start"
+                            className="bg-main-blue text-sm rounded-xl text-center text-white !py-3 !px-10   font-bold"
+                        >
                             شروع کن
-                        </Button>
+                        </Link>
                     </div>
                 </div>
 

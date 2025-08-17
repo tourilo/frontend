@@ -17,7 +17,7 @@ export default function AccessDenied() {
                 className="mb-8 select-none"
             />
 
-            {/* آیکون قفل */}
+
             <HiOutlineLockClosed className="mb-6 text-6xl text-main-blue" />
 
             <h1 className="mb-4 font-modam text-3xl font-extrabold text-gray-800">

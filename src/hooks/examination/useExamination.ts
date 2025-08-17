@@ -4,7 +4,7 @@ import {
     getExams,
     getExam,
     updateExam,
-    deleteExam, GetExamsParams,
+    deleteExam, GetExamsParams, setDefaultExam, getDefaultExam,
 } from "@/api/examination/examinationService";
 import type {
     CreateExamPayload,
@@ -28,7 +28,6 @@ export function useExams(params: GetExamsParams) {
         queryFn: () => getExams(params)
     });
 }
-
 
 export function useExam(id: string) {
     return useQuery<Examination, Error>({
@@ -56,5 +55,24 @@ export function useDeleteExam() {
     return useMutation<void, Error, string>({
         mutationFn: deleteExam,
         onSuccess: () => qc.invalidateQueries({ queryKey: ["exams"] }),
+    });
+}
+
+export function useSetDefaultExam() {
+    const qc = useQueryClient();
+    return useMutation<void, Error, string>({
+        mutationFn: (id) => setDefaultExam(id),
+        onSuccess: (_data, id) => {
+            qc.invalidateQueries({ queryKey: ["exams"] });
+            qc.invalidateQueries({ queryKey: ["exam", id] });
+            qc.invalidateQueries({ queryKey: ["default-exam"] });
+        },
+    });
+}
+
+export function useDefaultExam() {
+    return useQuery<Examination, Error>({
+        queryKey: ["default-exam"],
+        queryFn: getDefaultExam,
     });
 }

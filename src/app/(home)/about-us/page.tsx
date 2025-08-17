@@ -3,7 +3,6 @@ import AboutUsBanner from "@/components/home/aboutUs/AboutUsBanner";
 import HistorySection from "@/components/home/aboutUs/HistorySection";
 import Awards from "@/components/home/aboutUs/Awards";
 import CompanyGoals from "@/components/home/aboutUs/CompanyGoals";
-import TeamSection from "@/components/home/aboutUs/TeamSection";
 
 
 export default function AboutUs() {
@@ -14,7 +13,7 @@ export default function AboutUs() {
             <HistorySection/>
             <Awards/>
             <CompanyGoals/>
-            <TeamSection/>
+            {/*<TeamSection/>*/}
         </div>
     );
 }

@@ -34,6 +34,7 @@ export interface UserProfile {
     email: string | null;
     first_name: string | null;
     last_name: string | null;
+    gender: "male" | "female";
     id: string;
     birthday:string | null;
     role: "user" | "admin" | "manager" | string;
@@ -43,7 +44,7 @@ export interface UserProfile {
 export interface UpdateUserPayload {
     first_name?: string | null;
     last_name?: string | null;
-    gender?: number | null;
+    gender?: string | null;
     birthday?:string | null;
     email?: string | null;
 }
@@ -90,7 +91,7 @@ export interface Question {
     question_title: string;
     question_type: QuestionKind;
     options?: string[];
-    created_at: string;   // ISO-8601
+    created_at: string;
     updated_at: string | null;
 }
 
@@ -117,31 +118,67 @@ export interface QuestionTypesResponse {
 
 /* ========== Examination ========== */
 
-/** بدنهٔ POST /examination */
+
 export interface CreateExamPayload {
     title: string;
     question_ids: string[];
 }
 
-/** بدنهٔ PUT /examination/:id */
+
 export interface UpdateExamPayload {
     title?: string;
     question_ids?: string[];
 }
 
-/** مدل آزمون برگشتی از سرور */
+
 export interface Examination {
     id: string;
     title: string;
     default_examination:boolean;
-    questions: Question[];     // از تایپ Question موجود
+    questions: Question[];
     created_at: string;
     updated_at: string | null;
 }
 
-/** پاسخ GET /examination (صفحه‌بندی) */
+
 export interface GetExamsResponse {
     content: Examination[];
-    pageable: Pageable;        // از تایپ Pageable موجود
+    pageable: Pageable;
 }
 
+export interface CreateAdminPayload {
+    username: string;
+    password: string;
+}
+
+export interface AdminUser {
+    id: string;
+    username: string;
+    role: "admin";
+    first_name: string | null;
+    last_name: string | null;
+    email: string | null;
+    age: number | null;
+}
+
+export interface AdminListQuery {
+    page?: number;
+    page_size?: number;
+    username?: string;
+}
+
+export interface GetAdminResponse {
+    content: AdminUser[];
+    pageable: Pageable;
+}
+
+export interface UpdateAdminPayload {
+    admin_id: string;
+    username?: string;
+    first_name?: string;
+    last_name?: string;
+    email?: string;
+    gender?: "male" | "female" | "other";
+    birthday?: string; // ISO YYYY-MM-DD
+    password?: string;
+}

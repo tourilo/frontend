@@ -10,7 +10,7 @@ import type {
     UpdateUserPayload,
     SendChangePassOtpResponse,
     ChangePasswordResponse,
-    ChangePasswordPayload, UserProfile,
+    ChangePasswordPayload, UserProfile, CreateAdminPayload, GetAdminResponse, AdminListQuery, UpdateAdminPayload,
 } from "@/types/types";
 
 export async function verifyUser(
@@ -43,7 +43,6 @@ export const refreshToken = async (refreshToken: string) => {
     return data;
 };
 
-
 export const getProfile = async (): Promise<UserProfile> => {
     const { data } = await apiClient.get("/users/profile");
     return data;
@@ -66,3 +65,19 @@ export const changePassword = async (
     return data;
 };
 
+export async function createAdmin(payload: CreateAdminPayload): Promise<void> {
+    await apiClient.post("/users/create-admin", payload);
+}
+
+export async function getAdmins(params: AdminListQuery): Promise<GetAdminResponse> {
+    const { data } = await apiClient.get<GetAdminResponse>("/users/admins", { params });
+    return data;
+}
+
+export async function updateAdmin(payload: UpdateAdminPayload): Promise<void> {
+    await apiClient.put("/users/update-admin", payload);
+}
+
+export async function deleteAdmin(adminId: string): Promise<void> {
+    await apiClient.delete(`/users/delete-admin/${adminId}`);
+}

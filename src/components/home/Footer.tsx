@@ -85,10 +85,8 @@ export default function SiteFooter() {
                     </div>
 
                     <div>
-                        <h3 className="mb-2 font-bold text-gray-800">آدرس</h3>
-                        <address className="not-italic leading-6">
-                            تهران، اتوبان شیخ فضل‌الله، خیابان فکوری، پلاک، واحد.
-                        </address>
+                        <h3 className="mb-2 font-bold text-gray-800">ایمیل</h3>
+                        <p className="ltr:text-left font-medium text-gray-600">support@naboz.com</p>
                     </div>
                 </div>
             </div>

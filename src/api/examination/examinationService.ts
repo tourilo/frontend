@@ -1,3 +1,4 @@
+//src/api/examination/examinationService.ts
 import apiClient from "@/lib/apiClient";
 import type {
     CreateExamPayload,
@@ -38,7 +39,15 @@ export const updateExam = async (
     return data;
 };
 
-
 export const deleteExam = async (id: string): Promise<void> => {
     await apiClient.delete(`/examination/${id}`);
+};
+
+export const setDefaultExam = async (id: string): Promise<void> => {
+    await apiClient.put(`/examination/default-examination/${id}`);
+};
+
+export const getDefaultExam = async (): Promise<Examination> => {
+    const { data } = await apiClient.get("/examination/get-default-examination");
+    return data;
 };

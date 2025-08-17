@@ -69,9 +69,9 @@ export default function ManagerDropdown() {
                     <FiBell size={18} />
                     <span>سؤالات</span>
                 </Link>
-                <Link href={"/dashboard/manager/admins"} className="flex  !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
+                <Link href={"/dashboard/manager/tours"} className="flex  !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
                     <TbPlaneDeparture size={18} />
-                    <span>مدیریت ادمین ها</span>
+                    <span>مدیریت تورها</span>
                 </Link>
                 <Link href={"/dashboard/manager/notifications"} className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
                     <FiUser size={18} />
