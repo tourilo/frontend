@@ -50,7 +50,6 @@ export function useMyPlans(params: GetUserPlansParams) {
     });
 }
 
-
 export function usePlansWithLikes(params: GetUserPlansParams) {
     return useQuery<PagedResponse<PlanWithLike>, Error>({
         queryKey: ["plans-with-likes", params],

@@ -57,7 +57,7 @@ export default function ShowPlans() {
 
     const planQuery = usePlan(planId, {
         enabled: !!planId,
-        refetchInterval: planId ? 3000 : false,
+        refetchInterval: false,
         staleTime: 0,
     });
 

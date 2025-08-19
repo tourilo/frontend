@@ -1,96 +1,71 @@
+// src/app/questionnaires/plans/history/page.tsx
 "use client";
 
-import { useState, useMemo } from "react";
-import { Input } from "antd";
-import TourCard from "@/components/tour/TourCard/TourCard";
-import {Tour} from "@/components/tour/TourCard/TourCard";
-
-const mockTours: Tour[] = [
-    {
-        id: 1,
-        title: "تور ماسال (ساحل یاس)",
-        city: "لاهیجان",
-        province: "گیلان",
-        start: "۱۴ خرداد",
-        end: "۱۸ خرداد",
-        rating: 4.5,
-        votes: 72,
-        price: "11,498,000",
-        image: "/gallery/5.jpg",
-    },
-    {
-        id: 2,
-        title: "تور جنگل الیسا",
-        city: "ماسال",
-        province: "گیلان",
-        start: "۱۴ خرداد",
-        end: "۱۸ خرداد",
-        rating: 4.6,
-        votes: 80,
-        price: "9,780,000",
-        image: "/gallery/1.jpg",
-    },
-    {
-        id: 3,
-        title: "تور ساحل یاس",
-        city: "چابهار",
-        province: "سیستان",
-        start: "۱۵ تیر",
-        end: "۱۹ تیر",
-        rating: 4.4,
-        votes: 63,
-        price: "13,240,000",
-        image: "/gallery/2.jpg",
-    },
-    {
-        id: 4,
-        title: "تور تنگه ارم",
-        city: "شیراز",
-        province: "فارس",
-        start: "۲۱ مرداد",
-        end: "۲۵ مرداد",
-        rating: 4.7,
-        votes: 51,
-        price: "10,550,000",
-        image: "/gallery/3.jpg",
-    },
-];
+import { useEffect, useMemo, useState } from "react";
+import { Input, Skeleton, Empty, Alert } from "antd";
+import PlanCard from "@/components/plans/PlanCard";
+import { useMyPlans } from "@/hooks/plans/usePlans";
+import type { GetUserPlansParams, Plan } from "@/types/types";
 
 export default function HistoryPage() {
     const [query, setQuery] = useState("");
+    const [debouncedQuery, setDebouncedQuery] = useState("");
 
-    const filtered = useMemo(() => {
-        const q = query.trim();
-        if (!q) return mockTours;
-        return mockTours.filter((t) =>
-            (t.title + t.city + t.province).includes(q)
-        );
+    // debounce برای بهینه‌سازی درخواست‌ها
+    useEffect(() => {
+        const id = setTimeout(() => setDebouncedQuery(query.trim()), 400);
+        return () => clearTimeout(id);
     }, [query]);
 
+    const params: GetUserPlansParams = useMemo(
+        () => ({
+            page: 1,
+            page_size: 24,
+            title: debouncedQuery || undefined,
+            // می‌تونی origin/destination/category/start_date_from/to هم در آینده اضافه کنی
+        }),
+        [debouncedQuery]
+    );
+
+    const { data, isLoading, isError, error } = useMyPlans(params);
+
+    const plans: Plan[] = data?.content ?? [];
+
     return (
-        <section className="space-y-6">
-            <h1 className="text-lg font-bold">تاریخچه سفر های پیشنهادی</h1>
+        <section className="space-y-6" dir="rtl">
+            <h1 className="text-lg font-bold">تاریخچه پلن‌های پیشنهادی شما</h1>
 
             <Input
-                placeholder="جست‌وجوی …"
+                placeholder="جست‌وجو بر اساس عنوان پلن…"
                 size="large"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="max-w-md"
+                allowClear
             />
 
-            <div
-                className="mt-5 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                {filtered.map((tour) => (
-                    <TourCard key={tour.id} tour={tour} />
-                ))}
-
-                {filtered.length === 0 && (
-                    <p className="col-span-full text-center text-gray-500">
-                        نتیجه‌ای یافت نشد.
-                    </p>
-                )}
-            </div>
+            {isLoading ? (
+                <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                    {Array.from({ length: 6 }).map((_, i) => (
+                        <Skeleton key={i} active avatar paragraph={{ rows: 4 }} />
+                    ))}
+                </div>
+            ) : isError ? (
+                <Alert
+                    type="error"
+                    message="خطا در دریافت تاریخچه پلن‌ها"
+                    description={error?.message || "لطفاً دوباره تلاش کنید."}
+                    showIcon
+                />
+            ) : plans.length === 0 ? (
+                <Empty description="هیچ پلنی پیدا نشد" />
+            ) : (
+                <div className="mt-5 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                    {plans.map((plan) => (
+                        <PlanCard key={plan.id} plan={plan} />
+                    ))}
+                </div>
+            )}
         </section>
     );
 }
