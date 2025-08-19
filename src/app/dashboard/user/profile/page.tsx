@@ -21,7 +21,7 @@ interface ProfileForm {
     first_name: string;
     last_name: string;
     gender: "male" | "female";
-    birthday: string | null; // yyyy-MM-dd
+    birthday: string | null;
 }
 
 /* ---------- اسکیما ---------- */
@@ -236,7 +236,7 @@ export default function ProfilePage() {
                                 render={({ field: { onChange, value } }) => (
                                     <JalaliDatePicker
                                         value={value}
-                                        onChange={(iso) => onChange(iso ? iso.slice(0, 10) : null)}
+                                        onChange={(ymd) => onChange(ymd)}
                                     />
                                 )}
                             />

@@ -3,10 +3,11 @@
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { Form, Input, Button, message } from "antd";
+import { Form, Input, Button } from "antd";
 import Image from "next/image";
+import {getStr, isRecord} from "@/utils/functions";
+import {toastSuccess} from "@/utils/toast";
 
-/* ---------- اسکیماى اعتبارسنجى ---------- */
 const schema = yup.object({
     name: yup.string().required("لطفاً نام و نام خانوادگی را وارد کنید"),
     email: yup
@@ -18,7 +19,14 @@ const schema = yup.object({
 
 type FormValues = yup.InferType<typeof schema>;
 
-export default function ContactUsSection() {
+interface ContactUsSectionProps {
+    data?: unknown;
+}
+
+export default function ContactUsSection({ data }: ContactUsSectionProps) {
+    const message = isRecord(data) ? data : {};
+    const title = getStr(message, "message_title", "پیام بگذارید");
+
     const {
         control,
         handleSubmit,
@@ -29,11 +37,9 @@ export default function ContactUsSection() {
         defaultValues: { name: "", email: "", message: "" },
     });
 
-    /* ارسال فرم */
     const onSubmit = async (data: FormValues) => {
-        // در اینجا می‌توانید درخواست API بفرستید
         console.log("✓ فرم معتبر:", data);
-        message.success("پیام شما با موفقیت ارسال شد");
+        toastSuccess("پیام شما با موفقیت ارسال شد");
         reset();
     };
 
@@ -41,11 +47,9 @@ export default function ContactUsSection() {
         <section className="mt-10 mx-auto max-w-7xl px-4 pt-20 pb-16">
             <div
                 className="flex flex-col-reverse md:flex-row">
-
-
                 <div className="w-full md:w-1/2">
                     <h2 className="mb-6 text-right font-modam text-xl font-bold md:text-2xl">
-                        پیام بگذارید
+                        {title}
                     </h2>
 
                     <Form

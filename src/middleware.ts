@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
 const PUBLIC_FILE = /\.(.*)$/i;
-export const config = { matcher: ["/dashboard/:path*", "/auth", "/auth/:path*"] };
+export const config = { matcher: ["/dashboard/:path*", "/auth", "/auth/:path*","/questionnaires/:path*"] };
 
 const isProd = process.env.NODE_ENV === "production";
 const backend = process.env.NEXT_PUBLIC_BACKEND_URL!;
@@ -67,7 +67,7 @@ export async function middleware(req: NextRequest) {
         return NextResponse.next();
     }
 
-    if (!pathname.startsWith("/dashboard")) return NextResponse.next();
+    if (!pathname.startsWith("/dashboard") && !pathname.startsWith("/questionnaires") ) return NextResponse.next();
     if (!access) return redirectToAuth(req);
 
     try {

@@ -1,3 +1,4 @@
+// src/components/common/JalaliDatePicker.tsx
 import { DatePicker, DatePickerProps } from "antd";
 import { jalaliLocale } from "@/utils/jalaliLocale";
 import dayjs, { Dayjs } from "dayjs";
@@ -9,22 +10,24 @@ dayjs.locale("fa");
 
 type Props = Omit<DatePickerProps, "onChange" | "value"> & {
     value?: string | Dayjs | null;
-    onChange?: (iso: string | null) => void;
+    onChange?: (gregorianYMD: string | null) => void;
 };
 
 export default function JalaliDatePicker({ value, onChange, ...rest }: Props) {
+    const base: Dayjs | null =
+        typeof value === "string" ? (value ? dayjs(value) : null) : value ?? null;
 
-    const src = typeof value === "string" ? dayjs(value) : value;
-
-    const display = src ? src.calendar("jalali") : undefined;
+    const display: Dayjs | null =
+        base && base.isValid() ? base.calendar("jalali") : null;
 
     const handle = (d: Dayjs | null) => {
-        onChange?.(d ? d.calendar("gregory").toISOString() : null);
+        onChange?.(d && d.isValid() ? d.calendar("gregory").format("YYYY-MM-DD") : null);
     };
 
     return (
         <DatePicker
             {...rest}
+            allowClear
             locale={jalaliLocale}
             value={display}
             onChange={handle}

@@ -1,11 +1,16 @@
-// src/components/PopularTours.tsx
+// src/components/home/Events.tsx
 "use client";
 
-import {FiArrowLeft} from "react-icons/fi";
-import TourCard from "@/components/tour/TourCard/TourCard";
+import React from "react";
+import { FiArrowLeft } from "react-icons/fi";
 import { Swiper, SwiperSlide } from "swiper/react";
-import {  Autoplay } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
+import TourCard from "@/components/tour/TourCard/TourCard";
+import {getStr, isRecord} from "@/utils/functions";
 
+interface EventsProps {
+    data?: unknown;
+}
 
 const tours = [
     {
@@ -82,17 +87,19 @@ const tours = [
     },
 ];
 
-export default function Events() {
+export default function Events({ data }: EventsProps) {
+    const headers = isRecord(data) ? data : {};
+
+    const title = getStr(headers, "tours_header_3", "ایونت ها");
+
     return (
         <section className="mx-auto max-w-7xl px-4 py-10">
             <header className="mb-6 flex items-center justify-between">
-                <h2 className="font-modam text-xl font-bold sm:text-2xl">
-                    ایونت ها
-                </h2>
+                <h2 className="font-modam text-xl font-bold sm:text-2xl">{title}</h2>
 
                 <a href="#" className="flex items-center gap-1 text-main-blue hover:underline">
                     مشاهده‌ همه
-                    <FiArrowLeft className="text-lg"/>
+                    <FiArrowLeft className="text-lg" />
                 </a>
             </header>
 
@@ -102,10 +109,10 @@ export default function Events() {
                 spaceBetween={24}
                 centeredSlides={false}
                 breakpoints={{
-                    0:   { slidesPerView: 1.2 },
+                    0: { slidesPerView: 1.2 },
                     640: { slidesPerView: 2.2 },
                     768: { slidesPerView: 3.2 },
-                    1280:{ slidesPerView: 4 },
+                    1280: { slidesPerView: 4 },
                 }}
             >
                 {tours.map((t) => (

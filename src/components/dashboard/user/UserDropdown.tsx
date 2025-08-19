@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Divider, Dropdown } from "antd";
+import {Badge, Divider, Dropdown} from "antd";
 import {
     FiBell,
     FiChevronDown,
@@ -16,6 +16,7 @@ import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/authStore";
 import {IoChevronBackOutline} from "react-icons/io5";
 import Link from "next/link";
+import {useUnreadCount} from "@/hooks/notifications/useNotifications";
 
 export default function UserDropdown() {
     const [open, setOpen] = useState(false);
@@ -39,6 +40,9 @@ export default function UserDropdown() {
             : user?.username ?? "کاربر";
 
     const phoneOrUsername = user?.username ?? "------";
+
+    const { data: unreadData } = useUnreadCount();
+    const unreadCount = unreadData?.count ?? 0;
 
     const content = (
         <div className="w-64 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
@@ -67,8 +71,13 @@ export default function UserDropdown() {
                     <FiHeart size={18} />
                     <span>علاقه‌مندی‌های من</span>
                 </Link>
-                <Link href={"/dashboard/user/notifications"} className="flex  !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
-                    <FiBell size={18} />
+                <Link
+                    href={"/dashboard/user/notifications"}
+                    className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue"
+                >
+                    <Badge count={unreadCount} overflowCount={99} showZero={false} size="small" offset={[-3, 3]}>
+                        <FiBell size={18} />
+                    </Badge>
                     <span>اعلانات</span>
                 </Link>
                 <Link href={"/dashboard/user/history"} className="flex  !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">

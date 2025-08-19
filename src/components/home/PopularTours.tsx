@@ -1,11 +1,15 @@
-// src/components/PopularTours.tsx
 "use client";
 
-import {FiArrowLeft} from "react-icons/fi";
+import { FiArrowLeft } from "react-icons/fi";
 import TourCard from "@/components/tour/TourCard/TourCard";
 import { Swiper, SwiperSlide } from "swiper/react";
-import {  Autoplay } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
+import React from "react";
+import {getStr, isRecord} from "@/utils/functions";
 
+interface PopularToursProps {
+    data?: unknown;
+}
 
 const tours = [
     {
@@ -82,17 +86,19 @@ const tours = [
     },
 ];
 
-export default function PopularTours() {
+export default function PopularTours({ data }: PopularToursProps) {
+    const headers = isRecord(data) ? data : {};
+
+    const title = getStr(headers, "tours_header_1", "محبوب‌ترین تور‌های امسال توریلو");
+
     return (
         <section className="mx-auto max-w-7xl px-4 py-10">
             <header className="mb-6 flex items-center justify-between">
-                <h2 className="font-modam text-xl font-bold sm:text-2xl">
-                    محبوب‌ترین تور‌های امسال توریلو
-                </h2>
+                <h2 className="font-modam text-xl font-bold sm:text-2xl">{title}</h2>
 
                 <a href="#" className="flex items-center gap-1 text-main-blue hover:underline">
                     مشاهده‌ همه
-                    <FiArrowLeft className="text-lg"/>
+                    <FiArrowLeft className="text-lg" />
                 </a>
             </header>
 
@@ -102,10 +108,10 @@ export default function PopularTours() {
                 spaceBetween={24}
                 centeredSlides={false}
                 breakpoints={{
-                    0:   { slidesPerView: 1.2 },
+                    0: { slidesPerView: 1.2 },
                     640: { slidesPerView: 2.2 },
                     768: { slidesPerView: 3.2 },
-                    1280:{ slidesPerView: 4 },
+                    1280: { slidesPerView: 4 },
                 }}
             >
                 {tours.map((t) => (

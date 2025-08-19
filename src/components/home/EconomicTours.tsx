@@ -1,11 +1,16 @@
-// src/components/PopularTours.tsx          (یا EconomicTours.tsx)
+// src/components/home/EconomicTours.tsx
 "use client";
 
+import React from "react";
 import { FiArrowLeft } from "react-icons/fi";
 import { Swiper, SwiperSlide } from "swiper/react";
-import {  Autoplay } from "swiper/modules";
-
+import { Autoplay } from "swiper/modules";
 import TourCard from "@/components/tour/TourCard/TourCard";
+import {getStr, isRecord} from "@/utils/functions";
+
+interface EconomicToursProps {
+    data?: unknown;
+}
 
 const tours = [
     {
@@ -82,14 +87,15 @@ const tours = [
     },
 ];
 
-export default function EconomicTours() {
+export default function EconomicTours({ data }: EconomicToursProps) {
+    const headers = isRecord(data) ? data : {};
+
+    const title = getStr(headers, "tours_header_2", "سفرهای اقتصادی");
+
     return (
         <section className="mx-auto max-w-7xl px-4 py-10">
-            {/* هِدر */}
             <header className="mb-6 flex items-center justify-between">
-                <h2 className="font-modam text-xl font-bold sm:text-2xl">
-                    سفرهای اقتصادی
-                </h2>
+                <h2 className="font-modam text-xl font-bold sm:text-2xl">{title}</h2>
 
                 <a href="#" className="flex items-center gap-1 text-main-blue hover:underline">
                     مشاهده‌ همه
@@ -97,17 +103,16 @@ export default function EconomicTours() {
                 </a>
             </header>
 
-            {/* --- اسلایدر --- */}
             <Swiper
                 modules={[Autoplay]}
                 autoplay={{ delay: 3000, disableOnInteraction: false }}
                 spaceBetween={24}
                 centeredSlides={false}
                 breakpoints={{
-                    0:   { slidesPerView: 1.2 },
+                    0: { slidesPerView: 1.2 },
                     640: { slidesPerView: 2.2 },
                     768: { slidesPerView: 3.2 },
-                    1280:{ slidesPerView: 4 },
+                    1280: { slidesPerView: 4 },
                 }}
             >
                 {tours.map((t) => (

@@ -52,7 +52,18 @@ body {
 }
 
 
+.centered-tabs .ant-tabs-nav {
+  margin: 0 auto;                /* کل نوار تب‌ها وسط شود */
+}
 
+.centered-tabs .ant-tabs-nav .ant-tabs-nav-wrap {
+  justify-content: center;       /* محتوای نوار تب‌ها وسط */
+}
+
+.centered-tabs .ant-tabs-nav .ant-tabs-nav-list {
+  justify-content: center;       /* خود تب‌ها وسط */
+  gap: 12px;                     /* فاصله بین تب‌ها */
+}
 
 /* مثال واکنشی (mobile / desktop) */
 @media (max-width: 768px){

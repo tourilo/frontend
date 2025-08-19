@@ -1,77 +1,20 @@
+// src/app/questionnaires/questions/page.tsx
 "use client";
 
-import { useMemo, useState } from "react";
-import { Button, InputNumber, Slider, Input, DatePicker, Steps } from "antd";
-import dayjs, { Dayjs } from "dayjs";
+import { useMemo, useRef, useState, useEffect } from "react";
+import { Button, InputNumber, Input, Steps, Skeleton, Empty } from "antd";
 import { toastError, toastSuccess } from "@/utils/toast";
+import JalaliDatePicker from "@/components/common/JalaliDatePicker";
+import { useDefaultExam } from "@/hooks/examination/useExamination";
+import { useCreateAnswer, useLatestAnswers, useFinishExam } from "@/hooks/answers/useAnswers";
+import type { Question as TQuestion, QuestionKind } from "@/types/types";
+import { useRouter } from "next/navigation";
 
-// ====== انواع داده ======
-export type QuestionType =
-    | "single_choice"
-    | "multiple_choice"
-    | "numeric"
-    | "range"
-    | "string"
-    | "date";
-
-export interface Question {
-    id: string;
-    options: string[] | null;
-    question_title: string;
-    question_type: QuestionType;
-}
-
-// مقدار پاسخ بر اساس نوع سؤال
-type AnswerValue = string | number | [number, number] | string[];
+type AnswerValue = string | number | string[];
 type AnswersMap = Record<string, AnswerValue | undefined>;
 
-// ====== داده نمونه ======
-const mockData: { questions: Question[] } = {
-    questions: [
-        {
-            id: "fbcde6c8-cc30-473d-a9e5-bfc26d87fae1",
-            options: ["بسیار نیاز دارم", "تا حدودی نیاز دارم", "نیاز دارم", "تا حدودی نیاز ندارم", "اصلاً نیاز ندارم"],
-            question_title: "درحال حاضر، چقدر احساس می‌کنی که نیاز به دور شدن از روزمرگی‌ها و آرامش داری؟",
-            question_type: "single_choice",
-        },
-        {
-            id: "2848d76e-9d2a-405e-b840-f537933315af",
-            options: ["جنگل", "کوهستان", "ساحل", "کویر"],
-            question_title: "به کدام نوع مقصد بیشتر علاقه‌مندی؟",
-            question_type: "multiple_choice",
-        },
-        {
-            id: "06e45c75-97f3-46df-96e1-c2c2efcd1702",
-            options: null,
-            question_title: "بودجه تقریبی هر نفر (میلیون تومان) را انتخاب کن.",
-            question_type: "numeric",
-        },
-        {
-            id: "e56325e4-a16c-4e66-8e48-a1c4465743b3",
-            options: null,
-            question_title: "بازه زمانی ترجیحی‌ات را مشخص کن.",
-            question_type: "range",
-        },
-        {
-            id: "f78593a3-c440-4ff9-9662-d6544618365a",
-            options: null,
-            question_title: "در یک جمله، حال‌وهوای سفری که دوست داری را توصیف کن.",
-            question_type: "string",
-        },
-        {
-            id: "41afce04-4fdf-4d01-8b91-61aa872ec634",
-            options: null,
-            question_title: "تاریخ تقریبی سفر را انتخاب کن.",
-            question_type: "date",
-        },
-    ],
-};
-
-// ====== کمکی‌ها ======
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
-const faOrdinals = ["اول", "دوم", "سوم", "چهارم", "پنجم", "ششم", "هفتم", "هشتم", "نهم", "دهم"];
 
-// ساخت آیتم‌های Steps با آیکون سفارشی (شماره داخل دایره)
 function makeStepsItems(total: number, current: number) {
     return Array.from({ length: total }, (_, i) => {
         const state = i < current ? "finish" : i === current ? "process" : "wait";
@@ -91,19 +34,58 @@ function makeStepsItems(total: number, current: number) {
     });
 }
 
-// ====== صفحه ======
+function valueToAnswerString(val: AnswerValue, type: QuestionKind): string {
+    if (type === "multiple_choice" && Array.isArray(val)) return val.join(",");
+    return String(val);
+}
+
+function parseAnswerForQuestion(answerStr: string, type: QuestionKind): AnswerValue | undefined {
+    if (answerStr == null) return undefined;
+    switch (type) {
+        case "single_choice":
+        case "string":
+        case "date":
+            return answerStr;
+        case "multiple_choice":
+            return answerStr.split(",").map((s) => s.trim()).filter(Boolean);
+        case "numeric": {
+            const n = Number(answerStr);
+            return Number.isFinite(n) ? n : undefined;
+        }
+        case "range": {
+            const n = parseInt(answerStr, 10);
+            return Number.isFinite(n) ? n : undefined;
+        }
+        default:
+            return undefined;
+    }
+}
+
 export default function QuestionsPage() {
-    const questions = mockData.questions;
+    const { data: exam, isLoading: isExamLoading, isError: isExamError } = useDefaultExam();
+    const { data: latest, isLoading: isLatestLoading, isError: isLatestError } = useLatestAnswers();
+
+    const router = useRouter();
+    const questions = useMemo<TQuestion[]>(
+        () => (exam?.questions ? exam.questions : []),
+        [exam?.questions]
+    );
     const total = questions.length;
 
     const [current, setCurrent] = useState(0);
     const [answers, setAnswers] = useState<AnswersMap>({});
 
-    const q = questions[current];
+    const prefilledRef = useRef(false);
 
+    // Mutations
+    const createAns = useCreateAnswer();
+    const finishExamMut = useFinishExam();
+
+    const q = questions[current];
     const canGoNext = useMemo(() => {
-        const val = answers[q?.id];
-        switch (q?.question_type) {
+        if (!q) return false;
+        const val = answers[q.id];
+        switch (q.question_type) {
             case "single_choice":
                 return typeof val === "string" && val.trim().length > 0;
             case "multiple_choice":
@@ -111,29 +93,83 @@ export default function QuestionsPage() {
             case "numeric":
                 return typeof val === "number";
             case "range":
-                return Array.isArray(val) && val.length === 2 && val.every((v) => typeof v === "number");
+                return typeof val === "number"; // یک درجه از طیف انتخاب می‌شود
             case "string":
                 return typeof val === "string" && val.trim().length > 0;
             case "date":
-                return typeof val === "string" && val.length > 0;
+                return typeof val === "string" && val.length > 0; // ISO از JalaliDatePicker
             default:
                 return false;
         }
     }, [answers, q]);
 
-    const handleNext = () => {
+    // فقط روی لود اولیه پری‌فیل و تعیین ایندکس اولیه
+    useEffect(() => {
+        if (prefilledRef.current) return;
+        if (!exam || !latest) return;
+        if (!questions.length) return;
+
+        // اگر آزمون قبلاً تکمیل شده، هیچ Pre-fill نکن
+        if (latest.is_filled === true) {
+            setAnswers({});
+            setCurrent(0);
+            prefilledRef.current = true;
+            return;
+        }
+
+        const prevMap: AnswersMap = {};
+        for (const a of latest.answers ?? []) {
+            const targetQ = questions.find((qq) => qq.id === a.question_id);
+            if (!targetQ) continue;
+            const parsed = parseAnswerForQuestion(a.answer, targetQ.question_type);
+            if (parsed !== undefined) {
+                prevMap[a.question_id] = parsed;
+            }
+        }
+        setAnswers(prevMap);
+
+        const firstUnansweredIdx = questions.findIndex((qq) => prevMap[qq.id] === undefined);
+        setCurrent(firstUnansweredIdx === -1 ? Math.max(0, questions.length - 1) : firstUnansweredIdx);
+
+        prefilledRef.current = true;
+    }, [exam, latest, questions]);
+
+    const handleNext = async () => {
+        if (!q || !exam) return;
         if (!canGoNext) {
             toastError("لطفاً پاسخ بده.");
             return;
         }
-        if (current < total - 1) setCurrent((c) => c + 1);
-        else toastSuccess("پرسشنامه تکمیل شد!");
+
+        const raw = answers[q.id]!;
+        const answerStr = valueToAnswerString(raw, q.question_type);
+
+        try {
+            await createAns.mutateAsync({
+                exam_id: exam.id,
+                question_id: q.id,
+                question_title: q.question_title,
+                answer: answerStr,
+            });
+
+            if (current === total - 1) {
+                await finishExamMut.mutateAsync(exam.id);
+
+                setAnswers({});
+                prefilledRef.current = false;
+                toastSuccess("پرسشنامه تکمیل شد!");
+                router.push("/questionnaires/plans");
+                return;
+            }
+            setCurrent((c) => Math.min(c + 1, total - 1));
+        } catch {
+            toastError("ثبت پاسخ/اتمام آزمون با خطا مواجه شد");
+        }
     };
 
     const handlePrev = () => setCurrent((c) => Math.max(0, c - 1));
 
-    // ورودی هر تیپ سؤال با ظاهر یکسان + نوقتایپ
-    const renderInput = (q: Question) => {
+    const renderInput = (q: TQuestion) => {
         const raw = answers[q.id];
 
         switch (q.question_type) {
@@ -148,7 +184,9 @@ export default function QuestionsPage() {
                                 onClick={() => setAnswers((s) => ({ ...s, [q.id]: opt }))}
                                 className={[
                                     "w-full text-right px-4 py-3 rounded-xl border transition",
-                                    selected === opt ? "border-blue-500 ring-2 ring-blue-200 bg-white" : "border-gray-200 bg-white hover:border-gray-300",
+                                    selected === opt
+                                        ? "border-blue-500 ring-2 ring-blue-200 bg-white"
+                                        : "border-gray-200 bg-white hover:border-gray-300",
                                 ].join(" ")}
                             >
                                 <span className="text-[14px]">{opt}</span>
@@ -159,7 +197,8 @@ export default function QuestionsPage() {
             }
 
             case "multiple_choice": {
-                const sel: string[] = Array.isArray(raw) && raw.every((v) => typeof v === "string") ? (raw as string[]) : [];
+                const sel: string[] =
+                    Array.isArray(raw) && raw.every((v) => typeof v === "string") ? (raw as string[]) : [];
                 return (
                     <div className="flex flex-col gap-3">
                         {q.options?.map((opt) => {
@@ -170,15 +209,18 @@ export default function QuestionsPage() {
                                     type="button"
                                     onClick={() =>
                                         setAnswers((s) => {
-                                            const curr: string[] = Array.isArray(s[q.id]) && (s[q.id] as unknown[]).every((v) => typeof v === "string")
-                                                ? (s[q.id] as string[])
-                                                : [];
+                                            const curr: string[] =
+                                                Array.isArray(s[q.id]) && (s[q.id] as unknown[]).every((v) => typeof v === "string")
+                                                    ? (s[q.id] as string[])
+                                                    : [];
                                             return { ...s, [q.id]: active ? curr.filter((x) => x !== opt) : [...curr, opt] };
                                         })
                                     }
                                     className={[
                                         "w-full text-right px-4 py-3 rounded-xl border transition",
-                                        active ? "border-blue-500 ring-2 ring-blue-200 bg-white" : "border-gray-200 bg-white hover:border-gray-300",
+                                        active
+                                            ? "border-blue-500 ring-2 ring-blue-200 bg-white"
+                                            : "border-gray-200 bg-white hover:border-gray-300",
                                     ].join(" ")}
                                 >
                                     <span className="text-[14px]">{opt}</span>
@@ -204,21 +246,35 @@ export default function QuestionsPage() {
             }
 
             case "range": {
-                const isNumArray = Array.isArray(raw) && raw.length === 2 && raw.every((v) => typeof v === "number");
-                const rangeVal: [number, number] = isNumArray ? (raw as [number, number]) : [20, 80];
+                // طیف لیکرت: options = [minLabel, maxLabel, count]
+                const minLabel = q.options?.[0] || "کمترین";
+                const maxLabel = q.options?.[1] || "بیشترین";
+                const countRaw = q.options?.[2];
+                const count = Math.min(11, Math.max(2, Number.parseInt(String(countRaw ?? "5"), 10) || 5));
+                const selected = typeof raw === "number" ? raw : undefined;
+
                 return (
-                    <div className="rounded-xl border border-gray-200 bg-white p-5">
-                        <Slider
-                            range
-                            tooltip={{ open: true }}
-                            value={rangeVal}
-                            onChange={(val) => {
-                                if (Array.isArray(val) && val.length === 2) {
-                                    const safe = val.every((v) => typeof v === "number") ? (val as [number, number]) : rangeVal;
-                                    setAnswers((s) => ({ ...s, [q.id]: safe }));
-                                }
-                            }}
-                        />
+                    <div>
+                        <div className="rounded-2xl bg-neutral-800 text-white p-1 flex gap-1 select-none">
+                            {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
+                                <button
+                                    key={n}
+                                    type="button"
+                                    onClick={() => setAnswers((s) => ({ ...s, [q.id]: n }))}
+                                    className={[
+                                        "flex-1 py-2 md:py-3 rounded-xl text-center font-bold transition",
+                                        selected === n ? "bg-white text-black" : "bg-transparent hover:bg-white/10",
+                                    ].join(" ")}
+                                >
+                                    {toFa(n)}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="mt-2 flex items-center justify-between text-xs text-gray-600">
+                            <span>{minLabel}</span>
+                            <span>{maxLabel}</span>
+                        </div>
                     </div>
                 );
             }
@@ -237,13 +293,13 @@ export default function QuestionsPage() {
             }
 
             case "date": {
-                const dateVal: Dayjs | null = typeof raw === "string" && raw ? dayjs(raw) : null;
+                const value = typeof raw === "string" ? raw : null;
                 return (
                     <div className="rounded-xl border border-gray-200 bg-white p-4">
-                        <DatePicker
-                            className="w-full"
-                            value={dateVal}
-                            onChange={(_, dateString) => setAnswers((s) => ({ ...s, [q.id]: dateString }))}
+                        <JalaliDatePicker
+                            value={value}
+                            onChange={(iso) => setAnswers((s) => ({ ...s, [q.id]: iso ?? undefined }))}
+                            placeholder="تاریخ مورد نظر"
                         />
                     </div>
                 );
@@ -254,6 +310,28 @@ export default function QuestionsPage() {
         }
     };
 
+    // --- رندر ---
+    if (isExamLoading || isLatestLoading) {
+        return (
+            <main className="min-h-[100dvh] flex items-center justify-center px-6">
+                <div className="w-full max-w-[920px] space-y-4">
+                    <Skeleton active paragraph={{ rows: 4 }} />
+                    <Skeleton active paragraph={{ rows: 8 }} />
+                </div>
+            </main>
+        );
+    }
+
+    if (isExamError || isLatestError || !exam || total === 0) {
+        return (
+            <main className="min-h-[100dvh] flex items-center justify-center px-6">
+                <div className="w-full max-w-[720px]">
+                    <Empty description="پرسشنامه‌ای برای نمایش وجود ندارد" />
+                </div>
+            </main>
+        );
+    }
+
     return (
         <main className="min-h-[100dvh] bg-white flex items-start justify-center" dir="rtl">
             <section className="w-full max-w-[920px] px-4 md:px-8 pt-8 md:pt-14 pb-10">
@@ -263,12 +341,12 @@ export default function QuestionsPage() {
 
                 {/* تیتر */}
                 <div className="mt-6 md:mt-10 text-center">
-                    <div className="text-sm text-blue-600 font-bold">سوال {faOrdinals[current] || current + 1}</div>
+                    <div className="text-sm text-blue-600 font-bold">سوال {toFa(current + 1)}</div>
                     <h1 className="mt-2 text-[18px] md:text-[22px] font-extrabold leading-9">{q.question_title}</h1>
                     <p className="mt-2 text-gray-400 text-[13px]">یک گزینه را انتخاب کن.</p>
                 </div>
 
-                {/* گزینه‌ها / ورودی */}
+                {/* ورودی‌ها */}
                 <div className="mt-6 md:mt-8 max-w-[540px] mx-auto">{renderInput(q)}</div>
 
                 {/* دکمه‌ها */}
@@ -277,11 +355,18 @@ export default function QuestionsPage() {
                         size="large"
                         className="h-11 flex-1 rounded-xl bg-gray-100 border-0 text-gray-600 hover:!bg-gray-200"
                         onClick={handlePrev}
-                        disabled={current === 0}
+                        disabled={current === 0 || createAns.isPending || finishExamMut.isPending}
                     >
                         بازگشت
                     </Button>
-                    <Button type="primary" size="large" className="h-11 flex-1 rounded-xl font-bold" onClick={handleNext}>
+                    <Button
+                        type="primary"
+                        size="large"
+                        className="h-11 flex-1 rounded-xl font-bold"
+                        onClick={handleNext}
+                        loading={createAns.isPending || finishExamMut.isPending}
+                        disabled={!canGoNext}
+                    >
                         {current === total - 1 ? "اتمام" : "ادامه"}
                     </Button>
                 </div>

@@ -1,52 +1,89 @@
+// src/components/home/contactUs/HeadOffice.tsx
 "use client";
 
-import {  FaPhoneAlt, FaEnvelope } from "react-icons/fa";
+import { FaPhoneAlt, FaEnvelope } from "react-icons/fa";
+import { getStr, isRecord } from "@/utils/functions";
 
-export default function HeadOffice() {
+interface Props {
+    /** JSON: sections.contact_methods */
+    data?: unknown;
+}
+
+// تبدیل ارقام فارسی به لاتین
+function toLatinDigits(str: string): string {
+    const fa = "۰۱۲۳۴۵۶۷۸۹";
+    return str.replace(/[۰-۹]/g, (d) => String(fa.indexOf(d)));
+}
+
+// ساخت href مناسب برای tel:
+function makeTelHref(raw: string): string {
+    const ascii = toLatinDigits(raw);
+    let cleaned = ascii.replace(/[^\d+]/g, ""); // فقط رقم و +
+    if (cleaned.startsWith("00")) cleaned = `+${cleaned.slice(2)}`; // 00 -> +
+    return `tel:${cleaned}`;
+}
+
+export default function HeadOffice({ data }: Props) {
+    const rec = isRecord(data) ? data : {};
+
+    const contactTitle = getStr(rec, "contact_title", "راه ارتباطی ما");
+
+    const emailTitle = getStr(rec, "email_title", "ایمیل");
+    const emailValue = getStr(rec, "email_value", "support@naboz.com");
+
+    const phoneTitle = getStr(rec, "support_phone_title", "تلفن پشتیبانی");
+    const phoneValue = getStr(rec, "support_phone_value", "021-4422-1111");
+
+    const hasEmail = emailValue.trim().length > 0;
+    const hasPhone = phoneValue.trim().length > 0;
+
+    // اگر هیچ اطلاعات تماسی نداشتیم، چیزی رندر نکن
+    if (!hasEmail && !hasPhone) return null;
+
     return (
         <section className="mx-auto max-w-7xl px-4 py-20">
             <div className="grid gap-10 md:grid-cols-2 md:gap-16">
                 <div className="flex flex-col justify-between">
                     <div>
                         <h2 className="mb-4 text-right font-modam text-2xl font-bold">
-                            راه ارتباطی ما
+                            {contactTitle}
                         </h2>
-
-                        {/*<p className="mb-8 leading-8 text-gray-700">*/}
-                        {/*    در این تور، هر روز با یک برنامه دقیق و از پیش‌طراحی‌شده همراه*/}
-                        {/*    خواهی بود؛ برنامه‌ای که با دقت و توجه به جزئیات چیده شده تا هم فرصت*/}
-                        {/*</p>*/}
                     </div>
 
-                    <div
-                        className="grid gap-6 grid-cols-2 sm:grid-cols-2 text-center">
-                        {/*<div className="flex flex-col items-center gap-2">*/}
-                        {/*    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-main-blue/10 text-main-blue"><FaMapMarkerAlt size={20} /></span>*/}
-                        {/*    <h4 className="font-bold">کد پستی</h4>*/}
-                        {/*    <p className="text-sm text-gray-600">1234-4212-56789-0880</p>*/}
-                        {/*</div>*/}
+                    <div className="grid grid-cols-2 gap-6 text-center sm:grid-cols-2">
+                        {hasEmail && (
+                            <div className="flex flex-col items-center gap-2">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-main-blue/10 text-main-blue">
+                  <FaEnvelope size={20} />
+                </span>
+                                <h4 className="font-bold">{emailTitle}</h4>
+                                <a
+                                    href={`mailto:${emailValue}`}
+                                    className="text-sm text-gray-600 ltr:text-left hover:text-main-blue"
+                                    dir="ltr"
+                                >
+                                    {emailValue}
+                                </a>
+                            </div>
+                        )}
 
-                        <div className="flex flex-col items-center gap-2">
-                            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-main-blue/10 text-main-blue"><FaEnvelope size={20} /></span>
-                            <h4 className="font-bold">ایمیل</h4>
-                            <p className="text-sm text-gray-600">support@naboz.com</p>
-                        </div>
-
-                        <div className="flex flex-col items-center gap-2">
-                            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-main-blue/10 text-main-blue"><FaPhoneAlt size={20} /></span>
-                            <h4 className="font-bold">تلفن پشتیبانی</h4>
-                            <p className="text-sm text-gray-600 ltr:text-left">021-4422-1111</p>
-                        </div>
+                        {hasPhone && (
+                            <div className="flex flex-col items-center gap-2">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-main-blue/10 text-main-blue">
+                  <FaPhoneAlt size={20} />
+                </span>
+                                <h4 className="font-bold">{phoneTitle}</h4>
+                                <a
+                                    href={makeTelHref(phoneValue)}
+                                    className="text-sm text-gray-600 ltr:text-left hover:text-main-blue"
+                                    dir="ltr"
+                                >
+                                    {phoneValue}
+                                </a>
+                            </div>
+                        )}
                     </div>
                 </div>
-                {/*<div className="overflow-hidden rounded-xl shadow">*/}
-                {/*    <iframe*/}
-                {/*        title="Tourilo HQ"*/}
-                {/*        src="https://maps.google.com/maps?q=tehran%20iran&t=&z=13&ie=UTF8&iwloc=&output=embed"*/}
-                {/*        className="h-72 w-full border-0"*/}
-                {/*        loading="lazy"*/}
-                {/*    />*/}
-                {/*</div>*/}
             </div>
         </section>
     );

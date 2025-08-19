@@ -1,13 +1,13 @@
-// src/components/dashboard/manager/admins/AdminModal.tsx
 "use client";
 
 import React, { useEffect, useMemo } from "react";
-import { Modal, Input, Button } from "antd";
+import { Modal, Input } from "antd";
 import { Controller, useForm } from "react-hook-form";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useCreateAdmin, useUpdateAdmin } from "@/hooks/admin/useAdmin";
-import type { UpdateAdminPayload } from "@/types/types"; // اگر این تایپ در این مسیر نیست، از "@/api/users/userService" ایمپورت کن.
+import type { UpdateAdminPayload } from "@/types/types";
+import { toastError } from "@/utils/toast";
 
 type Admin = {
     id?: string;
@@ -36,6 +36,7 @@ type FormValues = {
 export default function AdminModal({ open, onClose, initialData, onSuccess }: Props) {
     const isEdit = useMemo(() => Boolean(initialData?.id), [initialData]);
 
+    // schema بدون useMemo و وابسته به isEdit
     const schema: yup.ObjectSchema<FormValues> = yup.object({
         username: yup
             .string()
@@ -86,17 +87,17 @@ export default function AdminModal({ open, onClose, initialData, onSuccess }: Pr
             if (isEdit && initialData?.id) {
                 const payload: UpdateAdminPayload = { admin_id: initialData.id, username };
                 if (values.password) payload.password = values.password;
-
                 await updateMutation.mutateAsync(payload);
             } else {
-                // در حالت ساخت، yup تضمین می‌کند password وجود دارد و ≥۸ کاراکتر است
+                // در حالت ساخت، yup تضمین می‌کند password موجود و ≥۸ است
                 await createMutation.mutateAsync({ username, password: values.password! });
             }
 
             onSuccess?.();
             reset({ username: "", password: "" });
+            onClose();
         } catch {
-            // می‌تونی اینجا onError?.(message) هم صدا بزنی
+            toastError("با خطا روبه‌رو شد");
         }
     };
 
@@ -110,32 +111,28 @@ export default function AdminModal({ open, onClose, initialData, onSuccess }: Pr
                 onClose();
             }}
             title={isEdit ? "ویرایش ادمین" : "ایجاد ادمین جدید"}
-            footer={
-                <div className="flex gap-2 justify-end">
-                    <Button
-                        onClick={() => {
-                            reset({ username: "", password: "" });
-                            onClose();
-                        }}
-                    >
-                        انصراف
-                    </Button>
-                    <Button type="primary" loading={loading} onClick={handleSubmit(onSubmit)}>
-                        {isEdit ? "ذخیره تغییرات" : "ایجاد ادمین"}
-                    </Button>
-                </div>
-            }
-            destroyOnClose
+            okText={isEdit ? "ذخیره" : "ایجاد"}
+            cancelText="انصراف"
+            confirmLoading={loading}
+            onOk={handleSubmit(onSubmit)}
+            className="admin-modal"
+            centered
+            destroyOnHidden
         >
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" dir="rtl">
+            <form className="space-y-4" dir="rtl">
                 <div>
                     <label className="block mb-1 font-medium">نام کاربری (شماره موبایل)</label>
                     <Controller
-                        disabled={Boolean(initialData?.username)}
                         control={control}
                         name="username"
                         render={({ field }) => (
-                            <Input {...field} placeholder="مثلاً 09123456789" inputMode="numeric" maxLength={11} />
+                            <Input
+                                {...field}
+                                disabled={isEdit}
+                                placeholder="مثلاً 09123456789"
+                                inputMode="numeric"
+                                maxLength={11}
+                            />
                         )}
                     />
                     {errors.username && <div className="text-red-500 text-xs mt-1">{errors.username.message}</div>}
@@ -150,14 +147,12 @@ export default function AdminModal({ open, onClose, initialData, onSuccess }: Pr
                             <Input.Password
                                 {...field}
                                 placeholder={isEdit ? "برای تغییر وارد کنید (اختیاری)" : "حداقل ۸ کاراکتر"}
+                                autoComplete="new-password"
                             />
                         )}
                     />
                     {errors.password && <div className="text-red-500 text-xs mt-1">{errors.password.message}</div>}
                 </div>
-
-                {/* ارسال با Enter */}
-                <button type="submit" className="hidden" />
             </form>
         </Modal>
     );

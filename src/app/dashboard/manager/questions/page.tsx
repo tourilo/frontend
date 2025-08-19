@@ -39,6 +39,7 @@ const kindLabel: Record<QuestionType, string> = {
     date: "پاسخ تاریخ",
 };
 
+
 export default function QuestionsPage() {
     const [query, setQuery] = useState("");
     const [kind, setKind] = useState<QuestionType | "all">("all");
@@ -185,9 +186,16 @@ export default function QuestionsPage() {
                                         </div>
                                     )}
 
-                                    {["numeric", "range", "string", "date"].includes(q.question_type) && (
+                                    {q.question_type === "range" ? (
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <Tag> {kindLabel[q.question_type]} </Tag>
+                                            <Tag color="default">کمترین: {q.options?.[0] ?? "-"}</Tag>
+                                            <Tag color="default">بیشترین: {q.options?.[1] ?? "-"}</Tag>
+                                            <Tag color="default">تعداد: {q.options?.[2] ?? "-"}</Tag>
+                                        </div>
+                                    ) : (["numeric", "string", "date"].includes(q.question_type) && (
                                         <Tag>{kindLabel[q.question_type as QuestionType]}</Tag>
-                                    )}
+                                    ))}
                                 </Card>
                             ))}
                         </div>

@@ -1,6 +1,5 @@
 import React from "react";
 import Footer from "@/components/home/Footer";
-import Navbar from "@/components/home/Navbar";
 
 export default function RootLayout({
   children,
@@ -9,7 +8,6 @@ export default function RootLayout({
 }>) {
   return (
     <div>
-      <Navbar/>
       {children}
       <Footer/>
     </div>

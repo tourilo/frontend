@@ -9,6 +9,8 @@ import {usePathname, useRouter} from "next/navigation";
 import Image from "next/image";
 import {useAuthStore} from "@/store/authStore";
 import UserDropdown from "@/components/dashboard/user/UserDropdown";
+import ManagerDropdown from "@/components/dashboard/manager/ManagerDropdown";
+import AdminDropdown from "@/components/dashboard/admin/AdminDropdown";
 
 const links = [
     {href: "/", label: "صفحه اصلی"},
@@ -49,7 +51,13 @@ export default function WhiteNavbar() {
 
                     <div>
                         {user ? (
-                            <UserDropdown/>
+                            user?.role === "manager" ? (
+                                <ManagerDropdown />
+                            ) : user?.role === "admin" ? (
+                                <AdminDropdown />
+                            ) : (
+                                <UserDropdown />
+                            )
                         ) : (
                             <Button
                                 ghost

@@ -15,7 +15,6 @@ async function forward(
 ) {
     const url = buildTarget(req, path);
 
-    // ✅ بدون یونین: هدرها را صریح بساز
     const headers: Record<string, string> = {};
     const access = req.cookies.get("accessToken")?.value;
     if (access) headers.Authorization = `Bearer ${access}`;
