@@ -1,6 +1,8 @@
 // app/api/proxy/[...path]/route.ts
 import { NextRequest } from "next/server";
 
+export const runtime = "nodejs";
+
 const backend = process.env.NEXT_PUBLIC_BACKEND_URL!;
 
 function buildTarget(req: NextRequest, path: string[]) {
@@ -15,20 +17,36 @@ async function forward(
 ) {
     const url = buildTarget(req, path);
 
-    const headers: Record<string, string> = {};
-    const access = req.cookies.get("accessToken")?.value;
-    if (access) headers.Authorization = `Bearer ${access}`;
+    const headers = new Headers();
+    req.headers.forEach((value, key) => {
+        const k = key.toLowerCase();
+        if (k === "host" || k === "content-length" || k === "connection") return;
+        headers.set(key, value);
+    });
 
-    const init: RequestInit = { method, headers };
+    const access = req.cookies.get("accessToken")?.value;
+    if (access) headers.set("Authorization", `Bearer ${access}`);
+
+    const init: RequestInit & { duplex?: "half" } = { method, headers };
 
     if (method !== "GET") {
-        const ct = req.headers.get("content-type");
-        if (ct) headers["Content-Type"] = ct;
-        init.body = await req.text();
+        const ct = req.headers.get("content-type")?.toLowerCase() ?? "";
+        const isMultipart = ct.startsWith("multipart/form-data");
+
+        if (isMultipart) {
+            init.body = req.body;
+            init.duplex = "half";
+        } else {
+
+            const raw = await req.text();
+            init.body = raw;
+        }
     }
 
     const resp = await fetch(url, init);
-    return new Response(resp.body, { status: resp.status, headers: resp.headers });
+
+    const outHeaders = new Headers(resp.headers);
+    return new Response(resp.body, { status: resp.status, headers: outHeaders });
 }
 
 export async function GET(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {

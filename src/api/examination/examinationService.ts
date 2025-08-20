@@ -30,7 +30,6 @@ export const getExam = async (id: string): Promise<Examination> => {
     return data;
 };
 
-
 export const updateExam = async (
     id: string,
     payload: UpdateExamPayload

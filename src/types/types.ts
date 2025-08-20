@@ -414,3 +414,73 @@ export interface GeneratePlanResponse {
         fa?: string;
     };
 }
+
+// --- Destination
+
+export interface Destination {
+    id: string;
+    title: string;
+    description: string;
+    main_image_url: string;
+    gallery_images: string[];
+    latitude: number;
+    longitude: number;
+    required_items: string[];
+    facilities: string[];
+}
+
+
+export interface CreateDestinationDto {
+    title: string;
+    description: string;
+    main_image_url: string;
+    gallery_images: string[];
+    latitude: number;
+    longitude: number;
+    required_items: string[];
+    facilities: string[];
+}
+
+export interface UpdateDestinationDto {
+    title?: string;
+    description?: string;
+    main_image_url?: string;
+    gallery_images?: string[];
+    latitude?: number;
+    longitude?: number;
+    required_items?: string[];
+    facilities?: string[];
+}
+
+export interface GetDestinationsParams {
+    title?: string;
+    page?: number;
+    page_size?: number;
+}
+
+export interface GetDestinationsResponse {
+    content: Destination[];
+    pageable: Pageable;
+}
+
+
+export type MediaUploadResponse = {
+    filename: string;
+    height: number;
+    message: { en: string; fa: string };
+    mime: string;
+    relative_path: string;
+    size_bytes: number;
+    url: string;
+    width: number;
+};
+
+export type MediaRemoveRequest = {
+    url: string;
+};
+
+
+export type MediaRemoveResponse = {
+    message?: { en?: string; fa?: string };
+} & Record<string, unknown>;
+

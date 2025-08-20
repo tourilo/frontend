@@ -1,0 +1,136 @@
+// src/components/destinations/DestinationHero.tsx
+"use client";
+
+import {useMemo, useState} from "react";
+import Image from "next/image";
+import {Modal} from "antd";
+import {Swiper, SwiperSlide} from "swiper/react";
+import {Autoplay, Pagination} from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import type {Destination} from "@/types/types";
+import {FiMoreHorizontal} from "react-icons/fi";
+
+export default function DestinationHero({destination}: { destination: Destination }) {
+
+    const gallery = useMemo(() => Array.isArray(destination.gallery_images) ? destination.gallery_images.filter(Boolean) : [],
+        [destination.gallery_images])
+
+    const images = useMemo(
+        () => [destination.main_image_url, ...gallery].filter(Boolean),
+        [destination.main_image_url, gallery]
+    );
+
+    const [openLightbox, setOpenLightbox] = useState(false);
+
+    return (
+        <section className="relative" dir="rtl">
+            {/* تیتر */}
+            {/* بدنه: توضیح + تصویر */}
+            <div className="mt-4 grid gap-6 md:grid-cols-2">
+                {/* توضیحات */}
+                <div>
+                    <h1 className="mb-5 font-modam text-2xl md:text-3xl font-extrabold text-gray-900">
+                        {destination.title}
+                    </h1>
+                    <div className="order-2 md:order-1">
+                        <p className="leading-8 text-gray-700 text-justify">
+                            {destination.description || "—"}
+                        </p>
+                    </div>
+                </div>
+
+                {/* تصویر بزرگ */}
+                <div className="order-1 md:order-2">
+                    <div className="relative h-52 sm:h-64 md:h-72 w-full overflow-hidden rounded-2xl">
+                        {images.length ? (
+                            <Image
+                                src={images[0]}
+                                alt={destination.title}
+                                fill
+                                sizes="(max-width:768px) 100vw, 50vw"
+                                className="object-cover"
+                                priority
+                            />
+                        ) : (
+                            <div
+                                className="grid h-full w-full place-items-center rounded-2xl bg-gray-100 text-gray-400">
+                                بدون تصویر
+                            </div>
+                        )}
+                    </div>
+
+                    {/* گالری بندانگشتی + دکمه مشاهده بیشتر */}
+                    <div className="mt-3 flex items-center gap-2">
+                        <div className="flex items-center gap-2 overflow-x-auto">
+                            {images.slice(1, 4).map((src, i) => (
+                                <button
+                                    key={`${src}-${i}`}
+                                    type="button"
+                                    className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-gray-200"
+                                    onClick={() => setOpenLightbox(true)}
+                                    aria-label="نمایش گالری"
+                                >
+                                    <Image
+                                        src={src}
+                                        alt={`${destination.title} - ${i + 1}`}
+                                        fill
+                                        sizes="96px"
+                                        className="object-cover"
+                                    />
+                                </button>
+                            ))}
+                        </div>
+
+                        {images.length > 1 && (
+                            <button
+                                type="button"
+                                onClick={() => setOpenLightbox(true)}
+                                className="ml-auto flex shrink-0 items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
+                            >
+                                <FiMoreHorizontal className="text-lg"/>
+                                مشاهده بیشتر
+                            </button>
+                        )}
+                    </div>
+                </div>
+            </div>
+
+            {/* لایت‌باکس گالری */}
+            <Modal
+                open={openLightbox}
+                footer={null}
+                onCancel={() => setOpenLightbox(false)}
+                centered
+                width={900}
+                className="!p-0"
+            >
+                {images.length > 0 ? (
+                    <Swiper
+                        modules={[Autoplay, Pagination]}
+                        autoplay={{delay: 3500, disableOnInteraction: false}}
+                        pagination={{clickable: true}}
+                        spaceBetween={8}
+                    >
+                        {images.map((src, idx) => (
+                            <SwiperSlide key={`${src}-${idx}`}>
+                                <div className="relative h-[60vh] w-full overflow-hidden rounded-xl">
+                                    <Image
+                                        src={src}
+                                        alt={`${destination.title} - ${idx + 1}`}
+                                        fill
+                                        sizes="100vw"
+                                        className="object-contain bg-black/5"
+                                        priority={idx === 0}
+                                    />
+                                </div>
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                ) : (
+                    <div className="grid h-80 place-items-center text-gray-400">بدون تصویر</div>
+                )}
+            </Modal>
+        </section>
+    );
+}
