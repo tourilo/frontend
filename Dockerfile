@@ -1,7 +1,9 @@
 FROM node:20-bullseye-slim AS deps
 WORKDIR /app
 # Optional: faster builds + smaller image
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+RUN sed -i '/bullseye-updates/d' /etc/apt/sources.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 RUN npm ci
