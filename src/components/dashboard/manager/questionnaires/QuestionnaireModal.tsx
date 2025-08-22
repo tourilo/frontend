@@ -170,7 +170,7 @@ export default function QuestionnaireModal({
             cancelText="انصراف"
             confirmLoading={isSubmitting || createMut.isPending || updateMut.isPending}
             onOk={handleSubmit(submit)}
-            className="questionnaire-modal"
+            className="questionnaire-modal full-modal"
             centered
             destroyOnClose
         >

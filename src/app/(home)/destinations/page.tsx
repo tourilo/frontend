@@ -23,8 +23,8 @@ export default async function Destinations() {
         <div className="">
             <WhiteNavbar/>
             <HeroDestinations data={sections?.introduction}/>
-            <PopularDestinations data={sections?.best_destination}/>
             <TourGridWithPagination pageSize={8}/>
+            <PopularDestinations data={sections?.best_destination}/>
         </div>
     );
 }

@@ -9,6 +9,7 @@ import type { Destination } from "@/types/types";
 import DestinationHero from "@/components/destinations/DestinationHero";
 import DestinationKitsAndFacilities from "@/components/destinations/DestinationKitsAndFacilities";
 import DestinationMap from "@/components/destinations/DestinationMap";
+import DestinationTours from "@/components/destinations/DestinationTours";
 
 type Props = { id: string; callbackUrl: string };
 
@@ -71,6 +72,7 @@ export default function DestinationDetailShell({ id, callbackUrl }: Props) {
 
             <DestinationHero destination={destination} />
             <DestinationKitsAndFacilities destination={destination} />
+            <DestinationTours destination={destination} />
             <DestinationMap destination={destination} />
         </main>
     );

@@ -1,12 +1,12 @@
 // src/app/(dashboard)/dashboard/user/page.tsx
-import DashboardManagerSidebar from "@/components/dashboard/manager/DashboardManagerSidebar";
+import DashboardAdminSidebar from "@/components/dashboard/admin/DashboardAdminSidebar";
 
 
 export default function DashboardHome() {
     return (
         <>
             <div className="md:hidden mb-6">
-                <DashboardManagerSidebar />
+                <DashboardAdminSidebar/>
             </div>
         </>
     );

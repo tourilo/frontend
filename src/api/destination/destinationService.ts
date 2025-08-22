@@ -36,7 +36,6 @@ export const updateDestination = async (
     return data;
 };
 
-// Delete
 export async function deleteDestination(id: string): Promise<void> {
     await apiClient.delete(`${BASE}/${id}`);
 }

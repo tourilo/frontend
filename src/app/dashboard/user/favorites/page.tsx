@@ -1,96 +1,100 @@
+// src/app/favorites/page.tsx  (یا همان فایل قبلی FavoritesPage)
 "use client";
 
 import { useState, useMemo } from "react";
-import { Input } from "antd";
+import { Tabs, Input, Skeleton, Empty, Alert } from "antd";
+import type { TabsProps } from "antd";
 import TourCard from "@/components/tour/TourCard/TourCard";
-import {Tour} from "@/components/tour/TourCard/TourCard";
+import PlanCard from "@/components/plans/PlanCard";
+import type { Tour, Plan } from "@/types/types";
+import { useFavoriteTours, useFavoritePlans } from "@/hooks/favorites/useFavorites";
 
-const mockTours: Tour[] = [
-    {
-        id: 1,
-        title: "تور ماسال (ساحل یاس)",
-        city: "لاهیجان",
-        province: "گیلان",
-        start: "۱۴ خرداد",
-        end: "۱۸ خرداد",
-        rating: 4.5,
-        votes: 72,
-        price: "11,498,000",
-        image: "/gallery/5.jpg",
-    },
-    {
-        id: 2,
-        title: "تور جنگل الیسا",
-        city: "ماسال",
-        province: "گیلان",
-        start: "۱۴ خرداد",
-        end: "۱۸ خرداد",
-        rating: 4.6,
-        votes: 80,
-        price: "9,780,000",
-        image: "/gallery/1.jpg",
-    },
-    {
-        id: 3,
-        title: "تور ساحل یاس",
-        city: "چابهار",
-        province: "سیستان",
-        start: "۱۵ تیر",
-        end: "۱۹ تیر",
-        rating: 4.4,
-        votes: 63,
-        price: "13,240,000",
-        image: "/gallery/2.jpg",
-    },
-    {
-        id: 4,
-        title: "تور تنگه ارم",
-        city: "شیراز",
-        province: "فارس",
-        start: "۲۱ مرداد",
-        end: "۲۵ مرداد",
-        rating: 4.7,
-        votes: 51,
-        price: "10,550,000",
-        image: "/gallery/3.jpg",
-    },
-];
+const PAGE_SIZE = 12;
 
 export default function FavoritesPage() {
+    const [active, setActive] = useState<"tours" | "plans">("tours");
     const [query, setQuery] = useState("");
 
-    const filtered = useMemo(() => {
-        const q = query.trim();
-        if (!q) return mockTours;
-        return mockTours.filter((t) =>
-            (t.title + t.city + t.province).includes(q)
+    // پارامترهای مشترک کوئری
+    const qParams = useMemo(
+        () => ({ page: 1, page_size: PAGE_SIZE, title: query.trim() || undefined }),
+        [query]
+    );
+
+    // هوک‌ها
+    const toursQ = useFavoriteTours(qParams);
+    const plansQ = useFavoritePlans(qParams);
+
+    const renderLoadingGrid = (count = 8) => (
+        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: count }).map((_, i) => (
+                <article key={i} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <Skeleton.Image active className="!w-full !h-40 !rounded-none" />
+                    <div className="p-4 space-y-2">
+                        <Skeleton active title={{ width: "80%" }} paragraph={false} />
+                        <Skeleton active title={false} paragraph={{ rows: 2 }} />
+                    </div>
+                </article>
+            ))}
+        </div>
+    );
+
+    const ToursTab = () => {
+        if (toursQ.isLoading) return renderLoadingGrid();
+        if (toursQ.isError) return <Alert type="error" message="خطا در دریافت تورهای موردعلاقه" showIcon />;
+        const items: Tour[] = toursQ.data?.content ?? [];
+        if (items.length === 0) return <Empty description="توری در علاقه‌مندی‌ها نیست" />;
+        return (
+            <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((t) => (
+                    <TourCard key={t.id} tour={t} />
+                ))}
+            </div>
         );
-    }, [query]);
+    };
+
+    const PlansTab = () => {
+        if (plansQ.isLoading) return renderLoadingGrid();
+        if (plansQ.isError) return <Alert type="error" message="خطا در دریافت پلن‌های موردعلاقه" showIcon />;
+        const items: Plan[] = plansQ.data?.content ?? [];
+        if (items.length === 0) return <Empty description="پلنی در علاقه‌مندی‌ها نیست" />;
+        return (
+            <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                {items.map((p) => (
+                    <PlanCard key={p.id} plan={p} />
+                ))}
+            </div>
+        );
+    };
+
+    const tabs: TabsProps["items"] = [
+        { key: "tours", label: "تورها", children: <ToursTab /> },
+        { key: "plans", label: "پلن‌ها", children: <PlansTab /> },
+    ];
 
     return (
-        <section className="space-y-6">
+        <section className="space-y-6" dir="rtl">
             <h1 className="text-lg font-bold">علاقه‌مندی‌ها</h1>
 
-            <Input
-                placeholder="جست‌وجوی تور یا مقصد…"
-                size="large"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="max-w-md"
-            />
-
-            <div
-                className="mt-5 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                {filtered.map((tour) => (
-                    <TourCard key={tour.id} tour={tour} />
-                ))}
-
-                {filtered.length === 0 && (
-                    <p className="col-span-full text-center text-gray-500">
-                        نتیجه‌ای یافت نشد.
-                    </p>
-                )}
+            <div className="flex items-center gap-3">
+                <Input
+                    placeholder="جست‌وجوی عنوان…"
+                    size="large"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    onPressEnter={() => void 0}
+                    className="max-w-md"
+                    allowClear
+                />
             </div>
+
+            <Tabs
+                className="centered-tabs"
+                activeKey={active}
+                onChange={(k) => setActive(k as "tours" | "plans")}
+                items={tabs}
+                destroyInactiveTabPane
+            />
         </section>
     );
 }

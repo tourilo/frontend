@@ -10,19 +10,19 @@ const toFa = (s: string | number) =>
     String(s).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 
 
-function formatFaDate(iso?: string) {
-    if (!iso) return "";
-    try {
-        const d = new Date(iso);
-        return new Intl.DateTimeFormat("fa-IR", {
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-        }).format(d);
-    } catch {
-        return "";
-    }
-}
+// function formatFaDate(iso?: string) {
+//     if (!iso) return "";
+//     try {
+//         const d = new Date(iso);
+//         return new Intl.DateTimeFormat("fa-IR", {
+//             year: "numeric",
+//             month: "2-digit",
+//             day: "2-digit",
+//         }).format(d);
+//     } catch {
+//         return "";
+//     }
+// }
 
 
 function buildGallery(plan: Plan): string[] {
@@ -47,9 +47,9 @@ export default function PlanHero({ plan }: Props) {
         description,
         duration_days,
         duration_nights,
-        start_date,
-        rating,
-        rating_count,
+        // start_date,
+        // rating,
+        // rating_count,
     } = plan;
 
     const images = useMemo(() => buildGallery(plan), [plan]);
@@ -73,15 +73,15 @@ export default function PlanHero({ plan }: Props) {
 
                     {/* چیپ‌ها */}
                     <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        {typeof rating === "number" && rating_count !== undefined ? (
-                            <div className="rounded-2xl bg-gray-50 p-4 shadow-sm">
-                                <div className="text-xs text-gray-500 mb-1">امتیاز تور</div>
-                                <div className="font-extrabold">
-                                    {toFa(rating.toFixed(1))}{" "}
-                                    <span className="text-gray-400 text-xs">({rating_count} نظر)</span>
-                                </div>
-                            </div>
-                        ) : null}
+                        {/*{typeof rating === "number" && rating_count !== undefined ? (*/}
+                        {/*    <div className="rounded-2xl bg-gray-50 p-4 shadow-sm">*/}
+                        {/*        <div className="text-xs text-gray-500 mb-1">امتیاز تور</div>*/}
+                        {/*        <div className="font-extrabold">*/}
+                        {/*            {toFa(rating.toFixed(1))}{" "}*/}
+                        {/*            <span className="text-gray-400 text-xs">({rating_count} نظر)</span>*/}
+                        {/*        </div>*/}
+                        {/*    </div>*/}
+                        {/*) : null}*/}
 
                         {/* مدت زمان سفر */}
                         <div className="rounded-2xl bg-gray-50 p-4 shadow-sm">
@@ -93,13 +93,13 @@ export default function PlanHero({ plan }: Props) {
                             </div>
                         </div>
 
-                        {/* تاریخ رفت */}
-                        <div className="rounded-2xl bg-gray-50 p-4 shadow-sm">
-                            <div className="text-xs text-gray-500 mb-1">تاریخ رفت</div>
-                            <div className="font-extrabold">
-                                {start_date ? toFa(formatFaDate(start_date)) : "—"}
-                            </div>
-                        </div>
+                        {/*/!* تاریخ رفت *!/*/}
+                        {/*<div className="rounded-2xl bg-gray-50 p-4 shadow-sm">*/}
+                        {/*    <div className="text-xs text-gray-500 mb-1">تاریخ رفت</div>*/}
+                        {/*    <div className="font-extrabold">*/}
+                        {/*        {start_date ? toFa(formatFaDate(start_date)) : "—"}*/}
+                        {/*    </div>*/}
+                        {/*</div>*/}
                     </div>
                 </div>
 

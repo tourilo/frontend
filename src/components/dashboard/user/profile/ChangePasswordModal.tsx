@@ -89,7 +89,7 @@ export default function ChangePasswordModal({ open, onClose }: Props) {
             footer={null}
             centered
             title="ویرایش کلمه عبور"
-            className="change-pass-modal"
+            className="change-pass-modal full-modal"
             destroyOnHidden
         >
             <Form layout="vertical" onFinish={handleSubmit(onSubmit)}>

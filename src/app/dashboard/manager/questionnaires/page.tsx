@@ -5,7 +5,7 @@ import {
     Input, Card, Pagination, Tag, Empty, Dropdown, Button, Skeleton,
 } from "antd";
 import {
-    EllipsisOutlined, EyeOutlined, EditOutlined, DeleteOutlined, CheckCircleOutlined,
+    EllipsisOutlined, EyeOutlined, DeleteOutlined, CheckCircleOutlined,
     SearchOutlined, PlusOutlined,
 } from "@ant-design/icons";
 import QuestionnaireModal from "@/components/dashboard/manager/questionnaires/QuestionnaireModal";
@@ -146,7 +146,7 @@ export default function QuestionnairesPage() {
                                                 menu={{
                                                     items: [
                                                         { key: "view",    label: "مشاهده",                   icon: <EyeOutlined /> },
-                                                        { key: "edit",    label: "ویرایش",                    icon: <EditOutlined /> },
+                                                        // { key: "edit",    label: "ویرایش",                    icon: <EditOutlined /> },
                                                         { key: "default", label: "انتخاب به عنوان پیش‌فرض",   icon: <CheckCircleOutlined /> },
                                                         { type: "divider" as const },
                                                         { key: "delete",  label: <span className="text-red-600">حذف</span>, icon: <DeleteOutlined className="text-red-600" /> },

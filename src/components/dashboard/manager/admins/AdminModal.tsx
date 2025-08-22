@@ -35,8 +35,6 @@ type FormValues = {
 
 export default function AdminModal({ open, onClose, initialData, onSuccess }: Props) {
     const isEdit = useMemo(() => Boolean(initialData?.id), [initialData]);
-
-    // schema بدون useMemo و وابسته به isEdit
     const schema: yup.ObjectSchema<FormValues> = yup.object({
         username: yup
             .string()
@@ -115,7 +113,7 @@ export default function AdminModal({ open, onClose, initialData, onSuccess }: Pr
             cancelText="انصراف"
             confirmLoading={loading}
             onOk={handleSubmit(onSubmit)}
-            className="admin-modal"
+            className="admin-modal full-modal"
             centered
             destroyOnHidden
         >

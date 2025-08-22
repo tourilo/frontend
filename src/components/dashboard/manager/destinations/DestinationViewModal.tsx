@@ -13,7 +13,8 @@ export default function DestinationViewModal({
     destination?: Destination;
 }) {
     return (
-        <Modal open={open} onCancel={onClose} footer={null} title="مشاهده مقصد" centered destroyOnClose>
+        <Modal
+            className="full-modal" open={open} onCancel={onClose} footer={null} title="مشاهده مقصد" centered destroyOnClose>
             {!destination ? (
                 <Empty description="موردی برای نمایش وجود ندارد" />
             ) : (

@@ -255,7 +255,7 @@ export default function QuestionsPage() {
 
                 return (
                     <div>
-                        <div className="rounded-2xl bg-neutral-800 text-white p-1 flex gap-1 select-none">
+                        <div className="rounded-2xl bg-main-blue text-white p-1 flex gap-1 select-none">
                             {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
                                 <button
                                     key={n}

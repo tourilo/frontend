@@ -1,5 +1,6 @@
 // types/types.ts
 
+
 export interface VerifyUserPayload {
     username: string;
 }
@@ -370,6 +371,7 @@ export interface Plan {
     number_of_reviews?: number | null;
 
     days?: PlanDay[];
+    is_liked?: boolean;
 }
 
 export interface PlanWithLike extends Plan {
@@ -427,6 +429,7 @@ export interface Destination {
     longitude: number;
     required_items: string[];
     facilities: string[];
+    tours?:Tour[];
 }
 
 
@@ -484,3 +487,152 @@ export type MediaRemoveResponse = {
     message?: { en?: string; fa?: string };
 } & Record<string, unknown>;
 
+
+// --- Tour core type
+export interface Tour {
+    id: string;
+
+    title: string;
+    description?: string;
+
+    start_date?: string ;                // ISO
+    duration_days?: number;
+    duration_nights?: number;
+
+    group_size?: number;
+
+    difficulty?: string;                // "2/5" | ...
+    difficulty_description?: string;
+    difficulty_level?: string;          // "آسان" | ...
+
+    transport?: string;                 // متن نمایشی حمل‌ونقل
+    transportation?: string;            // توضیح کامل‌تر
+
+    settlement?: string;                // محل اقامت
+    accommodation?: string;
+
+    origin?: string;
+    destination?: string;
+    destination_id?: string | null;
+
+    category?: string;                  // "جنگل" | ...
+    tour_category?: string;             // "event" | ...
+
+    rating: number;                     // 0.0
+    rating_count: number;               // 0
+    number_of_reviews: number;          // 0
+
+    main_image_url?: string;
+    gallery_images?: string[];
+
+    enabled?: boolean;
+
+    required_items?: string[];
+    facilities?: string[];
+
+    latitude?: number;
+    longitude?: number;
+
+    price?: string | number;
+
+    is_liked?: boolean;
+}
+
+// ایجاد/ویرایش
+export type CreateTourDto = Omit<
+    Tour,
+    "id" | "rating" | "rating_count" | "number_of_reviews" | "is_liked"
+    >;
+
+export type UpdateTourDto = Partial<CreateTourDto>;
+
+// فیلترهای لیست
+export type GetToursParams = {
+    page?: number;
+    page_size?: number;
+    title?: string;
+    origin?: string;
+    destination?: string;
+    start_date_from?: string;
+    start_date_to?: string;
+    destination_id?: string;
+    category?: string;
+    tour_category?:string;
+};
+
+export type GeneratePlanQueued = {
+    status: string;
+    task_id: string;
+};
+
+export type PlanTaskPending = {
+    status: string;
+};
+
+export type PlanTaskDone = {
+    status: "done";
+    code?: number; // معمولاً 201
+    response: {
+        id: string;
+        message?: { en?: string; fa?: string };
+    };
+};
+
+export type PlanTaskStatus = PlanTaskPending | PlanTaskDone;
+
+
+export type FavoriteToggleDto = {
+    id: string;
+    like: boolean;
+};
+
+export type GetFavoritesParams = {
+    page?: number;
+    page_size?: number;
+    title?: string;
+};
+
+
+export interface Prompt {
+    id: string;
+    text: string;
+    user_id?: string | null;
+    created_at?: string; // ISO
+}
+
+export interface CreatePromptDto {
+    text: string;
+}
+export interface UpdatePromptDto {
+    text: string;
+}
+
+export interface GetPromptsParams {
+    page?: number;
+    page_size?: number;
+    created_from?: string; // ISO یا YYYY-MM-DD
+    created_to?: string;   // ISO یا YYYY-MM-DD
+    text?:string;
+}
+
+// src/types/types.ts
+export interface ContactMessage {
+    id: string;
+    full_name: string;
+    phone_number: string;
+    message: string;
+    submitted_at: string; // ISO
+}
+
+export interface CreateContactMessageDto {
+    full_name: string;
+    phone_number: string;
+    message: string;
+}
+
+export interface GetContactMessagesParams {
+    page?: number;
+    page_size?: number;
+    phone_number?: string; // supports partial match e.g. 0938149
+    full_name?: string;    // supports partial match e.g. John
+}

@@ -1,9 +1,8 @@
 // src/components/home/MoreInfo.tsx
 import React from "react";
 import Image from "next/image";
-import { Button } from "antd";
-import Link from "next/link";
 import {getStr, isRecord} from "@/utils/functions";
+import StartQuestionnaireButton from "@/components/home/StartQuestionnaireButton";
 
 interface MoreInfoProps {
     data?: unknown;
@@ -40,12 +39,8 @@ const MoreInfo: React.FC<MoreInfoProps> = ({ data }) => {
 
                 <p className="!text-main-gray whitespace-pre-line">{paragraph}</p>
 
-                <div>
-                    <Link href="/questionnaires/start">
-                        <Button type="primary" className="w-full md:w-30 mt-5 !py-5 !px-7 !font-bold">
-                            شروع کن
-                        </Button>
-                    </Link>
+                <div className="mt-5">
+                   <StartQuestionnaireButton/>
                 </div>
             </div>
 

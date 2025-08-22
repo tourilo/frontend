@@ -1,20 +1,24 @@
 // src/components/destinations/DestinationHero.tsx
 "use client";
 
-import {useMemo, useState} from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
-import {Modal} from "antd";
-import {Swiper, SwiperSlide} from "swiper/react";
-import {Autoplay, Pagination} from "swiper/modules";
+import { Modal } from "antd";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-import type {Destination} from "@/types/types";
-import {FiMoreHorizontal} from "react-icons/fi";
+import type { Destination } from "@/types/types";
+import { FiMoreHorizontal } from "react-icons/fi";
 
-export default function DestinationHero({destination}: { destination: Destination }) {
-
-    const gallery = useMemo(() => Array.isArray(destination.gallery_images) ? destination.gallery_images.filter(Boolean) : [],
-        [destination.gallery_images])
+export default function DestinationHero({ destination }: { destination: Destination }) {
+    const gallery = useMemo(
+        () =>
+            Array.isArray(destination.gallery_images)
+                ? destination.gallery_images.filter(Boolean)
+                : [],
+        [destination.gallery_images]
+    );
 
     const images = useMemo(
         () => [destination.main_image_url, ...gallery].filter(Boolean),
@@ -25,8 +29,6 @@ export default function DestinationHero({destination}: { destination: Destinatio
 
     return (
         <section className="relative" dir="rtl">
-            {/* تیتر */}
-            {/* بدنه: توضیح + تصویر */}
             <div className="mt-4 grid gap-6 md:grid-cols-2">
                 {/* توضیحات */}
                 <div>
@@ -53,42 +55,51 @@ export default function DestinationHero({destination}: { destination: Destinatio
                                 priority
                             />
                         ) : (
-                            <div
-                                className="grid h-full w-full place-items-center rounded-2xl bg-gray-100 text-gray-400">
+                            <div className="grid h-full w-full place-items-center rounded-2xl bg-gray-100 text-gray-400">
                                 بدون تصویر
                             </div>
                         )}
                     </div>
 
                     {/* گالری بندانگشتی + دکمه مشاهده بیشتر */}
-                    <div className="mt-3 flex items-center gap-2">
-                        <div className="flex items-center gap-2 overflow-x-auto">
-                            {images.slice(1, 4).map((src, i) => (
-                                <button
-                                    key={`${src}-${i}`}
-                                    type="button"
-                                    className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-gray-200"
-                                    onClick={() => setOpenLightbox(true)}
-                                    aria-label="نمایش گالری"
-                                >
-                                    <Image
-                                        src={src}
-                                        alt={`${destination.title} - ${i + 1}`}
-                                        fill
-                                        sizes="96px"
-                                        className="object-cover"
-                                    />
-                                </button>
-                            ))}
+                    <div className="mt-3 flex flex-col gap-2 md:flex-row md:items-center">
+                        {/* اسکرول افقی بدون سرریز در موبایل */}
+                        <div className="relative -mx-4 md:mx-0">
+                            <div className="flex items-center gap-2 overflow-x-auto px-4 md:px-0 min-w-0 scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none]">
+                                {/* مخفی کردن اسکرول‌بار در مرورگرهای WebKit */}
+                                <style jsx>{`
+                                  div::-webkit-scrollbar {
+                                    display: none;
+                                  }
+                                `}</style>
+
+                                {images.slice(1, 6).map((src, i) => (
+                                    <button
+                                        key={`${src}-${i}`}
+                                        type="button"
+                                        className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-gray-200"
+                                        onClick={() => setOpenLightbox(true)}
+                                        aria-label="نمایش گالری"
+                                    >
+                                        <Image
+                                            src={src}
+                                            alt={`${destination.title} - ${i + 1}`}
+                                            fill
+                                            sizes="96px"
+                                            className="object-cover"
+                                        />
+                                    </button>
+                                ))}
+                            </div>
                         </div>
 
                         {images.length > 1 && (
                             <button
                                 type="button"
                                 onClick={() => setOpenLightbox(true)}
-                                className="ml-auto flex shrink-0 items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
+                                className="md:ml-auto w-full md:w-auto flex shrink-0 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
                             >
-                                <FiMoreHorizontal className="text-lg"/>
+                                <FiMoreHorizontal className="text-lg" />
                                 مشاهده بیشتر
                             </button>
                         )}
@@ -108,8 +119,8 @@ export default function DestinationHero({destination}: { destination: Destinatio
                 {images.length > 0 ? (
                     <Swiper
                         modules={[Autoplay, Pagination]}
-                        autoplay={{delay: 3500, disableOnInteraction: false}}
-                        pagination={{clickable: true}}
+                        autoplay={{ delay: 3500, disableOnInteraction: false }}
+                        pagination={{ clickable: true }}
                         spaceBetween={8}
                     >
                         {images.map((src, idx) => (

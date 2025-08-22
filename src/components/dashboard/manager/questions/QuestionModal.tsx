@@ -167,7 +167,7 @@ export default function QuestionModal({ open, onClose, initialData }: Props) {
             onCancel={onClose}
             footer={null}
             title={initialData ? "ویرایش سؤال" : "ایجاد سؤال جدید"}
-            className="question-modal"
+            className="question-modal full-modal"
             centered
             destroyOnClose
         >

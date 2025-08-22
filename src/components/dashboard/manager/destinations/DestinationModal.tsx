@@ -227,6 +227,7 @@ export default function DestinationModal({ open, onClose, initial, onSaved }: Pr
 
     return (
         <Modal
+            className="full-modal"
             open={open}
             onCancel={onClose}
             title={initial?.id ? "ویرایش مقصد" : "ایجاد مقصد جدید"}

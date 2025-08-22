@@ -163,7 +163,6 @@ export default function DestinationsPage() {
                 )}
             </section>
 
-            {/* ایجاد/ویرایش */}
             <DestinationModal
                 open={openEditor}
                 onClose={() => setOpenEditor(false)}
@@ -171,14 +170,13 @@ export default function DestinationsPage() {
                 onSaved={async () => { setOpenEditor(false); await refetch(); }}
             />
 
-            {/* مشاهده */}
             <DestinationViewModal
                 open={openViewer}
                 onClose={() => setOpenViewer(false)}
                 destination={viewItem ?? undefined}
             />
 
-            {/* تایید حذف */}
+
             <ConfirmModal
                 open={openConfirm}
                 onClose={() => setOpenConfirm(false)}

@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FiBell, FiEdit2, FiLogOut, FiUser } from "react-icons/fi";
+import {FiBell, FiEdit2, FiHeart, FiLogOut, FiUser} from "react-icons/fi";
 import { useLogout } from "@/hooks/auth/useAuth";
 import { useAuthStore } from "@/store/authStore";
 import { IoChevronBackOutline } from "react-icons/io5";
@@ -24,9 +24,11 @@ const menu = [
     { href: "/dashboard/manager/admins", label: "مدیریت ادمین‌ها", icon: HiOutlineUserPlus },
     { href: "/dashboard/manager/tours", label: "مدیریت تورها", icon: TbPlaneDeparture },
     { href: "/dashboard/manager/destinations", label: "مدیریت مقاصد", icon: FaMapLocationDot  },
-    { href: "/dashboard/manager/gpt", label: "ویرایش پرامپ GPT", icon: SiOpenai },
+    { href: "/dashboard/manager/gpt", label: "مدیریت پرامپ GPT", icon: SiOpenai },
     { href: "/dashboard/manager/edit-text-pages", label: "ویرایش متن صفحات", icon: FiEdit2 },
     { href: "/dashboard/manager/notifications", label: "اعلانات", icon: FiBell },
+    { href: "/dashboard/manager/favorites", label: "علاقه‌مندی‌های من", icon: FiHeart },
+    { href: "/dashboard/manager/history", label: "تاریخچه سفر من", icon: TbPlaneDeparture },
     { href: "/dashboard/manager/profile", label: "پروفايل", icon: FiUser },
 ];
 

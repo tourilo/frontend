@@ -2,8 +2,8 @@
 import React from "react";
 import Image from "next/image";
 import GalleryStrip from "@/components/home/GalleryStrip";
-import Link from "next/link";
 import {getStr, isRecord} from "@/utils/functions";
+import StartQuestionnaireButton from "@/components/home/StartQuestionnaireButton";
 
 interface HeroProps {
     data?: unknown;
@@ -70,12 +70,8 @@ const Hero: React.FC<HeroProps> = ({ data }) => {
 
                         <h3 className="font-modam font-bold">{teaser}</h3>
 
-                        <Link
-                            href="/questionnaires/start"
-                            className="bg-main-blue text-sm rounded-xl text-center text-white !py-3 !px-10 font-bold"
-                        >
-                            شروع کن
-                        </Link>
+                        <StartQuestionnaireButton/>
+
                     </div>
                 </div>
 

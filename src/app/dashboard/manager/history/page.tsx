@@ -11,7 +11,7 @@ export default function HistoryPage() {
     const [query, setQuery] = useState("");
     const [debouncedQuery, setDebouncedQuery] = useState("");
 
-    // debounce برای بهینه‌سازی درخواست‌ها
+
     useEffect(() => {
         const id = setTimeout(() => setDebouncedQuery(query.trim()), 400);
         return () => clearTimeout(id);
@@ -22,7 +22,6 @@ export default function HistoryPage() {
             page: 1,
             page_size: 24,
             title: debouncedQuery || undefined,
-            // می‌تونی origin/destination/category/start_date_from/to هم در آینده اضافه کنی
         }),
         [debouncedQuery]
     );

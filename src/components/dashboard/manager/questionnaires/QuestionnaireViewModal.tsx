@@ -25,6 +25,7 @@ export default function QuestionnaireViewModal({
 }) {
     return (
         <Modal
+            className="full-modal"
             open={open}
             onCancel={onClose}
             footer={null}

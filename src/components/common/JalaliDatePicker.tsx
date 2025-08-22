@@ -32,7 +32,7 @@ export default function JalaliDatePicker({ value, onChange, ...rest }: Props) {
             value={display}
             onChange={handle}
             format="YYYY/MM/DD"
-            placeholder="تاریخ تولد"
+            placeholder="تاریخ"
             className="w-full"
         />
     );

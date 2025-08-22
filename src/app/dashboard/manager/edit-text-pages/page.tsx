@@ -11,7 +11,7 @@ const { TextArea } = Input;
 
 type SectionGroups = Record<string, Record<string, string>>;
 
-/** تبدیل شکل دریافتی sections (unknown) به آبجکت دو-سطحی {group: {key: string}} فقط رشته‌ای */
+
 function normalizeSections(raw: PageSection["sections"]): SectionGroups {
     const out: SectionGroups = {};
     if (!raw || typeof raw !== "object") return out;
@@ -34,7 +34,6 @@ function normalizeSections(raw: PageSection["sections"]): SectionGroups {
             }
             out[group] = g;
         } else {
-            // اگر به اشتباه value سطح اول رشته‌ای بود، تبدیلش به یک گروه تک‌فیلد
             out[group] = { value: String(val ?? "") };
         }
     }
@@ -154,7 +153,7 @@ function SectionEditor({
 }
 
 export default function EditTextPages() {
-    // همه page-sections
+
     const { data, isLoading } = usePageSections({ page: 1, page_size: 100 });
 
     if (isLoading) {
