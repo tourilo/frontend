@@ -4,10 +4,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
     images: {
         remotePatterns: [
-            { protocol: "https", hostname: "media.tourilo.co" },
-            { protocol: "https", hostname: "images.unsplash.com" },
+            { protocol: "https", hostname: "media.tourilo.co", pathname: "/**" },
+            { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
         ],
     },
 };
-
 export default nextConfig;
