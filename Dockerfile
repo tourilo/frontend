@@ -19,8 +19,6 @@ RUN npm config set registry ${NPM_REGISTRY} \
 
 COPY package.json package-lock.json ./
 
-# If BuildKit is enabled, the cache mount speeds things up:
-# RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund --loglevel=info
 RUN npm ci --no-audit --no-fund --loglevel=info
 
 # ---------- builder ----------
@@ -46,8 +44,10 @@ COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
-# If you read config at runtime, also copy next.config.js:
-# COPY --from=builder /app/next.config.js ./next.config.js
+# COPY --from=builder /app/next.config.js ./next.config.js  # uncomment if needed
+
+# Ensure the nextjs user owns the cache directory
+RUN mkdir -p .next/cache/images && chown -R nextjs:nextjs .next
 
 # ---- Option B: standalone (smaller image) ----
 # If you set `output: 'standalone'` in next.config.js,
@@ -55,6 +55,7 @@ COPY --from=builder /app/package.json ./package.json
 # COPY --from=builder /app/public ./public
 # COPY --from=builder /app/.next/standalone ./
 # COPY --from=builder /app/.next/static ./.next/static
+# RUN mkdir -p .next/cache/images && chown -R nextjs:nextjs .next
 
 USER nextjs
 EXPOSE 3000
