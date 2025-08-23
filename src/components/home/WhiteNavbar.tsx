@@ -17,7 +17,7 @@ const links = [
     {href: "/destinations", label: "مقاصد گردشگری"},
     {href: "/about-us", label: "درباره ما"},
     {href: "/contact-us", label: "تماس با ما"},
-    {href: "/blog", label: "بلاگ"},
+    {href: "https://mag.tourilo.co/", label: "بلاگ"},
 ];
 
 export default function WhiteNavbar() {

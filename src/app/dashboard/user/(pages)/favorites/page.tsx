@@ -15,13 +15,12 @@ export default function FavoritesPage() {
     const [active, setActive] = useState<"tours" | "plans">("tours");
     const [query, setQuery] = useState("");
 
-    // پارامترهای مشترک کوئری
+
     const qParams = useMemo(
         () => ({ page: 1, page_size: PAGE_SIZE, title: query.trim() || undefined }),
         [query]
     );
 
-    // هوک‌ها
     const toursQ = useFavoriteTours(qParams);
     const plansQ = useFavoritePlans(qParams);
 

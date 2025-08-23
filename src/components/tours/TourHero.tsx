@@ -134,6 +134,7 @@ export default function TourHero({ tour }: { tour: Tour }) {
                                 sizes="(max-width:768px) 100vw, 50vw"
                                 className="object-cover"
                                 priority
+                                unoptimized
                             />
                         ) : (
                             <div className="grid h-full w-full place-items-center rounded-2xl bg-gray-100 text-gray-400">
@@ -167,6 +168,7 @@ export default function TourHero({ tour }: { tour: Tour }) {
                                             fill
                                             sizes="96px"
                                             className="object-cover"
+                                            unoptimized
                                         />
                                     </button>
                                 ))}
@@ -213,6 +215,7 @@ export default function TourHero({ tour }: { tour: Tour }) {
                                         sizes="100vw"
                                         className="object-contain bg-black/5"
                                         priority={idx === 0}
+                                        unoptimized
                                     />
                                 </div>
                             </SwiperSlide>

@@ -80,6 +80,7 @@ export default function PopularDestinations({ data }: PopularDestinationsProps) 
                             >
                                 <div className="relative h-26 sm:h-28 lg:h-28 w-full">
                                     <Image
+                                        unoptimized
                                         src={cover}
                                         alt={d.title}
                                         fill

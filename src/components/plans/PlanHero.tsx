@@ -109,6 +109,7 @@ export default function PlanHero({ plan }: Props) {
                     {activeSrc ? (
                         <div className="relative w-full h-64 sm:h-72 md:h-80 rounded-3xl overflow-hidden">
                             <Image
+                                unoptimized
                                 src={activeSrc}
                                 alt={title}
                                 fill
@@ -133,6 +134,7 @@ export default function PlanHero({ plan }: Props) {
                                     ].join(" ")}
                                 >
                                     <Image
+                                        unoptimized
                                         src={src}
                                         alt={`${title} - عکس ${idx + 1}`}
                                         fill

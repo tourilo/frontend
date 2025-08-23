@@ -11,7 +11,6 @@ export default function HistoryPage() {
     const [query, setQuery] = useState("");
     const [debouncedQuery, setDebouncedQuery] = useState("");
 
-    // debounce برای بهینه‌سازی درخواست‌ها
     useEffect(() => {
         const id = setTimeout(() => setDebouncedQuery(query.trim()), 400);
         return () => clearTimeout(id);

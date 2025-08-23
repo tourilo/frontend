@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
 const PUBLIC_FILE = /\.(.*)$/i;
-export const config = { matcher: ["/dashboard/:path*", "/auth", "/auth/:path*","/questionnaires/:path*"] };
+export const config = { matcher: ["/questionnaires/:path*","/dashboard/:path*", "/auth", "/auth/:path*"] };
 
 const isProd = process.env.NODE_ENV === "production";
 const backend = process.env.NEXT_PUBLIC_BACKEND_URL!;
@@ -73,7 +73,7 @@ export async function middleware(req: NextRequest) {
     try {
         const { payload } = await jwtVerify(access, new TextEncoder().encode(jwtSecret));
         const role = payload.role as string | undefined;
-
+        console.log(role)
         if (
             (pathname.startsWith("/dashboard/admin") && role !== "admin") ||
             (pathname.startsWith("/dashboard/manager") && role !== "manager") ||

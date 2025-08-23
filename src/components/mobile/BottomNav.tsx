@@ -35,8 +35,7 @@ export default function BottomNav() {
         { href: `${base}`, label: "پروفایل", Icon: HiOutlineUser },
     ];
 
-    const isActive = (href: string) =>
-        pathname === href || pathname.startsWith(href + "/");
+    const isActive = (href: string) => pathname === href;
 
     return (
         <nav

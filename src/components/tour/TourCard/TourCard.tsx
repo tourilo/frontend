@@ -81,6 +81,7 @@ export default function TourCard({ tour }: Props) {
         >
             <div className="relative h-40 w-full overflow-hidden rounded-t-2xl">
                 <Image
+                    unoptimized
                     src={cover}
                     alt={title}
                     fill

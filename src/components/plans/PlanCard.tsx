@@ -90,6 +90,7 @@ export default function PlanCard({ plan, tagIcon }: PlanCardProps) {
             {/* تصویر */}
             <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
+                    unoptimized
                     src={cover}
                     alt={title}
                     fill

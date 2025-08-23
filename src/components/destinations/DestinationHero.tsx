@@ -47,6 +47,7 @@ export default function DestinationHero({ destination }: { destination: Destinat
                     <div className="relative h-52 sm:h-64 md:h-72 w-full overflow-hidden rounded-2xl">
                         {images.length ? (
                             <Image
+                                unoptimized
                                 src={images[0]}
                                 alt={destination.title}
                                 fill
@@ -61,12 +62,9 @@ export default function DestinationHero({ destination }: { destination: Destinat
                         )}
                     </div>
 
-                    {/* گالری بندانگشتی + دکمه مشاهده بیشتر */}
                     <div className="mt-3 flex flex-col gap-2 md:flex-row md:items-center">
-                        {/* اسکرول افقی بدون سرریز در موبایل */}
                         <div className="relative -mx-4 md:mx-0">
                             <div className="flex items-center gap-2 overflow-x-auto px-4 md:px-0 min-w-0 scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none]">
-                                {/* مخفی کردن اسکرول‌بار در مرورگرهای WebKit */}
                                 <style jsx>{`
                                   div::-webkit-scrollbar {
                                     display: none;
@@ -82,6 +80,7 @@ export default function DestinationHero({ destination }: { destination: Destinat
                                         aria-label="نمایش گالری"
                                     >
                                         <Image
+                                            unoptimized
                                             src={src}
                                             alt={`${destination.title} - ${i + 1}`}
                                             fill
@@ -127,6 +126,7 @@ export default function DestinationHero({ destination }: { destination: Destinat
                             <SwiperSlide key={`${src}-${idx}`}>
                                 <div className="relative h-[60vh] w-full overflow-hidden rounded-xl">
                                     <Image
+                                        unoptimized
                                         src={src}
                                         alt={`${destination.title} - ${idx + 1}`}
                                         fill
