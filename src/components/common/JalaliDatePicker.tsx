@@ -1,6 +1,5 @@
-// src/components/common/JalaliDatePicker.tsx
 import { DatePicker, DatePickerProps } from "antd";
-import { jalaliLocale } from "@/utils/jalaliLocale";
+import { jalaliLocale } from "@/utils/jalaliLocale"; // یا "@/lib/jalaliLocale" بسته به مسیر پروژه‌تان
 import dayjs, { Dayjs } from "dayjs";
 import "dayjs/locale/fa";
 import jalaliday from "jalaliday";
@@ -14,13 +13,18 @@ type Props = Omit<DatePickerProps, "onChange" | "value"> & {
 };
 
 export default function JalaliDatePicker({ value, onChange, ...rest }: Props) {
+    // مقدار پایه (گرگوریان)
     const base: Dayjs | null =
         typeof value === "string" ? (value ? dayjs(value) : null) : value ?? null;
 
-    const display: Dayjs | null =
-        base && base.isValid() ? base.calendar("jalali") : null;
+    // مقدار نمایشی (جلالی)
+    const display: Dayjs | null = base && base.isValid() ? base.calendar("jalali") : null;
+
+    // اگر مقدار نداشتیم، پنل را با امروزِ جلالی باز کن
+    const defaultPickerValue =  display ?? dayjs().calendar("jalali");
 
     const handle = (d: Dayjs | null) => {
+        // خروجی: گرگوریان YYYY-MM-DD
         onChange?.(d && d.isValid() ? d.calendar("gregory").format("YYYY-MM-DD") : null);
     };
 
@@ -30,10 +34,12 @@ export default function JalaliDatePicker({ value, onChange, ...rest }: Props) {
             allowClear
             locale={jalaliLocale}
             value={display}
+            defaultPickerValue={defaultPickerValue}
             onChange={handle}
             format="YYYY/MM/DD"
             placeholder="تاریخ"
             className="w-full"
+            key={defaultPickerValue.format("jYYYY-jMM")}
         />
     );
 }

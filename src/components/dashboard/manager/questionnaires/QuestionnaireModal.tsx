@@ -172,7 +172,7 @@ export default function QuestionnaireModal({
             onOk={handleSubmit(submit)}
             className="questionnaire-modal full-modal"
             centered
-            destroyOnClose
+            destroyOnHidden
         >
             <div className="space-y-5">
                 {/* عنوان */}

@@ -22,7 +22,6 @@ export default function TourCard({ tour }: Props) {
     const searchParams = useSearchParams();
     const callbackUrl = `${pathname}${searchParams?.toString() ? `?${searchParams.toString()}` : ""}`;
 
-    // وضعیت لایک اولیه (اگر from with-likes آمده باشد)
     const [liked, setLiked] = useState<boolean>(!!tour.is_liked);
 
     const {
@@ -89,7 +88,6 @@ export default function TourCard({ tour }: Props) {
                     className="object-cover"
                 />
 
-                {/* دکمه لایک فقط برای کاربر لاگین */}
                 {user ? (
                     <button
                         type="button"

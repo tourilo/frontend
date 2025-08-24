@@ -51,7 +51,7 @@ export default function PromptModal({ open, onClose, initial, onSaved }: Props) 
             onCancel={onClose}
             title={initial?.id ? "ویرایش پرامپت" : "ایجاد پرامپت جدید"}
             centered
-            destroyOnClose
+            destroyOnHidden
             footer={
                 <div className="flex gap-3">
                     <Button onClick={onClose} disabled={submitting}>

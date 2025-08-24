@@ -240,7 +240,7 @@ export default function DestinationModal({ open, onClose, initial, onSaved }: Pr
                 </div>
             }
             centered
-            destroyOnClose
+            destroyOnHidden
         >
             <Form
                 form={form}

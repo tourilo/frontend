@@ -169,7 +169,7 @@ export default function QuestionModal({ open, onClose, initialData }: Props) {
             title={initialData ? "ویرایش سؤال" : "ایجاد سؤال جدید"}
             className="question-modal full-modal"
             centered
-            destroyOnClose
+            destroyOnHidden
         >
             <form className="space-y-6" onSubmit={handleSubmit(onSubmit)} noValidate>
                 {/* نوع سؤال */}

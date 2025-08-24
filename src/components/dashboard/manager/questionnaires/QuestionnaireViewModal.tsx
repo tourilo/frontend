@@ -31,7 +31,7 @@ export default function QuestionnaireViewModal({
             footer={null}
             title={`مشاهدهٔ پرسشنامه: ${title}`}
             centered
-            destroyOnClose
+            destroyOnHidden
         >
             {questions.length === 0 ? (
                 <Empty description="سؤالی ثبت نشده است" />

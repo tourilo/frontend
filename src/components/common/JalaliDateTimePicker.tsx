@@ -5,6 +5,7 @@ import dayjs, { Dayjs } from "dayjs";
 import jalaliday from "jalaliday";
 import "dayjs/locale/fa";
 import { jalaliLocale } from "@/utils/jalaliLocale";
+import { useMemo } from "react";
 
 dayjs.extend(jalaliday);
 dayjs.locale("fa");
@@ -21,20 +22,21 @@ export default function JalaliDateTimePicker({
                                                  onChange,
                                                  ...rest
                                              }: Props) {
-    // value می‌تواند ISO باشد (از بک‌اند) یا Dayjs
-    const base: Dayjs | null =
-        typeof value === "string" ? (value ? dayjs(value) : null) : value ?? null;
+    // مقدار ورودی: می‌تواند ISO یا Dayjs باشد (گرگوری)
+    const base: Dayjs | null = useMemo(() => {
+        return typeof value === "string" ? (value ? dayjs(value) : null) : value ?? null;
+    }, [value]);
 
-    // نمایش جلالی
-    const display: Dayjs | null =
-        base && base.isValid() ? base.calendar("jalali") : null;
+    // مقدار نمایشی: جلالی
+    const display: Dayjs | null = base && base.isValid() ? base.calendar("jalali") : null;
+    const defaultPickerValue = display ?? dayjs().calendar("jalali");
 
     const handle = (d: Dayjs | null) => {
         if (!d || !d.isValid()) {
             onChange?.(null);
             return;
         }
-        // d جلالی است؛ به میلادی برگردان و ISO با offset بساز
+        // d جلالی است؛ به گرگوری تبدیل و ISO با offset برگردان
         const g = d.calendar("gregory");
         const isoWithOffset = g.format("YYYY-MM-DDTHH:mm:ssZ");
         onChange?.(isoWithOffset);
@@ -43,10 +45,13 @@ export default function JalaliDateTimePicker({
     return (
         <DatePicker
             {...rest}
+            // کلید وابسته به سال/ماه جلالی → پنل حتماً با تقویم جلالی رندر شود
+            key={defaultPickerValue.format("jYYYY-jMM")}
             allowClear
             showTime={{ format: "HH:mm:ss" }}
             locale={jalaliLocale}
             value={display}
+            defaultPickerValue={defaultPickerValue}
             onChange={handle}
             format="YYYY/MM/DD HH:mm:ss"
             placeholder="تاریخ و ساعت"

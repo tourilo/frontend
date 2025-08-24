@@ -230,7 +230,7 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
             onCancel={onClose}
             title={initial?.id ? "ویرایش تور" : "ایجاد تور جدید"}
             centered
-            destroyOnClose
+            destroyOnHidden
             footer={
                 <div className="flex gap-3">
                     <Button onClick={onClose}>انصراف</Button>

@@ -25,7 +25,7 @@ export default function ConfirmModal({
             cancelText="انصراف"
             onOk={onOk}
             onCancel={onClose}
-            destroyOnClose
+            destroyOnHidden
         >
             {content}
         </Modal>
