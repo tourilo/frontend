@@ -50,7 +50,7 @@ const Navbar: React.FC = () => {
                         <span>تماس با ما</span>
                     </Link>
                     <Link
-                        href="https://mag.tourilo.co/"
+                        href="https://mag.tourilo.co"
                         className={`flex gap-2 items-center py-2  ${pathname === '/blog' ? 'text-main-blue border-b border-main-blue' : 'text-black'}`}>
                         <span>بلاگ</span>
                     </Link>
@@ -115,7 +115,7 @@ const Navbar: React.FC = () => {
                         <span>تماس با ما</span>
                     </Link>
                     <Link
-                        href="/blog"
+                        href="https://mag.tourilo.co"
                         onClick={toggleDrawer}
                         className={`flex gap-2 items-center py-2  ${pathname === '/blog' ? '!text-main-blue border-b border-main-blue' : '!text-black'}`}>
                         <span>بلاگ</span>

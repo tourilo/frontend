@@ -62,7 +62,7 @@ export default function SetPasswordPage() {
                     router.replace("/dashboard/manager");
                     break;
                 default:
-                    router.replace("/dashboard/user");
+                    router.replace("/questionnaires/start");
             }
         } catch {
         }

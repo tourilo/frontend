@@ -23,6 +23,8 @@ import type {
     ChangePasswordPayload,
     UserProfile,
 } from "@/types/types";
+import {useRouter} from "next/navigation";
+
 
 /* ---------- Verify user ---------- */
 export function useVerifyUser() {
@@ -50,7 +52,7 @@ export function useRegisterUser() {
 /* ---------- Login with password (inputs unchanged) ---------- */
 export function useLoginPassword() {
     const { setUser } = useAuthStore();
-
+    const router = useRouter()
     return useMutation<{ user?: UserProfile }, Error, { username: string; password: string }>({
         mutationFn: async ({ username, password }) => {
             const res = await fetch("/api/session/login/password", {
@@ -70,6 +72,7 @@ export function useLoginPassword() {
         },
         onSuccess: (data) => {
             if (data?.user) setUser(data.user);
+            router.refresh()
         },
     });
 }
@@ -77,7 +80,7 @@ export function useLoginPassword() {
 /* ---------- Login with OTP (inputs unchanged) ---------- */
 export function useLoginOtp() {
     const { setUser } = useAuthStore();
-
+    const router = useRouter()
     return useMutation<{ user?: UserProfile }, Error, { username: string; otp: string }>({
         mutationFn: async ({ username, otp }) => {
             const res = await fetch("/api/session/login/otp", {
@@ -97,6 +100,7 @@ export function useLoginOtp() {
         },
         onSuccess: (data) => {
             if (data?.user) setUser(data.user);
+            router.refresh()
         },
     });
 }
@@ -104,12 +108,12 @@ export function useLoginOtp() {
 /* ---------- Logout (no input) ---------- */
 export function useLogout() {
     const { setUser } = useAuthStore();
-
+    const router = useRouter()
     return useMutation<void, Error, void>({
         mutationFn: async () => {
             await fetch("/api/session/logout", { method: "POST" });
         },
-        onSettled: () => setUser(null),
+        onSettled: () => {setUser(null); router.refresh()},
     });
 }
 

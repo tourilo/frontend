@@ -4,7 +4,7 @@
 import { useEffect, useMemo } from "react";
 import { Pagination, Skeleton, Empty } from "antd";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import TourCard from "@/components/tour/TourCard/TourCard";
+import TourCard from "@/components/tours/TourCard/TourCard";
 import type { Tour } from "@/types/types";
 import { useTours, useToursWithLikes } from "@/hooks/tours/useTours";
 import { useAuthStore } from "@/store/authStore";

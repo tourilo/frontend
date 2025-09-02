@@ -4,7 +4,7 @@
 import { useState, useMemo } from "react";
 import { Tabs, Input, Skeleton, Empty, Alert } from "antd";
 import type { TabsProps } from "antd";
-import TourCard from "@/components/tour/TourCard/TourCard";
+import TourCard from "@/components/tours/TourCard/TourCard";
 import PlanCard from "@/components/plans/PlanCard";
 import type { Tour, Plan } from "@/types/types";
 import { useFavoriteTours, useFavoritePlans } from "@/hooks/favorites/useFavorites";

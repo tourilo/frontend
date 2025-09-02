@@ -19,7 +19,7 @@ export default async function PlansPage() {
     return (
         <main dir="rtl">
             <HeaderPlans data={sections?.plans} />
-            <ShowPlans />
+            <ShowPlans data={sections?.loading}/>
         </main>
     );
 }

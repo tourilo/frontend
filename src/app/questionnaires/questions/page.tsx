@@ -1,22 +1,22 @@
 // src/app/questionnaires/questions/page.tsx
 "use client";
 
-import { useMemo, useRef, useState, useEffect } from "react";
-import { Button, InputNumber, Input, Steps, Skeleton, Empty } from "antd";
-import { toastError, toastSuccess } from "@/utils/toast";
-import JalaliDatePicker from "@/components/common/JalaliDatePicker";
-import { useDefaultExam } from "@/hooks/examination/useExamination";
-import { useCreateAnswer, useLatestAnswers, useFinishExam } from "@/hooks/answers/useAnswers";
-import type { Question as TQuestion, QuestionKind } from "@/types/types";
-import { useRouter } from "next/navigation";
-
+import {useEffect, useMemo, useRef, useState} from "react";
+import {Button, Empty, Input, InputNumber, Skeleton, Steps} from "antd";
+import {toastError, toastSuccess} from "@/utils/toast";
+import {useDefaultExam} from "@/hooks/examination/useExamination";
+import {useCreateAnswer, useFinishExam, useLatestAnswers} from "@/hooks/answers/useAnswers";
+import type {Question as TQuestion, QuestionKind} from "@/types/types";
+import {useRouter} from "next/navigation";
+import dynamic from "next/dynamic";
+const PersianDatePicker = dynamic(() => import("@/components/common/PersianDatePicker"), { ssr: false });
 type AnswerValue = string | number | string[];
 type AnswersMap = Record<string, AnswerValue | undefined>;
 
 const toFa = (n: number) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
 
 function makeStepsItems(total: number, current: number) {
-    return Array.from({ length: total }, (_, i) => {
+    return Array.from({length: total}, (_, i) => {
         const state = i < current ? "finish" : i === current ? "process" : "wait";
         const base = "h-7 w-7 rounded-full border flex items-center justify-center text-[13px] font-bold";
         const cls =
@@ -62,8 +62,8 @@ function parseAnswerForQuestion(answerStr: string, type: QuestionKind): AnswerVa
 }
 
 export default function QuestionsPage() {
-    const { data: exam, isLoading: isExamLoading, isError: isExamError } = useDefaultExam();
-    const { data: latest, isLoading: isLatestLoading, isError: isLatestError } = useLatestAnswers();
+    const {data: exam, isLoading: isExamLoading, isError: isExamError} = useDefaultExam();
+    const {data: latest, isLoading: isLatestLoading, isError: isLatestError} = useLatestAnswers();
 
     const router = useRouter();
     const questions = useMemo<TQuestion[]>(
@@ -97,7 +97,7 @@ export default function QuestionsPage() {
             case "string":
                 return typeof val === "string" && val.trim().length > 0;
             case "date":
-                return typeof val === "string" && val.length > 0; // ISO از JalaliDatePicker
+                return typeof val === "string" && val.length > 0;
             default:
                 return false;
         }
@@ -181,7 +181,7 @@ export default function QuestionsPage() {
                             <button
                                 key={opt}
                                 type="button"
-                                onClick={() => setAnswers((s) => ({ ...s, [q.id]: opt }))}
+                                onClick={() => setAnswers((s) => ({...s, [q.id]: opt}))}
                                 className={[
                                     "w-full text-right px-4 py-3 rounded-xl border transition",
                                     selected === opt
@@ -213,7 +213,10 @@ export default function QuestionsPage() {
                                                 Array.isArray(s[q.id]) && (s[q.id] as unknown[]).every((v) => typeof v === "string")
                                                     ? (s[q.id] as string[])
                                                     : [];
-                                            return { ...s, [q.id]: active ? curr.filter((x) => x !== opt) : [...curr, opt] };
+                                            return {
+                                                ...s,
+                                                [q.id]: active ? curr.filter((x) => x !== opt) : [...curr, opt]
+                                            };
                                         })
                                     }
                                     className={[
@@ -239,7 +242,10 @@ export default function QuestionsPage() {
                             className="w-full [direction:ltr]"
                             min={0}
                             value={numVal}
-                            onChange={(val) => setAnswers((s) => ({ ...s, [q.id]: typeof val === "number" ? val : undefined }))}
+                            onChange={(val) => setAnswers((s) => ({
+                                ...s,
+                                [q.id]: typeof val === "number" ? val : undefined
+                            }))}
                         />
                     </div>
                 );
@@ -256,11 +262,11 @@ export default function QuestionsPage() {
                 return (
                     <div>
                         <div className="rounded-2xl bg-main-blue text-white p-1 flex gap-1 select-none">
-                            {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
+                            {Array.from({length: count}, (_, i) => i + 1).map((n) => (
                                 <button
                                     key={n}
                                     type="button"
-                                    onClick={() => setAnswers((s) => ({ ...s, [q.id]: n }))}
+                                    onClick={() => setAnswers((s) => ({...s, [q.id]: n}))}
                                     className={[
                                         "flex-1 py-2 md:py-3 rounded-xl text-center font-bold transition",
                                         selected === n ? "bg-white text-black" : "bg-transparent hover:bg-white/10",
@@ -286,7 +292,7 @@ export default function QuestionsPage() {
                         <Input.TextArea
                             rows={4}
                             value={textVal}
-                            onChange={(e) => setAnswers((s) => ({ ...s, [q.id]: e.target.value }))}
+                            onChange={(e) => setAnswers((s) => ({...s, [q.id]: e.target.value}))}
                         />
                     </div>
                 );
@@ -296,9 +302,9 @@ export default function QuestionsPage() {
                 const value = typeof raw === "string" ? raw : null;
                 return (
                     <div className="rounded-xl border border-gray-200 bg-white p-4">
-                        <JalaliDatePicker
+                        <PersianDatePicker
                             value={value}
-                            onChange={(iso) => setAnswers((s) => ({ ...s, [q.id]: iso ?? undefined }))}
+                            onChange={(iso) => setAnswers((s) => ({...s, [q.id]: iso ?? undefined}))}
                             placeholder="تاریخ مورد نظر"
                         />
                     </div>
@@ -315,8 +321,8 @@ export default function QuestionsPage() {
         return (
             <main className="min-h-[100dvh] flex items-center justify-center px-6">
                 <div className="w-full max-w-[920px] space-y-4">
-                    <Skeleton active paragraph={{ rows: 4 }} />
-                    <Skeleton active paragraph={{ rows: 8 }} />
+                    <Skeleton active paragraph={{rows: 4}}/>
+                    <Skeleton active paragraph={{rows: 8}}/>
                 </div>
             </main>
         );
@@ -326,7 +332,7 @@ export default function QuestionsPage() {
         return (
             <main className="min-h-[100dvh] flex items-center justify-center px-6">
                 <div className="w-full max-w-[720px]">
-                    <Empty description="پرسشنامه‌ای برای نمایش وجود ندارد" />
+                    <Empty description="پرسشنامه‌ای برای نمایش وجود ندارد"/>
                 </div>
             </main>
         );
@@ -336,7 +342,8 @@ export default function QuestionsPage() {
         <main className="min-h-[100dvh] bg-white flex items-start justify-center" dir="rtl">
             <section className="w-full max-w-[920px] px-4 md:px-8 pt-8 md:pt-14 pb-10">
                 <div className="flex items-center justify-center">
-                    <Steps current={current} items={makeStepsItems(total, current)} size="small" responsive={false} className="!px-0" />
+                    <Steps current={current} items={makeStepsItems(total, current)} size="small" responsive={false}
+                           className="!px-0"/>
                 </div>
 
                 {/* تیتر */}

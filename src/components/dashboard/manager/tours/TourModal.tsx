@@ -1,5 +1,5 @@
 "use client";
-import JalaliDateTimePicker from "@/components/common/JalaliDateTimePicker";
+
 import { useEffect, useMemo, useState } from "react";
 import {
     Modal, Form, Input, InputNumber, Select, Switch,
@@ -12,7 +12,9 @@ import { useCreateTour, useUpdateTour } from "@/hooks/tours/useTours";
 import { useUploadMedia, useRemoveMedia } from "@/hooks/media/useMedia";
 import { useDestinations } from "@/hooks/destinations/useDestinations";
 import type { Destination, Tour, CreateTourDto, UpdateTourDto } from "@/types/types";
-
+import dynamic from "next/dynamic";
+import {toastSuccess} from "@/utils/toast";
+const PersianDateTimePicker = dynamic(() => import("@/components/common/PersianDateTimePicker"), { ssr: false });
 type Props = {
     open: boolean;
     onClose: () => void;
@@ -211,13 +213,14 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
 
             if (initial?.id) {
                 await updateMut.mutateAsync({ id: initial.id!, body: payload as UpdateTourDto });
+                toastSuccess("تور با موفقيت ويرايش شد")
             } else {
                 await createMut.mutateAsync(payload as CreateTourDto);
+                toastSuccess("تور با موفقيت ايجاد شد")
             }
             onSaved?.();
             onClose();
         } catch {
-            // toast خطا توسط اینترسپتور مدیریت می‌شود
         }
     };
 
@@ -262,7 +265,7 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <Form.Item name="start_date" label="تاریخ شروع">
-                        <JalaliDateTimePicker />
+                        <PersianDateTimePicker />
                     </Form.Item>
                     <Form.Item name="enabled" label="فعال؟" valuePropName="checked">
                         <Switch />

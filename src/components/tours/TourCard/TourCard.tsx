@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import {useEffect, useMemo, useState} from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AiFillStar, AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { BsCalendar4 } from "react-icons/bs";
@@ -23,6 +23,9 @@ export default function TourCard({ tour }: Props) {
     const callbackUrl = `${pathname}${searchParams?.toString() ? `?${searchParams.toString()}` : ""}`;
 
     const [liked, setLiked] = useState<boolean>(!!tour.is_liked);
+    useEffect(() => {
+        setLiked(!!tour.is_liked);
+    }, [tour.is_liked]);
 
     const {
         id, title, origin, destination, start_date,

@@ -15,7 +15,8 @@ import { SiOpenai } from "react-icons/si";
 import { TbPlaneDeparture } from "react-icons/tb";
 import { useUnreadCount } from "@/hooks/notifications/useNotifications";
 import {FaMapLocationDot} from "react-icons/fa6";
-
+import {FaRegComments} from "react-icons/fa";
+import Image from "next/image";
 
 
 const menu = [
@@ -26,10 +27,12 @@ const menu = [
     { href: "/dashboard/manager/destinations", label: "مدیریت مقاصد", icon: FaMapLocationDot  },
     { href: "/dashboard/manager/gpt", label: "مدیریت پرامپ GPT", icon: SiOpenai },
     { href: "/dashboard/manager/edit-text-pages", label: "ویرایش متن صفحات", icon: FiEdit2 },
+    { href: "/dashboard/manager/comments", label: "مدیریت نظرات", icon: FaRegComments  },
     { href: "/dashboard/manager/notifications", label: "اعلانات", icon: FiBell },
     { href: "/dashboard/manager/favorites", label: "علاقه‌مندی‌های من", icon: FiHeart },
     { href: "/dashboard/manager/history", label: "تاریخچه سفر من", icon: TbPlaneDeparture },
     { href: "/dashboard/manager/profile", label: "پروفايل", icon: FiUser },
+
 ];
 
 export default function DashboardManagerSidebar() {
@@ -57,14 +60,27 @@ export default function DashboardManagerSidebar() {
             ? `${user?.first_name ?? ""} ${user?.last_name ?? ""}`.trim()
             : user?.username ?? "کاربر";
     const phoneOrUsername = user?.username ?? "------";
-
     return (
         <aside className="w-full md:w-80 shrink-0 md:rounded-2xl md:border border-gray-200 bg-white p-6 md:shadow-sm">
             <Link href="/dashboard/manager/profile" className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
-                        {displayName.charAt(0)}
-                    </div>
+                    {user?.profile_image ? (
+                        <div className="relative h-10 w-10 overflow-hidden rounded-full border border-gray-200">
+                            <Image
+                                unoptimized
+                                src={user.profile_image}
+                                alt={displayName || "avatar"}
+                                fill
+                                sizes="40px"
+                                className="object-cover"
+                                priority={false}
+                            />
+                        </div>
+                    ) : (
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
+                            {displayName.charAt(0)}
+                        </div>
+                    )}
                     <div className="text-sm">
                         <div className="font-bold">{displayName}</div>
                         {(user?.first_name || user?.last_name) && (

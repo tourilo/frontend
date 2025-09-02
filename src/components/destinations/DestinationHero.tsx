@@ -1,13 +1,10 @@
 // src/components/destinations/DestinationHero.tsx
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef } from "react";
 import Image from "next/image";
-import { Modal } from "antd";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
+import { Modal, Carousel } from "antd";
+import type { CarouselRef } from "antd/es/carousel";
 import type { Destination } from "@/types/types";
 import { FiMoreHorizontal } from "react-icons/fi";
 
@@ -21,11 +18,18 @@ export default function DestinationHero({ destination }: { destination: Destinat
     );
 
     const images = useMemo(
-        () => [destination.main_image_url, ...gallery].filter(Boolean),
+        () => [destination.main_image_url, ...gallery].filter(Boolean) as string[],
         [destination.main_image_url, gallery]
     );
 
     const [openLightbox, setOpenLightbox] = useState(false);
+    const [activeIndex, setActiveIndex] = useState(0);
+    const carouselRef = useRef<CarouselRef>(null);
+
+    const handleOpenLightbox = (startIndex = 0) => {
+        setActiveIndex(startIndex);
+        setOpenLightbox(true);
+    };
 
     return (
         <section className="relative" dir="rtl">
@@ -54,6 +58,7 @@ export default function DestinationHero({ destination }: { destination: Destinat
                                 sizes="(max-width:768px) 100vw, 50vw"
                                 className="object-cover"
                                 priority
+                                onClick={() => handleOpenLightbox(0)}
                             />
                         ) : (
                             <div className="grid h-full w-full place-items-center rounded-2xl bg-gray-100 text-gray-400">
@@ -66,17 +71,17 @@ export default function DestinationHero({ destination }: { destination: Destinat
                         <div className="relative -mx-4 md:mx-0">
                             <div className="flex items-center gap-2 overflow-x-auto px-4 md:px-0 min-w-0 scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none]">
                                 <style jsx>{`
-                                  div::-webkit-scrollbar {
-                                    display: none;
-                                  }
-                                `}</style>
+                  div::-webkit-scrollbar {
+                    display: none;
+                  }
+                `}</style>
 
                                 {images.slice(1, 6).map((src, i) => (
                                     <button
                                         key={`${src}-${i}`}
                                         type="button"
                                         className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-gray-200"
-                                        onClick={() => setOpenLightbox(true)}
+                                        onClick={() => handleOpenLightbox(i + 1)} // اسلاید متناظر
                                         aria-label="نمایش گالری"
                                     >
                                         <Image
@@ -95,7 +100,7 @@ export default function DestinationHero({ destination }: { destination: Destinat
                         {images.length > 1 && (
                             <button
                                 type="button"
-                                onClick={() => setOpenLightbox(true)}
+                                onClick={() => handleOpenLightbox(0)}
                                 className="md:ml-auto w-full md:w-auto flex shrink-0 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
                             >
                                 <FiMoreHorizontal className="text-lg" />
@@ -106,7 +111,7 @@ export default function DestinationHero({ destination }: { destination: Destinat
                 </div>
             </div>
 
-            {/* لایت‌باکس گالری */}
+            {/* لایت‌باکس گالری — Carousel آنت‌دیزاین */}
             <Modal
                 open={openLightbox}
                 footer={null}
@@ -114,16 +119,17 @@ export default function DestinationHero({ destination }: { destination: Destinat
                 centered
                 width={900}
                 className="!p-0"
+                afterOpenChange={(open) => {
+                    if (open) {
+                        // رفتن به اسلاید انتخاب‌شده بعد از باز شدن مودال
+                        carouselRef.current?.goTo(activeIndex, false);
+                    }
+                }}
             >
                 {images.length > 0 ? (
-                    <Swiper
-                        modules={[Autoplay, Pagination]}
-                        autoplay={{ delay: 3500, disableOnInteraction: false }}
-                        pagination={{ clickable: true }}
-                        spaceBetween={8}
-                    >
+                    <Carousel ref={carouselRef} dots autoplay infinite>
                         {images.map((src, idx) => (
-                            <SwiperSlide key={`${src}-${idx}`}>
+                            <div key={`${src}-${idx}`}>
                                 <div className="relative h-[60vh] w-full overflow-hidden rounded-xl">
                                     <Image
                                         unoptimized
@@ -132,12 +138,11 @@ export default function DestinationHero({ destination }: { destination: Destinat
                                         fill
                                         sizes="100vw"
                                         className="object-contain bg-black/5"
-                                        priority={idx === 0}
                                     />
                                 </div>
-                            </SwiperSlide>
+                            </div>
                         ))}
-                    </Swiper>
+                    </Carousel>
                 ) : (
                     <div className="grid h-80 place-items-center text-gray-400">بدون تصویر</div>
                 )}

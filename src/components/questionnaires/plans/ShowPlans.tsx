@@ -9,6 +9,8 @@ import {useLatestAnswers} from "@/hooks/answers/useAnswers";
 import {PiAirplaneTilt} from "react-icons/pi";
 import {useGeneratePlan, usePlan} from "@/hooks/plans/usePlans";
 import {useQueryClient} from "@tanstack/react-query";
+import {getStr, isRecord} from "@/utils/functions";
+import {useAuthStore} from "@/store/authStore";
 
 function GeneratingLoader({
                               step = "در حال ساخت پلن اختصاصی شما...",
@@ -45,10 +47,28 @@ function GeneratingLoader({
         </div>
     );
 }
+interface HeaderPlansProps {
+    data?: unknown;
+}
 
-export default function ShowPlans() {
+export default function ShowPlans({ data }: HeaderPlansProps) {
+    const rec = isRecord(data) ? data : {};
+    const step = getStr(rec, "step", "در حال ساخت پلن اختصاصی شما...");
+    const sub = getStr(
+        rec,
+        "sub",
+        "بر اساس پاسخ‌های شما، در حال تولید مسیر سفر هستیم."
+    );
+
     const qc = useQueryClient();
     const {data: latest, isLoading: isLatestLoading, isError: isLatestError} = useLatestAnswers();
+    const role = useAuthStore((s) => s.user?.role);
+    const callbackUrlByRole =
+        role === "admin"
+            ? "/dashboard/admin/history"
+            : role === "manager"
+                ? "/dashboard/manager/history"
+                : "/dashboard/user/history";
 
     const [planId, setPlanId] = useState<string | undefined>(undefined);
     const hasRequestedRef = useRef(false);
@@ -127,8 +147,8 @@ export default function ShowPlans() {
             <section className="-mt-14 pb-20">
                 <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
                     <GeneratingLoader
-                        step="در حال ساخت پلن اختصاصی شما..."
-                        sub="بر اساس پاسخ‌های شما، در حال تولید مسیر سفر هستیم"
+                        step={step}
+                        sub={sub}
                     />
                 </div>
             </section>
@@ -180,7 +200,7 @@ export default function ShowPlans() {
         <section className="-mt-14 pb-20">
             <div className="mx-auto max-w-[1100px] px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-center items-center">
-                    <PlanCard key={plan.id} plan={plan}/>
+                    <PlanCard key={plan.id} plan={plan} callbackUrl={callbackUrlByRole}/>
                 </div>
             </div>
         </section>

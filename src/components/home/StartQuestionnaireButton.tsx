@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import apiClient from "@/lib/apiClient";
 
 type StartSection = { start_label?: string };
@@ -30,7 +29,6 @@ export default function StartQuestionnaireButton() {
                     setLabel(startLabel);
                 }
             } catch {
-                // no-op
             }
         })();
         return () => {
@@ -39,18 +37,11 @@ export default function StartQuestionnaireButton() {
     }, []);
 
     return (
-        <Link
-            href="/questionnaires/start"
-            className="
-        inline-flex items-center justify-center
-        rounded-xl bg-main-blue text-white font-bold
-        text-[0.9rem]
-        px-5 md:px-10 py-3
-        shadow-[0_6px_18px_rgba(0,110,220,0.15)]
-        hover:opacity-95 transition
-      "
+        <button
+            onClick={() => { window.location.href = "/questionnaires/start"; }}
+            className="inline-flex items-center justify-center rounded-xl bg-main-blue text-white font-bold text-[0.9rem] px-5 md:px-10 py-3 shadow-[0_6px_18px_rgba(0,110,220,0.15)] hover:opacity-95 transition"
         >
             {label}
-        </Link>
+        </button>
     );
 }

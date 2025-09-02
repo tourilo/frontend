@@ -10,6 +10,7 @@ import TourHero from "@/components/tours/TourHero";
 import TourFeatures from "@/components/tours/TourFeatures";
 import TourKitsAndFacilities from "@/components/tours/TourKitsAndFacilities";
 import TourMap from "@/components/tours/TourMap";
+import CommentSection from "@/components/tours/CommentSection";
 
 type Props = {
     id: string;
@@ -83,6 +84,7 @@ export default function TourDetailShell({ id, callbackUrl }: Props) {
             <TourFeatures tour={tour} />
             <TourKitsAndFacilities tour={tour} />
             <TourMap tour={tour} />
+            <CommentSection entityId={tour.id} />
         </main>
     );
 }

@@ -12,10 +12,9 @@ import { getStr, isRecord } from "@/utils/functions";
 import { useAuthStore } from "@/store/authStore";
 import { useTours, useToursWithLikes } from "@/hooks/tours/useTours";
 import type { GetToursParams, PagedResponse, Tour } from "@/types/types";
-import TourCard from "@/components/tour/TourCard/TourCard";
+import TourCard from "@/components/tours/TourCard/TourCard";
 
 interface PopularToursProps {
-    /** JSON: sections.popular_tours_header یا هر آبجکت دلخواه */
     data?: unknown;
 }
 

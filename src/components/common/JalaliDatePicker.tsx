@@ -1,5 +1,5 @@
 import { DatePicker, DatePickerProps } from "antd";
-import { jalaliLocale } from "@/utils/jalaliLocale"; // یا "@/lib/jalaliLocale" بسته به مسیر پروژه‌تان
+import { jalaliLocale } from "@/utils/jalaliLocale";
 import dayjs, { Dayjs } from "dayjs";
 import "dayjs/locale/fa";
 import jalaliday from "jalaliday";
@@ -8,24 +8,41 @@ dayjs.extend(jalaliday);
 dayjs.locale("fa");
 
 type Props = Omit<DatePickerProps, "onChange" | "value"> & {
-    value?: string | Dayjs | null;
-    onChange?: (gregorianYMD: string | null) => void;
+    value?: string | Dayjs | null;               // ورودی گرگوریان: "YYYY-MM-DD" یا Dayjs
+    onChange?: (gregorianYMD: string | null) => void; // خروجی گرگوریان: "YYYY-MM-DD"
 };
 
 export default function JalaliDatePicker({ value, onChange, ...rest }: Props) {
-    // مقدار پایه (گرگوریان)
+    // 1) نرمال‌سازی ورودی روی نیمه‌روز (برای جلوگیری از پرش DST)
     const base: Dayjs | null =
-        typeof value === "string" ? (value ? dayjs(value) : null) : value ?? null;
+        typeof value === "string"
+            ? value
+                ? dayjs(value, "YYYY-MM-DD").hour(12).minute(0).second(0).millisecond(0)
+                : null
+            : value
+                ? value.hour(12).minute(0).second(0).millisecond(0)
+                : null;
 
-    // مقدار نمایشی (جلالی)
-    const display: Dayjs | null = base && base.isValid() ? base.calendar("jalali") : null;
+    // 2) مقدار نمایشی (جلالی)
+    const display: Dayjs | null = base?.isValid() ? base.calendar("jalali") : null;
 
-    // اگر مقدار نداشتیم، پنل را با امروزِ جلالی باز کن
-    const defaultPickerValue =  display ?? dayjs().calendar("jalali");
+    // 3) اگر مقدار نداریم، پنل را با امروزِ جلالی باز کن
+    const defaultPickerValue = display ?? dayjs().calendar("jalali");
 
+    // 4) خروجی را قبل از تبدیل، روی نیمه‌روز قفل کن و سپس گرگوری کن
     const handle = (d: Dayjs | null) => {
-        // خروجی: گرگوریان YYYY-MM-DD
-        onChange?.(d && d.isValid() ? d.calendar("gregory").format("YYYY-MM-DD") : null);
+        if (!d || !d.isValid()) {
+            onChange?.(null);
+            return;
+        }
+        // d در حالت جلالی است؛ اول روی 12 ظهر تنظیم کن، بعد به گرگوری برگردان
+        const g = d
+            .hour(12)
+            .minute(0)
+            .second(0)
+            .millisecond(0)
+            .calendar("gregory");
+        onChange?.(g.format("YYYY-MM-DD"));
     };
 
     return (
@@ -33,13 +50,14 @@ export default function JalaliDatePicker({ value, onChange, ...rest }: Props) {
             {...rest}
             allowClear
             locale={jalaliLocale}
-            value={display}
+            value={display ?? null}
             defaultPickerValue={defaultPickerValue}
             onChange={handle}
-            format="YYYY/MM/DD"
+            format="YYYY/MM/DD"         // نمایش شمسی
             placeholder="تاریخ"
             className="w-full"
-            key={defaultPickerValue.format("jYYYY-jMM")}
+            // اگر برای ری‌مونت ماه/سال نیاز به key داری، از توکن‌های استاندارد استفاده کن:
+            // key={(display ?? defaultPickerValue).format("YYYY-MM")}
         />
     );
 }

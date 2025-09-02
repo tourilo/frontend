@@ -16,6 +16,7 @@ import { useAuthStore } from "@/store/authStore";
 import {IoChevronBackOutline} from "react-icons/io5";
 import Link from "next/link";
 import {useLogout} from "@/hooks/auth/useAuth";
+import Image from "next/image";
 
 export default function ManagerDropdown() {
     const [open, setOpen] = useState(false);
@@ -43,9 +44,23 @@ export default function ManagerDropdown() {
         <div className="w-64 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg">
             <Link href="/dashboard/admin/profile" className="hover:bg-gray-400 flex items-start justify-between">
                 <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
-                        {displayName.charAt(0)}
-                    </div>
+                    {user?.profile_image ? (
+                        <div className="relative h-10 w-10 overflow-hidden rounded-full border border-gray-200">
+                            <Image
+                                unoptimized
+                                src={user.profile_image}
+                                alt={displayName || "avatar"}
+                                fill
+                                sizes="40px"
+                                className="object-cover"
+                                priority={false}
+                            />
+                        </div>
+                    ) : (
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
+                            {displayName.charAt(0)}
+                        </div>
+                    )}
                     <div>
                         <p className="text-gray-800 font-bold">{displayName}</p>
                         {(user?.first_name || user?.last_name) && (
@@ -83,7 +98,7 @@ export default function ManagerDropdown() {
             <button
                 onClick={handleLogout}
                 disabled={logout.isPending}
-                className="my-3 flex w-full cursor-pointer items-center gap-3 text-sm text-red-600 hover:text-red-700 disabled:opacity-50"
+                className="!my-3 flex w-full cursor-pointer items-center gap-3 text-sm text-red-600 hover:text-red-700 disabled:opacity-50"
             >
                 <FiLogOut size={18} className="rotate-180" />
                 خروج از حساب
@@ -102,9 +117,21 @@ export default function ManagerDropdown() {
             arrow
         >
             <button className="flex items-center gap-2">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-xs font-semibold text-white">
-          {displayName.charAt(0)}
-        </span>
+                {user?.profile_image ? (
+                    <div className="relative h-8 w-8 overflow-hidden rounded-full border border-gray-200">
+                        <Image
+                            unoptimized
+                            src={user.profile_image}
+                            alt={displayName || "avatar"}
+                            fill
+                            sizes="40px"
+                            className="object-cover"
+                            priority={false}
+                        />
+                    </div>
+                ) : (
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black text-xs font-semibold text-white">{displayName.charAt(0)}</span>
+                )}
                 <span className="hidden text-sm font-medium sm:inline-block">
           {displayName}
         </span>

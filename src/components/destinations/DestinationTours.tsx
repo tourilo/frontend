@@ -4,7 +4,7 @@
 import { useMemo } from "react";
 import { Skeleton, Empty } from "antd";
 import { useAuthStore } from "@/store/authStore";
-import TourCard from "@/components/tour/TourCard/TourCard";
+import TourCard from "@/components/tours/TourCard/TourCard";
 import type { Destination, Tour } from "@/types/types";
 import { useTours, useToursWithLikes } from "@/hooks/tours/useTours";
 
@@ -17,7 +17,6 @@ type Props = {
 export default function DestinationTours({ destination, pageSize = 8 }: Props) {
     const user = useAuthStore((s) => s.user);
 
-    // اگر تورهای مقصد از API جزئیات آمده، از همان استفاده کن
     const fromDetail: Tour[] | undefined =
         Array.isArray(destination.tours) && destination.tours.length > 0
             ? destination.tours

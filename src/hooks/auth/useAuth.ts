@@ -2,10 +2,11 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useAuthStore } from "@/store/authStore";
 import type { UserProfile } from "@/types/types";
 import {toastError} from "@/utils/toast";
+import {useRouter} from "next/navigation";
 
 
 export function useLoginPassword() {
-
+    const router = useRouter()
     return useMutation<{ user?: UserProfile }, Error, { username: string; password: string }>({
         mutationFn: async (vars) => {
             const res = await fetch("/api/session/login/password", {
@@ -22,6 +23,7 @@ export function useLoginPassword() {
         },
         onSuccess: (data) => {
             if (data.user) useAuthStore.getState().setUser(data.user);
+            router.refresh();
         },
         onError: (e) => toastError(e.message),
     });
@@ -30,7 +32,7 @@ export function useLoginPassword() {
 
 export function useLoginOtp() {
     const setUser = useAuthStore((s) => s.setUser);
-
+    const router = useRouter()
     return useMutation<{ user?: UserProfile }, Error, { username: string; otp: string }>({
         mutationFn: async (vars) => {
             const res = await fetch("/api/session/login/otp", {
@@ -47,6 +49,7 @@ export function useLoginOtp() {
         },
         onSuccess: (data) => {
             if (data.user) setUser(data.user);
+            router.refresh()
         },
         onError: (e) => toastError(e.message),
     });
@@ -54,9 +57,10 @@ export function useLoginOtp() {
 
 export function useLogout() {
     const { setUser } = useAuthStore();
+    const router = useRouter()
     return useMutation<void, Error, void>({
         mutationFn: async () => { await fetch("/api/session/logout", { method: "POST" }); },
-        onSettled: () => setUser(null),
+        onSettled: () => {setUser(null);router.refresh()},
     });
 }
 

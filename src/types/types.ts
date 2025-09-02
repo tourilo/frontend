@@ -37,17 +37,19 @@ export interface UserProfile {
     last_name: string | null;
     gender: "male" | "female";
     id: string;
-    birthday:string | null;
+    birthday: string | null;
     role: "user" | "admin" | "manager" | string;
     username: string;
+    profile_image: string | null;
 }
 
 export interface UpdateUserPayload {
     first_name?: string | null;
     last_name?: string | null;
     gender?: string | null;
-    birthday?:string | null;
+    birthday?: string | null;
     email?: string | null;
+    profile_image?: string | null;
 }
 
 export interface GenericMessage {
@@ -360,6 +362,7 @@ export interface Plan {
     difficulty?: string | null;
     difficulty_level?: string | null;
 
+    suggested_price?:string | null;
     settlement?: string | null;
 
     latitude?: number | null;
@@ -519,7 +522,8 @@ export interface Tour {
     tour_category?: string;             // "event" | ...
 
     rating: number;                     // 0.0
-    rating_count: number;               // 0
+    rating_count: number;
+    count_of_comments:number; // 0
     number_of_reviews: number;          // 0
 
     main_image_url?: string;
@@ -635,4 +639,54 @@ export interface GetContactMessagesParams {
     page_size?: number;
     phone_number?: string; // supports partial match e.g. 0938149
     full_name?: string;    // supports partial match e.g. John
+}
+
+export type EntityType = "tour" | "plan";
+
+export interface Comment {
+    id: string;
+    entity_id: string;
+    entity_type: EntityType;
+    text: string;
+    validate: boolean;
+    created_at: string;
+    check: boolean;
+    full_name: string;
+    profile_image: string | null;
+}
+
+export interface CreateCommentDto {
+    entity_type: EntityType;
+    entity_id: string;
+    text: string;
+}
+
+export interface GetCommentsParams {
+    page?: number;
+    page_size?: number;
+    entity_type?: EntityType;
+    entity_id?: string;
+}
+
+
+export type RatingEntityType = "tour" | "plan";
+
+export interface CreateRatingDto {
+    entity_type: RatingEntityType;
+    entity_id: string;
+    rate: number;
+}
+
+export interface DeleteRatingDto {
+    entity_type: RatingEntityType;
+    entity_id: string;
+}
+
+
+export interface RatingSummary {
+    entity_id: string;
+    entity_type: RatingEntityType;
+    rating: number;
+    rating_count: number;
+    user_rate: number;
 }

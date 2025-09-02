@@ -21,7 +21,7 @@ import {PagedResponse} from "@/types/types";
 export default function ToursManagerPage() {
     const [query, setQuery] = useState("");
     const [page, setPage] = useState(1);
-    // برای یکسان شدن با صفحه «مدیریت مقاصد»
+
     const pageSize = 6;
 
     const {data, isLoading, refetch} = useTours({

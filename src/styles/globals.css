@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "swiper/css";
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -68,4 +69,19 @@ body {
 /* مثال واکنشی (mobile / desktop) */
 @media (max-width: 768px){
   body:not(.gf-chat-open) #goftino_w{bottom:60px!important;}
+}
+
+.custom-input {
+  border-radius: 15px !important;
+  border: 1px #0c8af8 solid !important;
+  padding: 4px 12px;
+  background-color: white;
+  height: 50px !important;
+  box-shadow: 0 0 2px #0074d9 !important;
+}
+
+.custom-input:focus {
+  outline: none;
+  border: 1px solid #0c8af8;
+  box-shadow: 0 0 10px 2px #0074d9;
 }

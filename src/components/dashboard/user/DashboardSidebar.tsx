@@ -11,6 +11,7 @@ import { Badge, Divider } from "antd";
 import { useLogout } from "@/hooks/auth/useAuth";
 import { useAuthStore } from "@/store/authStore";
 import { useUnreadCount } from "@/hooks/notifications/useNotifications";
+import Image from "next/image";
 
 const menu = [
     { href: "/dashboard/user/favorites", label: "علاقه‌مندی‌های من", icon: FiHeart },
@@ -50,9 +51,23 @@ export default function DashboardSidebar() {
         <aside className="w-full md:w-80 shrink-0 md:rounded-2xl md:border border-gray-200 bg-white p-6 md:shadow-sm" dir="rtl">
             <Link href="/dashboard/user/profile" className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
-                        {displayName.charAt(0)}
-                    </div>
+                    {user?.profile_image ? (
+                        <div className="relative h-10 w-10 overflow-hidden rounded-full border border-gray-200">
+                            <Image
+                                unoptimized
+                                src={user.profile_image}
+                                alt={displayName || "avatar"}
+                                fill
+                                sizes="40px"
+                                className="object-cover"
+                                priority={false}
+                            />
+                        </div>
+                    ) : (
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-sm font-semibold text-white">
+                            {displayName.charAt(0)}
+                        </div>
+                    )}
                     <div className="text-sm">
                         <div className="font-bold">{displayName}</div>
                         {(user?.first_name || user?.last_name) && (

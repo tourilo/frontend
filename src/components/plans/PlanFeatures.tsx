@@ -5,6 +5,8 @@ import type {Plan} from "@/types/types";
 import {FaBusAlt, FaHotel, FaMapMarkerAlt, FaUsers,} from "react-icons/fa";
 import {PiAirplaneTilt} from "react-icons/pi";
 import {MdTerrain} from "react-icons/md";
+import {useMemo} from "react";
+import {GiMoneyStack} from "react-icons/gi";
 
 const toFa = (s: string | number) =>
     String(s).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
@@ -47,7 +49,14 @@ export default function PlanFeatures({plan}: { plan: Plan }) {
         group_size,
         difficulty,
         difficulty_level,
+        suggested_price,
     } = plan;
+
+    const priceFa = useMemo(() => {
+        if (suggested_price == null) return null;
+        const num = typeof suggested_price === "string" ? Number(suggested_price) : suggested_price;
+        return Number.isFinite(num) ? num.toLocaleString("fa-IR") : null;
+    }, [suggested_price]);
 
     const groupText =
         typeof group_size === "number" ? `${toFa(group_size)} نفر` : undefined;
@@ -95,13 +104,20 @@ export default function PlanFeatures({plan}: { plan: Plan }) {
                     title="اندازه گروه"
                     value={groupText?? ""}
                 />
-
+                <FeatureRow
+                    icon={<GiMoneyStack />}
+                    title="بوجه پشنهادي"
+                    value={`${priceFa} تومان `}
+                />
+                
                 <FeatureRow
                     icon={<MdTerrain/>}
                     title="درجه سختی"
                     value={difficulty ?? ""}
                     sub={difficulty_level ?? ""}
                 />
+
+
             </div>
         </section>
     );

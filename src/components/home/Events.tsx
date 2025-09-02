@@ -7,7 +7,7 @@ import { FiArrowLeft } from "react-icons/fi";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import TourCard from "@/components/tour/TourCard/TourCard";
+import TourCard from "@/components/tours/TourCard/TourCard";
 import { getStr, isRecord } from "@/utils/functions";
 import { useAuthStore } from "@/store/authStore";
 import { useTours, useToursWithLikes } from "@/hooks/tours/useTours";

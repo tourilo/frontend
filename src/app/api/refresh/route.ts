@@ -1,10 +1,11 @@
+//src/app/api/refresh/route.ts
 import { NextRequest, NextResponse } from "next/server";
 
-const isProd = process.env.NODE_ENV === "production";
+// const isProd = process.env.NODE_ENV === "production";
 const cookieOpts = {
     httpOnly: true,
-    sameSite: "lax" as const,
-    secure: isProd,
+    sameSite: "none" as const,
+    secure: true,
     path: "/",
 };
 

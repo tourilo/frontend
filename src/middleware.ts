@@ -34,7 +34,7 @@ async function tryRefreshAccess(refreshToken: string): Promise<string | null> {
 function setAccessCookie(res: NextResponse, access: string) {
     res.cookies.set("accessToken", access, {
         httpOnly: true,
-        sameSite: "lax",
+        sameSite: "none",
         secure: true,
         path: "/",
     });

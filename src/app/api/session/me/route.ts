@@ -1,7 +1,8 @@
+//src/app/api/session/me/route.ts
 import { NextRequest, NextResponse } from "next/server";
 
-const isProd = process.env.NODE_ENV === "production";
-const cookieOpts = { httpOnly: true, sameSite: "lax" as const, secure: isProd, path: "/" };
+// const isProd = process.env.NODE_ENV === "production";
+const cookieOpts = { httpOnly: true, sameSite: "none" as const, secure: true, path: "/" };
 
 type BackendError = {
     error?: { fa?: string; en?: string };

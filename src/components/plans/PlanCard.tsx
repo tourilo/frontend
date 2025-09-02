@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import {useEffect, useMemo, useState} from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
 import type { Plan } from "@/types/types";
@@ -20,6 +20,8 @@ import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 type PlanCardProps = {
     plan: Plan;
     tagIcon?: ReactNode;
+    /** اگر ست شود، به‌عنوان callbackUrl استفاده می‌شود؛ در غیر این صورت مثل قبل از مسیر فعلی ساخته می‌شود. */
+    callbackUrl?: string;
 };
 
 function normalizeFa(input?: string) {
@@ -47,13 +49,17 @@ function getCategoryIcon(category?: string): ReactNode {
     return null;
 }
 
-export default function PlanCard({ plan, tagIcon }: PlanCardProps) {
+export default function PlanCard({ plan, tagIcon, callbackUrl }: PlanCardProps) {
     const user = useAuthStore((s) => s.user);
     const toggleMut = useToggleFavorite();
 
+    // default callbackUrl (مثل قبل)
     const pathname = usePathname();
     const searchParams = useSearchParams();
-    const callbackUrl = `${pathname}${searchParams?.toString() ? `?${searchParams}` : ""}`;
+    const builtCallbackUrl = `${pathname}${searchParams?.toString() ? `?${searchParams}` : ""}`;
+
+    // اگر پراپس داده شده باشد همان را استفاده می‌کنیم؛ وگرنه مقدار ساخته‌شده قبلی
+    const finalCallbackUrl = callbackUrl ?? builtCallbackUrl;
 
     const { main_image_url, title, category, destination, id, is_liked } = plan;
     const cover = useMemo(() => main_image_url || "/destination/placeholder.jpg", [main_image_url]);
@@ -61,15 +67,17 @@ export default function PlanCard({ plan, tagIcon }: PlanCardProps) {
     const autoIcon = getCategoryIcon(category ?? "");
     const chipIcon = tagIcon ?? autoIcon;
 
-    // حالت اولیه از props (اگر with-likes فراخوانی شده باشد)
     const [liked, setLiked] = useState<boolean>(Boolean(is_liked));
+    useEffect(() => {
+        setLiked(!!is_liked);
+    }, [is_liked]);
 
-    const href = { pathname: `/plans/${id}`, query: { callbackUrl } };
+    const href = { pathname: `/plans/${id}`, query: { callbackUrl: finalCallbackUrl } };
 
     const onLikeClick: React.MouseEventHandler<HTMLButtonElement> = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (!user) return; // اینجا می‌تونید ریدایرکت/اعلان لاگین اضافه کنید
+        if (!user) return;
         const next = !liked;
         setLiked(next); // optimistic
         toggleMut.mutate(
@@ -114,7 +122,7 @@ export default function PlanCard({ plan, tagIcon }: PlanCardProps) {
             </div>
 
             <div className="p-4">
-                <h3 className="text-[15px] sm:text-[16px] font-extrabold text-slate-800 leading-7 line-clamp-2">{title}</h3>
+                <h3 className="text-[15px] sm:text[16px] font-extrabold text-slate-800 leading-7 line-clamp-2">{title}</h3>
 
                 <div className="flex justify-between mt-4">
                     <div className="mt-3 flex items-center gap-2 text-[13px] text-slate-500">

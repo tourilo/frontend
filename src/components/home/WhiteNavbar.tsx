@@ -17,7 +17,7 @@ const links = [
     {href: "/destinations", label: "مقاصد گردشگری"},
     {href: "/about-us", label: "درباره ما"},
     {href: "/contact-us", label: "تماس با ما"},
-    {href: "https://mag.tourilo.co/", label: "بلاگ"},
+    {href: "https://mag.tourilo.co", label: "بلاگ"},
 ];
 
 export default function WhiteNavbar() {
@@ -114,7 +114,7 @@ export default function WhiteNavbar() {
                         <span>تماس با ما</span>
                     </Link>
                     <Link
-                        href="/blog"
+                        href="https://mag.tourilo.co"
                         onClick={toggleDrawer}
                         className={`flex gap-2 items-center py-2  ${pathname === '/blog' ? '!text-main-blue border-b border-main-blue' : '!text-black'}`}>
                         <span>بلاگ</span>
