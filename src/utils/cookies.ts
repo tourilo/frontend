@@ -18,14 +18,13 @@ const REFRESH_MAX_AGE = parseEnvInt(process.env.JWT_REFRESH_TOKEN_EXPIRES, 60 * 
 export function cookieBase(req: NextRequest) {
     const https = isHttps(req);
     const sameSite = (https ? "none" : "lax") as "none" | "lax";
-    const domain = process.env.COOKIE_DOMAIN?.trim() || undefined;
+    // const domain = process.env.COOKIE_DOMAIN?.trim() || undefined;
 
     return {
         httpOnly: true as const,
         path: "/" as const,
         sameSite,
-        secure: https,
-        domain,
+        secure: true,
     };
 }
 
