@@ -1,45 +1,44 @@
-//src/app/api/refresh/route.ts
+// src/app/api/refresh/route.ts
 import { NextRequest, NextResponse } from "next/server";
+import { setAccessCookie, clearAuthCookies } from "@/utils/cookies";
 
-// const isProd = process.env.NODE_ENV === "production";
-const cookieOpts = {
-    httpOnly: true,
-    sameSite: "none" as const,
-    secure: true,
-    path: "/",
-};
+export const runtime = "edge";
 
 type BackendError = {
     error?: { fa?: string; en?: string };
 } & Record<string, unknown>;
 
-async function forwardError(resp: Response) {
-    let body: unknown = null;
+function jsonError(status: number, fa: string, en = "Error") {
+    return NextResponse.json<BackendError>({ error: { fa, en } }, { status });
+}
+
+async function safeErrorBody(resp: Response): Promise<BackendError> {
     try {
-        body = await resp.json();
+        return (await resp.json()) as BackendError;
     } catch {
-        body = null;
+        return { error: { fa: "خطای ناشناخته", en: "Unknown error" } };
     }
+}
 
-    const payload: BackendError =
-        body && typeof body === "object"
-            ? (body as Record<string, unknown>)
-            : { error: { fa: "خطای ناشناخته", en: "Unknown error" } };
-
-    return NextResponse.json<BackendError>(payload, { status: resp.status });
+function sanitizeNext(nextParam: string | null, req: NextRequest): URL | null {
+    if (!nextParam) return null;
+    try {
+        const target = new URL(nextParam, req.url);
+        const origin = new URL(req.url).origin;
+        if (target.origin !== origin) return null;
+        return target;
+    } catch {
+        return null;
+    }
 }
 
 export async function GET(req: NextRequest) {
     const refresh = req.cookies.get("refreshToken")?.value;
-    const next = req.nextUrl.searchParams.get("next");
+    const nextUrl = sanitizeNext(req.nextUrl.searchParams.get("next"), req);
 
     if (!refresh) {
-        const res = NextResponse.json<BackendError>(
-            { error: { fa: "نشست شما منقضی شده است", en: "Session expired" } },
-            { status: 401 }
-        );
-        res.cookies.delete("accessToken");
-        res.cookies.delete("refreshToken");
+        const res = jsonError(401, "نشست شما منقضی شده است", "Session expired");
+        clearAuthCookies(req, res);
         return res;
     }
 
@@ -47,27 +46,34 @@ export async function GET(req: NextRequest) {
         const resp = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/users/refresh`, {
             method: "POST",
             headers: { Authorization: `Bearer ${refresh}` },
+            cache: "no-store",
         });
-        if (!resp.ok) return forwardError(resp);
+
+        if (!resp.ok) {
+            const body = await safeErrorBody(resp);
+            const res = NextResponse.json<BackendError>(body, { status: resp.status });
+            if (resp.status === 401 || resp.status === 403) {
+                clearAuthCookies(req, res);
+            }
+            return res;
+        }
 
         const { access_token } = (await resp.json()) as { access_token: string };
 
-        if (next) {
-            const res = NextResponse.redirect(new URL(next, req.url));
-            res.cookies.set("accessToken", access_token, cookieOpts);
+        if (nextUrl) {
+            const res = NextResponse.redirect(nextUrl);
+            setAccessCookie(req, res, access_token);
+            res.headers.set("Cache-Control", "no-store");
             return res;
         }
 
         const res = NextResponse.json({ ok: true });
-        res.cookies.set("accessToken", access_token, cookieOpts);
+        setAccessCookie(req, res, access_token);
+        res.headers.set("Cache-Control", "no-store");
         return res;
     } catch {
-        const res = NextResponse.json<BackendError>(
-            { error: { fa: "نشست شما منقضی شده است", en: "Session expired" } },
-            { status: 401 }
-        );
-        res.cookies.delete("accessToken");
-        res.cookies.delete("refreshToken");
+        const res = jsonError(401, "نشست شما منقضی شده است", "Session expired");
+        clearAuthCookies(req, res);
         return res;
     }
 }

@@ -14,7 +14,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
                     <div className="hidden md:block">
                         <DashboardManagerSidebar />
                     </div>
-                    <main className="flex-1">{children}</main>
+                    <main className="flex-1 min-w-0">{children}</main>
                 </div>
             </section>
         </>

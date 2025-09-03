@@ -1,5 +1,6 @@
 //src/app/api/session/logout/route.ts
 import { NextRequest, NextResponse } from "next/server";
+import {clearAuthCookies} from "@/utils/cookies";
 
 export async function POST(req: NextRequest) {
     const refresh = req.cookies.get("refreshToken")?.value;
@@ -12,7 +13,6 @@ export async function POST(req: NextRequest) {
     }
 
     const res = NextResponse.json({ ok: true });
-    res.cookies.delete("accessToken");
-    res.cookies.delete("refreshToken");
+    clearAuthCookies(req, res);
     return res;
 }

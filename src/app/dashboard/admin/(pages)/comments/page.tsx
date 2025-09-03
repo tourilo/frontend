@@ -214,19 +214,22 @@ export default function Page() {
                 </div>
             </div>
 
-            <Table<Comment>
-                rowKey="id"
-                loading={isLoading}
-                dataSource={rows}
-                columns={columns}
-                pagination={{
-                    current: page,
-                    pageSize,
-                    total,
-                    onChange: (p) => setPage(p),
-                    showSizeChanger: false,
-                }}
-            />
+            <div className="overflow-x-auto">
+                <Table<Comment>
+                    rowKey="id"
+                    loading={isLoading}
+                    dataSource={rows}
+                    columns={columns}
+                    scroll={{ x: true }}
+                    pagination={{
+                        current: page,
+                        pageSize,
+                        total,
+                        onChange: (p) => setPage(p),
+                        showSizeChanger: false,
+                    }}
+                />
+            </div>
 
             <VerifyCommentModal
                 open={verifyOpen}
