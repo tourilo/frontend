@@ -31,21 +31,21 @@ export default async function StartPage() {
     );
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen text-center px-4">
-            <Image src="/startImage.png" alt="start" width={300} height={300} priority />
+        <div className="flex flex-col items-center mt-16 min-h-screen text-center px-4">
+            <Image src="/startImage.png" alt="start" width={200} height={200} priority />
             <h2 className="mt-6 text-lg font-bold">{title}</h2>
             <p className="text-gray-500 mt-2">{subtitle}</p>
 
             <Link
                 href="/questionnaires/questions"
-                className="bg-main-blue hover:opacity-70 py-2 text-white mt-6 w-full max-w-xs rounded-xl font-bold"
+                className="text-[0.9rem] bg-main-blue hover:opacity-70 py-2 text-white mt-6 w-full max-w-xs rounded-xl font-bold"
             >
                 شروع
             </Link>
 
             <Link
                 href="/"
-                className="mt-3 w-full py-2 max-w-xs rounded-xl bg-gray-100 border-0 text-gray-600 hover:!bg-gray-200"
+                className="text-[0.8rem] mt-3 w-full py-2 max-w-xs rounded-xl bg-gray-100 border-0 text-gray-600 hover:!bg-gray-200"
             >
                 بعداً
             </Link>
