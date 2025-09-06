@@ -1,8 +1,6 @@
 // app/api/proxy/[...path]/route.ts
 import { NextRequest } from "next/server";
 
-export const runtime = "nodejs";
-
 const backend = process.env.NEXT_PUBLIC_BACKEND_URL!;
 
 function buildTarget(req: NextRequest, path: string[]) {

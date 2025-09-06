@@ -55,7 +55,7 @@ export default function PopularTours({ data }: PopularToursProps) {
             {/* Loading */}
             {isLoading && (
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {Array.from({ length: 8 }).map((_, i) => (
+                    {Array.from({ length: 4 }).map((_, i) => (
                         <article
                             key={i}
                             className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"

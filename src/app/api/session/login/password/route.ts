@@ -2,7 +2,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { setAuthCookies, clearAuthCookies } from "@/utils/cookies";
 
-export const runtime = "edge";
 
 type BackendError = {
     error?: { fa?: string; en?: string };

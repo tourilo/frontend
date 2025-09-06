@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             { protocol: "https", hostname: "media.tourilo.co", pathname: "/**" },
             { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
+            { protocol: "https", hostname: "mag.tourilo.co", pathname: "/**" },
+            { protocol: "https", hostname: "i*.wp.com", pathname: "/**" },
         ],
     },
 };
