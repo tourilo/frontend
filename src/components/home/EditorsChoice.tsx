@@ -94,7 +94,7 @@ export default function EditorsChoice({ data, perPage = 10, slug = "editors-choi
                                 target="_blank"
                                 className="block rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition overflow-hidden"
                             >
-                                <div className="relative h-40 w-full">
+                                <div className="relative h-40 w-full my-2">
                                     {p.image ? (
                                         <Image
                                             unoptimized

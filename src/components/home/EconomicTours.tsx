@@ -81,7 +81,7 @@ export default function EconomicTours({ data }: EconomicToursProps) {
                     }}
                 >
                     {rows.map((t) => (
-                        <SwiperSlide key={t.id} className="h-auto">
+                        <SwiperSlide key={t.id} className="h-auto py-2">
                             <TourCard tour={t} />
                         </SwiperSlide>
                     ))}
