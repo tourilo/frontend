@@ -12,6 +12,8 @@ import updateLocale from "dayjs/plugin/updateLocale";
 import "dayjs/locale/fa";
 import dayjs from "dayjs";
 import SessionHydrator from "@/components/auth/SessionHydrator";
+import BottomNav from "@/components/mobile/BottomNav";
+import {useAuthStore} from "@/store/authStore";
 
 dayjs.extend(updateLocale);
 
@@ -39,12 +41,16 @@ const queryClient = new QueryClient({
 });
 
 export function Providers({children}: { children: React.ReactNode }) {
+    const {user} = useAuthStore()
     return (
         <QueryClientProvider client={queryClient}>
             <AntdRegistry>
-                <ConfigProvider theme={theme}>
+                <ConfigProvider direction="rtl" theme={theme}>
                     <SessionHydrator />
-                    {children}
+                    <div className={user ? "mb-16 md:mb-0" : "mb-0"}>
+                        {children}
+                        <BottomNav />
+                    </div>
                     <ToastContainer newestOnTop closeOnClick draggable/>
                 </ConfigProvider>
             </AntdRegistry>

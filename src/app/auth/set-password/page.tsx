@@ -73,7 +73,7 @@ export default function SetPasswordPage() {
 
             <button
                 onClick={() => router.back()}
-                className="absolute top-4 right-4 text-gray-600 hover:text-gray-800 transition-colors"
+                className="cursor-pointer absolute top-4 right-4 text-gray-600 hover:text-gray-800 transition-colors"
                 aria-label="بازگشت"
             >
                 <FiArrowRight className="text-2xl" />

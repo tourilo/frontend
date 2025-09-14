@@ -163,7 +163,7 @@ export default function ShowPlans({ data }: HeaderPlansProps) {
                         <h3 className="font-bold text-lg">اوه! ساخت پلن با خطا مواجه شد</h3>
                         <p className="text-gray-500 mt-2">می‌تونی دوباره تلاش کنی.</p>
                         <button
-                            className="mt-6 rounded-xl bg-main-blue px-6 py-3 font-bold text-white hover:opacity-90 disabled:opacity-50"
+                            className="cursor-pointer mt-6 rounded-xl bg-main-blue px-6 py-3 font-bold text-white hover:opacity-90 disabled:opacity-50"
                             onClick={async () => {
                                 if (planId) {
                                     await qc.cancelQueries({queryKey: ["plan", planId]}).catch(() => {

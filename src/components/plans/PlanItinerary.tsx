@@ -30,7 +30,7 @@ export default function PlanItinerary({ plan }: { plan: Plan }) {
                 <button
                     type="button"
                     onClick={toggleAll}
-                    className="text-sm font-bold text-blue-600 hover:opacity-80"
+                    className="cursor-pointer text-sm font-bold text-blue-600 hover:opacity-80"
                 >
                     {allOpen ? "بستن همه" : "باز کردن همه"}
                 </button>
@@ -47,7 +47,7 @@ export default function PlanItinerary({ plan }: { plan: Plan }) {
                                 type="button"
                                 onClick={() => toggleIdx(i)}
                                 className={[
-                                    "flex w-full items-center justify-between rounded-xl border bg-white px-4 py-3 text-right transition",
+                                    "cursor-pointer flex w-full items-center justify-between rounded-xl border bg-white px-4 py-3 text-right transition",
                                     isOpen ? "border-blue-200 ring-2 ring-blue-100" : "border-gray-200 hover:border-gray-300",
                                 ].join(" ")}
                             >

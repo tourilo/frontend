@@ -20,7 +20,6 @@ import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 type PlanCardProps = {
     plan: Plan;
     tagIcon?: ReactNode;
-    /** اگر ست شود، به‌عنوان callbackUrl استفاده می‌شود؛ در غیر این صورت مثل قبل از مسیر فعلی ساخته می‌شود. */
     callbackUrl?: string;
 };
 
@@ -114,7 +113,7 @@ export default function PlanCard({ plan, tagIcon, callbackUrl }: PlanCardProps) 
                         onClick={onLikeClick}
                         aria-label="پسندیدن"
                         aria-pressed={liked}
-                        className="absolute top-3 left-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-main-orange shadow hover:bg-white"
+                        className="cursor-pointer absolute top-3 left-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-main-orange shadow hover:bg-white"
                     >
                         {liked ? <AiFillHeart className="text-[18px]" /> : <AiOutlineHeart className="text-[18px]" />}
                     </button>

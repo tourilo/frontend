@@ -13,11 +13,10 @@ import {
 } from "@/hooks/notifications/useNotifications";
 
 export default function NotificationsPage() {
-    // صفحه‌بندی (۱-بِیسد)
+
     const [page, setPage] = useState(1);
     const pageSize = 10;
 
-    // لیست نوتی‌های کاربر
     const { data, isLoading, isFetching, refetch } = useUserNotifications({
         page,
         page_size: pageSize,
@@ -25,7 +24,6 @@ export default function NotificationsPage() {
     const items = data?.content ?? [];
     const totalItems = data?.pageable?.total_items ?? 0;
 
-    // شمارنده نخوانده‌ها (+ refetch برای تازه‌سازی فوری)
     const { data: unreadData, refetch: refetchUnread } = useUnreadCount();
     const unreadCount = unreadData?.count ?? 0;
 

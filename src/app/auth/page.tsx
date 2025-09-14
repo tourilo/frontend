@@ -51,7 +51,7 @@ export default function LoginPage() {
             <button
                 onClick={() => router.back()}
                 aria-label="بازگشت"
-                className="absolute top-4 right-4 text-gray-600 hover:text-gray-800 transition-colors"
+                className="cursor-pointer absolute top-4 right-4 text-gray-600 hover:text-gray-800 transition-colors"
             >
                 <FiArrowRight className="text-2xl" />
             </button>

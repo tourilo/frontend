@@ -8,7 +8,6 @@ import {
     FiChevronUp,
     FiHeart,
     FiLogOut,
-    FiUser,
 } from "react-icons/fi";
 import { TbPlaneDeparture } from "react-icons/tb";
 import { useRouter } from "next/navigation";
@@ -17,6 +16,7 @@ import {IoChevronBackOutline} from "react-icons/io5";
 import Link from "next/link";
 import {useLogout} from "@/hooks/auth/useAuth";
 import Image from "next/image";
+import {FaRegComments} from "react-icons/fa";
 
 export default function ManagerDropdown() {
     const [open, setOpen] = useState(false);
@@ -88,9 +88,12 @@ export default function ManagerDropdown() {
                     <TbPlaneDeparture size={18} />
                     <span>مدیریت GPT</span>
                 </Link>
-                <Link href={"/dashboard/admin/notifications"} className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue">
-                    <FiUser size={18} />
-                    <span>اعلانات</span>
+                <Link
+                    href={"/dashboard/admin/comments"}
+                    className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue"
+                >
+                    <FaRegComments size={18} />
+                    <span>مدیریت نظرات</span>
                 </Link>
             </div>
 
@@ -116,7 +119,7 @@ export default function ManagerDropdown() {
             trigger={["click"]}
             arrow
         >
-            <button className="flex items-center gap-2">
+            <button className="cursor-pointer flex items-center gap-2">
                 {user?.profile_image ? (
                     <div className="relative h-8 w-8 overflow-hidden rounded-full border border-gray-200">
                         <Image

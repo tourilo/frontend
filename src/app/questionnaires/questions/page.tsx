@@ -183,7 +183,7 @@ export default function QuestionsPage() {
                                 type="button"
                                 onClick={() => setAnswers((s) => ({...s, [q.id]: opt}))}
                                 className={[
-                                    "w-full text-right px-4 py-3 rounded-xl border transition",
+                                    "cursor-pointer w-full text-right px-4 py-3 rounded-xl border transition",
                                     selected === opt
                                         ? "border-blue-500 ring-2 ring-blue-200 bg-white"
                                         : "border-gray-200 bg-white hover:border-gray-300",
@@ -220,7 +220,7 @@ export default function QuestionsPage() {
                                         })
                                     }
                                     className={[
-                                        "w-full text-right px-4 py-3 rounded-xl border transition",
+                                        "cursor-pointer w-full text-right px-4 py-3 rounded-xl border transition",
                                         active
                                             ? "border-blue-500 ring-2 ring-blue-200 bg-white"
                                             : "border-gray-200 bg-white hover:border-gray-300",
@@ -268,7 +268,7 @@ export default function QuestionsPage() {
                                     type="button"
                                     onClick={() => setAnswers((s) => ({...s, [q.id]: n}))}
                                     className={[
-                                        "flex-1 py-2 md:py-3 rounded-xl text-center font-bold transition",
+                                        "cursor-pointer flex-1 py-2 md:py-3 rounded-xl text-center font-bold transition",
                                         selected === n ? "bg-white text-black" : "bg-transparent hover:bg-white/10",
                                     ].join(" ")}
                                 >

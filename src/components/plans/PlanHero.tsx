@@ -129,7 +129,7 @@ export default function PlanHero({ plan }: Props) {
                                     type="button"
                                     onClick={() => setActive(idx)}
                                     className={[
-                                        "relative h-16 w-24 overflow-hidden rounded-xl border transition",
+                                        "cursor-pointer relative h-16 w-24 overflow-hidden rounded-xl border transition",
                                         idx === active ? "border-blue-500 ring-2 ring-blue-200" : "border-gray-200",
                                     ].join(" ")}
                                 >
@@ -146,7 +146,7 @@ export default function PlanHero({ plan }: Props) {
 
                             <button
                                 type="button"
-                                className="ml-auto whitespace-nowrap rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                                className="cursor-pointer ml-auto whitespace-nowrap rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                             >
                                 مشاهده بیشتر
                             </button>

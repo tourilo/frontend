@@ -198,7 +198,7 @@ export default function ProfilePage() {
                     <div className="mb-2 flex items-center justify-between text-sm font-bold">
                         <span>ایمیل</span>
                         {!editEmail ? (
-                            <button className="text-main-blue" onClick={() => setEditEmail(true)}>
+                            <button className="cursor-pointer text-main-blue" onClick={() => setEditEmail(true)}>
                                 ویرایش
                             </button>
                         ) : (
@@ -281,7 +281,7 @@ export default function ProfilePage() {
                                         <button
                                             type="button"
                                             onClick={onRemoveImage}
-                                            className="absolute -right-2 -top-2 hidden rounded-full bg-red-500 p-1 text-white shadow-md transition group-hover:block"
+                                            className="cursor-pointer absolute -right-2 -top-2 hidden rounded-full bg-red-500 p-1 text-white shadow-md transition group-hover:block"
                                             aria-label="حذف تصویر"
                                         >
                                             <DeleteOutlined />
@@ -396,7 +396,7 @@ export default function ProfilePage() {
             {/* تغییر رمز عبور */}
             <button
                 onClick={() => setOpenChangePass(true)}
-                className="mt-4 flex w-full cursor-pointer items-center justify-between rounded-2xl border border-gray-200 px-5 py-3 shadow-sm"
+                className="cursor-pointer mt-4 flex w-full cursor-pointer items-center justify-between rounded-2xl border border-gray-200 px-5 py-3 shadow-sm"
             >
                 <div className="flex items-center gap-4">
                     <MdOutlinePassword className="text-main-orange text-xl" />

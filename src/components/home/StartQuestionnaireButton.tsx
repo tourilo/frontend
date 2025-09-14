@@ -39,7 +39,7 @@ export default function StartQuestionnaireButton() {
     return (
         <button
             onClick={() => { window.location.href = "/questionnaires/start"; }}
-            className="inline-flex items-center justify-center rounded-xl bg-main-blue text-white font-bold text-[0.9rem] px-5 md:px-10 py-3 shadow-[0_6px_18px_rgba(0,110,220,0.15)] hover:opacity-95 transition"
+            className="cursor-pointer inline-flex items-center justify-center rounded-xl bg-main-blue text-white font-bold text-[0.9rem] px-5 md:px-10 py-3 shadow-[0_6px_18px_rgba(0,110,220,0.15)] hover:opacity-95 transition"
         >
             {label}
         </button>

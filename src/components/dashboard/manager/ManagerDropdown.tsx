@@ -2,9 +2,8 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, Divider, Dropdown } from "antd";
+import { Divider, Dropdown } from "antd";
 import {
-    FiBell,
     FiChevronDown,
     FiChevronUp,
     FiLogOut,
@@ -15,10 +14,10 @@ import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/authStore";
 import { IoChevronBackOutline } from "react-icons/io5";
 import Link from "next/link";
-import { useUnreadCount } from "@/hooks/notifications/useNotifications";
 import {HiOutlineQuestionMarkCircle} from "react-icons/hi";
 import {IoMdClipboard} from "react-icons/io";
 import Image from "next/image";
+import {FaRegComments} from "react-icons/fa";
 
 export default function ManagerDropdown() {
     const [open, setOpen] = useState(false);
@@ -26,8 +25,6 @@ export default function ManagerDropdown() {
     const { user } = useAuthStore();
     const logout = useLogout();
 
-    const { data: unreadData } = useUnreadCount();
-    const unreadCount = unreadData?.count ?? 0;
 
     const handleLogout = async () => {
         try {
@@ -48,7 +45,7 @@ export default function ManagerDropdown() {
 
     const content = (
         <div className="w-64 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg" dir="rtl">
-            <Link href="/dashboard/manager/profile" className="hover:bg-gray-50 flex items-start justify-between rounded-xl p-2">
+            <Link href="/dashboard/manager/profile" className=" hover:bg-gray-50 flex items-start justify-between rounded-xl p-2">
                 <div className="flex items-center gap-2">
                     {user?.profile_image ? (
                         <div className="relative h-10 w-10 overflow-hidden rounded-full border border-gray-200">
@@ -106,15 +103,12 @@ export default function ManagerDropdown() {
                     <span>مدیریت تورها</span>
                 </Link>
 
-                {/* اعلانات با Badge */}
                 <Link
-                    href={"/dashboard/manager/notifications"}
+                    href={"/dashboard/manager/comments"}
                     className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue"
                 >
-                    <Badge count={unreadCount} overflowCount={99} showZero={false} size="small" offset={[-3, 3]}>
-                        <FiBell size={18} />
-                    </Badge>
-                    <span>اعلانات</span>
+                    <FaRegComments size={18} />
+                    <span>مدیریت نظرات</span>
                 </Link>
             </div>
 
@@ -139,7 +133,7 @@ export default function ManagerDropdown() {
             trigger={["click"]}
             arrow
         >
-            <button className="flex items-center gap-2" dir="rtl">
+            <button className="cursor-pointer flex items-center gap-2" dir="rtl">
                 {user?.profile_image ? (
                     <div className="relative h-8 w-8 overflow-hidden rounded-full border border-gray-200">
                         <Image

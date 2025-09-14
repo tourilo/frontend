@@ -66,12 +66,13 @@ export function useUserNotification(id: string | undefined) {
     });
 }
 
-export function useUnreadCount() {
+export function useUnreadCount(enabled: boolean = true) {
     return useQuery<UnreadCountResponse, Error>({
         queryKey: ["unread-count"],
         queryFn: () => getUnreadCount(),
         refetchInterval: 30_000,
         staleTime: 15_000,
+        enabled,
     });
 }
 

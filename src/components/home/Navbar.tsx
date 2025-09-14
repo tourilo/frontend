@@ -1,6 +1,6 @@
 "use client"
 import React, {useState} from 'react';
-import {Button, Drawer} from 'antd';
+import {Badge, Button, Drawer} from 'antd';
 import Link from "next/link";
 import {MdMenu} from "react-icons/md";
 import {usePathname, useRouter} from "next/navigation";
@@ -9,6 +9,8 @@ import {useAuthStore} from "@/store/authStore";
 import UserDropdown from "@/components/dashboard/user/UserDropdown";
 import ManagerDropdown from "@/components/dashboard/manager/ManagerDropdown";
 import AdminDropdown from "@/components/dashboard/admin/AdminDropdown";
+import {FiBell} from "react-icons/fi";
+import {useUnreadCount} from "@/hooks/notifications/useNotifications";
 
 
 const Navbar: React.FC = () => {
@@ -19,6 +21,10 @@ const Navbar: React.FC = () => {
     const toggleDrawer = () => {
         setDrawerOpen(!drawerOpen);
     };
+
+    const { data: unreadData } = useUnreadCount(!!user);
+    const unreadCount = unreadData?.count ?? 0;
+
     return (
         <nav className="flex flex-row-reverse md:flex-row items-center justify-between px-5 lg:px-20 h-16">
             <div className="logo-brand">
@@ -59,11 +65,41 @@ const Navbar: React.FC = () => {
                     <div>
                         {user ? (
                             user?.role === "manager" ? (
-                                <ManagerDropdown />
+                                <div className="flex gap-3">
+                                    <Link
+                                        href={"/dashboard/manager/notifications"}
+                                        className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue"
+                                    >
+                                        <Badge count={unreadCount} overflowCount={99} showZero={false} size="small" offset={[-3, 3]}>
+                                            <FiBell className="text-gray-700 hover:text-main-blue" size={20} />
+                                        </Badge>
+                                    </Link>
+                                    <ManagerDropdown />
+                                </div>
                             ) : user?.role === "admin" ? (
-                                <AdminDropdown />
+                                <div className="flex gap-4">
+                                    <Link
+                                        href={"/dashboard/admin/notifications"}
+                                        className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue"
+                                    >
+                                        <Badge count={unreadCount} overflowCount={99} showZero={false} size="small" offset={[-3, 3]}>
+                                            <FiBell className="text-gray-700 hover:text-main-blue" size={20} />
+                                        </Badge>
+                                    </Link>
+                                    <AdminDropdown />
+                                </div>
                             ) : (
-                                <UserDropdown />
+                                <div className="flex gap-4">
+                                    <Link
+                                        href={"/dashboard/user/notifications"}
+                                        className="flex !text-gray-600 cursor-pointer items-center gap-3 hover:!text-main-blue"
+                                    >
+                                        <Badge count={unreadCount} overflowCount={99} showZero={false} size="small" offset={[-3, 3]}>
+                                            <FiBell className="text-gray-700 hover:text-main-blue" size={20} />
+                                        </Badge>
+                                    </Link>
+                                    <UserDropdown />
+                                </div>
                             )
                         ) : (
                             <Button onClick={() => router.push("/auth")} type="primary">
@@ -73,7 +109,7 @@ const Navbar: React.FC = () => {
                     </div>
                 </div>
                 <div className="flex items-center block md:hidden">
-                    <button className="text-2xl" onClick={toggleDrawer}>
+                    <button className="cursor-pointer text-2xl" onClick={toggleDrawer}>
                         <MdMenu />
                     </button>
                 </div>

@@ -109,7 +109,7 @@ export default function HeroDestinations({ data }: HeroDestinationsProps) {
         return (
             <button
                 onClick={() => onChipClick(id)}
-                className={`bg-white flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl border text-xs shadow
+                className={`cursor-pointer bg-white flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl border text-xs shadow
         ${selected ? "border-2 border-main-orange text-main-orange" : "border-gray-200 text-gray-600"}
         hover:border-main-orange/60 hover:text-main-orange/80 transition`}
             >
@@ -162,7 +162,7 @@ export default function HeroDestinations({ data }: HeroDestinationsProps) {
                         onChange={(e) => setTitle(e.target.value)}
                         onPressEnter={onSearch}
                     />
-                    <button onClick={onSearch} className="h-[40px] w-28 shrink-0 rounded-lg bg-main-blue text-white">
+                    <button onClick={onSearch} className="cursor-pointer h-[40px] w-28 shrink-0 rounded-lg bg-main-blue text-white">
                         جستجو
                     </button>
                 </div>

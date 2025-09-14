@@ -104,7 +104,7 @@ export default function OtpPage() {
 
             <button
                 onClick={() => router.back()}
-                className="absolute top-4 right-4 text-gray-600 hover:text-gray-800 transition-colors"
+                className="cursor-pointer absolute top-4 right-4 text-gray-600 hover:text-gray-800 transition-colors"
                 aria-label="بازگشت"
             >
                 <FiArrowRight className="text-2xl" />
@@ -147,7 +147,7 @@ export default function OtpPage() {
                     <button
                         type="button"
                         onClick={() => router.push("/auth")}
-                        className="text-main-blue hover:underline"
+                        className="cursor-pointer text-main-blue hover:underline"
                     >
                         ویرایش
                     </button>
@@ -180,7 +180,7 @@ export default function OtpPage() {
                         type="button"
                         onClick={handleResend}
                         disabled={isSendingOtp}
-                        className="text-main-blue text-xs hover:underline"
+                        className="cursor-pointer text-main-blue text-xs hover:underline"
                     >
                         ارسال مجدد کد
                     </button>

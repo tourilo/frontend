@@ -98,7 +98,7 @@ export default function TourCard({ tour }: Props) {
                         aria-label="پسندیدن"
                         aria-pressed={liked}
                         disabled={toggleMut.isPending}
-                        className="absolute top-2 left-2 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-main-orange shadow hover:bg-white disabled:opacity-70"
+                        className="cursor-pointer absolute top-2 left-2 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-main-orange shadow hover:bg-white disabled:opacity-70"
                     >
                         {liked ? <AiFillHeart className="text-[18px]" /> : <AiOutlineHeart className="text-[18px]" />}
                     </button>

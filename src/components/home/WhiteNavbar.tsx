@@ -2,7 +2,7 @@
 "use client";
 
 import React, {useState} from "react";
-import {Button, Drawer} from "antd";
+import {Badge, Button, Drawer} from "antd";
 import Link from "next/link";
 import {MdMenu} from "react-icons/md";
 import {usePathname, useRouter} from "next/navigation";
@@ -11,6 +11,8 @@ import {useAuthStore} from "@/store/authStore";
 import UserDropdown from "@/components/dashboard/user/UserDropdown";
 import ManagerDropdown from "@/components/dashboard/manager/ManagerDropdown";
 import AdminDropdown from "@/components/dashboard/admin/AdminDropdown";
+import {FiBell} from "react-icons/fi";
+import {useUnreadCount} from "@/hooks/notifications/useNotifications";
 
 const links = [
     {href: "/", label: "صفحه اصلی"},
@@ -32,7 +34,8 @@ export default function WhiteNavbar() {
         `py-2 flex items-center gap-2 ${
             pathname === href ? "border-b-1 border-white" : ""
         }`;
-
+    const { data: unreadData } = useUnreadCount(!!user);
+    const unreadCount = unreadData?.count ?? 0;
     return (
         <nav className="absolute inset-x-0 top-0 z-50 h-16 px-5 lg:px-20 text-white">
             <div className="flex h-full flex-row-reverse items-center justify-between md:flex-row">
@@ -52,11 +55,41 @@ export default function WhiteNavbar() {
                     <div>
                         {user ? (
                             user?.role === "manager" ? (
-                                <ManagerDropdown />
+                                <div className="flex gap-3">
+                                    <Link
+                                        href={"/dashboard/manager/notifications"}
+                                        className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue"
+                                    >
+                                        <Badge count={unreadCount} overflowCount={99} showZero={false} size="small" offset={[-3, 3]}>
+                                            <FiBell className="text-white hover:text-gray-200" size={20} />
+                                        </Badge>
+                                    </Link>
+                                    <ManagerDropdown />
+                                </div>
                             ) : user?.role === "admin" ? (
-                                <AdminDropdown />
+                                <div className="flex gap-4">
+                                    <Link
+                                        href={"/dashboard/admin/notifications"}
+                                        className="flex !text-gray-700 cursor-pointer items-center gap-3 hover:!text-main-blue"
+                                    >
+                                        <Badge count={unreadCount} overflowCount={99} showZero={false} size="small" offset={[-3, 3]}>
+                                            <FiBell className="text-white hover:text-gray-200" size={20} />
+                                        </Badge>
+                                    </Link>
+                                    <AdminDropdown />
+                                </div>
                             ) : (
-                                <UserDropdown />
+                                <div className="flex gap-4">
+                                    <Link
+                                        href={"/dashboard/user/notifications"}
+                                        className="flex !text-gray-600 cursor-pointer items-center gap-3 hover:!text-main-blue"
+                                    >
+                                        <Badge count={unreadCount} overflowCount={99} showZero={false} size="small" offset={[-3, 3]}>
+                                            <FiBell className="text-white hover:text-gray-200" size={20} />
+                                        </Badge>
+                                    </Link>
+                                    <UserDropdown />
+                                </div>
                             )
                         ) : (
                             <Button
@@ -69,7 +102,7 @@ export default function WhiteNavbar() {
                             </Button>
                         )}
                     </div>
-                    <button onClick={() => setOpen(true)} className="block text-2xl md:hidden">
+                    <button onClick={() => setOpen(true)} className="cursor-pointer block text-2xl md:hidden">
                         <MdMenu/>
                     </button>
 

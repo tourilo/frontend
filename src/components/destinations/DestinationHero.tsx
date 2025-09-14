@@ -80,7 +80,7 @@ export default function DestinationHero({ destination }: { destination: Destinat
                                     <button
                                         key={`${src}-${i}`}
                                         type="button"
-                                        className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-gray-200"
+                                        className="cursor-pointer relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-gray-200"
                                         onClick={() => handleOpenLightbox(i + 1)} // اسلاید متناظر
                                         aria-label="نمایش گالری"
                                     >
@@ -101,7 +101,7 @@ export default function DestinationHero({ destination }: { destination: Destinat
                             <button
                                 type="button"
                                 onClick={() => handleOpenLightbox(0)}
-                                className="md:ml-auto w-full md:w-auto flex shrink-0 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
+                                className="cursor-pointer md:ml-auto w-full md:w-auto flex shrink-0 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
                             >
                                 <FiMoreHorizontal className="text-lg" />
                                 مشاهده بیشتر

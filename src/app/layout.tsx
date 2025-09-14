@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import { Providers } from "@/components/Providers";
 import "../styles/globals.css";
 import { iranYekanX, modam, robotoCondensed } from "@/utils/fonts";
-import BottomNav from "@/components/mobile/BottomNav";
 import Script from "next/script";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -65,10 +64,7 @@ export default function RootLayout({
             {`!function(){var i="mxsTQg",a=window,d=document;function g(){var g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino_"+i);g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}"complete"===d.readyState?g():a.attachEvent?a.attachEvent("onload",g):a.addEventListener("load",g,!1);}();`}
         </Script>
         <Providers>
-            <div className="mb-16 md:mb-0">
-                {children}
-                <BottomNav />
-            </div>
+            {children}
         </Providers>
         </body>
         </html>

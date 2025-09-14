@@ -139,6 +139,7 @@ export default function TourHero({ tour }: { tour: Tour }) {
 
                     {/* امتیازدهی */}
                     <div className="mt-4 flex flex-col gap-2 rounded-xl border border-gray-100 bg-white px-3 py-2">
+                        <span className="text-[0.8rem] text-gray-600 "> امتیاز خود را ثبت کنید</span>
                         <div className="flex items-center gap-3">
                             <Tooltip
                                 title={
@@ -169,7 +170,7 @@ export default function TourHero({ tour }: { tour: Tour }) {
                                 </Button>
                             ) : (
                                 <div className="text-xs text-gray-500">
-                                    {loadingRating ? "…" : myRate ? `امتیاز شما: ${myRate}` : "امتیاز خود را ثبت کنید"}
+                                    {loadingRating ? "…" : myRate ? `امتیاز شما: ${myRate}` : ""}
                                 </div>
                             )}
                         </div>
@@ -235,7 +236,7 @@ export default function TourHero({ tour }: { tour: Tour }) {
                                     <button
                                         key={`${src}-${i}`}
                                         type="button"
-                                        className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-gray-200"
+                                        className="cursor-pointer relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-gray-200"
                                         onClick={() => handleOpenLightbox(i + 1)} // اسلاید متناظر را باز کن
                                         aria-label="نمایش گالری"
                                     >
@@ -249,7 +250,7 @@ export default function TourHero({ tour }: { tour: Tour }) {
                             <button
                                 type="button"
                                 onClick={() => handleOpenLightbox(0)}
-                                className="md:ml-auto w-full md:w-auto flex shrink-0 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
+                                className="cursor-pointer md:ml-auto w-full md:w-auto flex shrink-0 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
                             >
                                 <FiMoreHorizontal className="text-lg" />
                                 مشاهده بیشتر
