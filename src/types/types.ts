@@ -540,6 +540,9 @@ export interface Tour {
     price?: string | number;
 
     is_liked?: boolean;
+
+    button_link?:string;
+    button_name?:string;
 }
 
 // ایجاد/ویرایش

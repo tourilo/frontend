@@ -85,3 +85,16 @@ body {
   border: 1px solid #0c8af8;
   box-shadow: 0 0 10px 2px #0074d9;
 }
+
+.ant-input-otp-ltr .ant-input-otp {
+  display: flex !important;
+  flex-direction: row !important;
+  direction: ltr !important;
+}
+.ant-input-otp-ltr .ant-input-otp input {
+  direction: ltr !important;
+  text-align: center !important;
+}
+.ant-input-otp-ltr .ant-otp-rtl{
+  direction: ltr !important;
+}

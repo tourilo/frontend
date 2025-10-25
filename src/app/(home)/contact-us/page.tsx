@@ -6,6 +6,7 @@ import HeadOffice from "@/components/home/contactUs/HeadOffice";
 import {GetPageSectionsResponse, PageSection} from "@/types/types";
 import {getPageSectionsSSR} from "@/api/pageSection/pageSectionService";
 
+export const revalidate = 300;
 
 export default async function ContactUs() {
     let sections: Record<string, unknown> = {};

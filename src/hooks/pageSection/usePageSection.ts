@@ -1,3 +1,4 @@
+//src/hooks/pageSection/usePageSection.ts
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -39,8 +40,23 @@ export function useUpdatePageSection(id: string) {
     const qc = useQueryClient();
     return useMutation<PageSection, Error, UpdatePageSectionPayload>({
         mutationFn: (payload) => updatePageSection(id, payload),
-        onSuccess: () => {
+        onSuccess: async (data, payload) => {
             qc.invalidateQueries({ queryKey: ["page-sections"] });
+            const titleFromResponse = (data as PageSection)?.title;
+            const titleFromPayload = (payload as UpdatePageSectionPayload)?.title;
+            const title = titleFromResponse ?? titleFromPayload ?? undefined;
+
+            try {
+                await fetch("/api/revalidate/page-sections", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    credentials: "include",
+                    body: JSON.stringify({ title }),
+                });
+            } catch {
+            }
         },
     });
 }

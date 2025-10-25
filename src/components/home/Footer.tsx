@@ -12,8 +12,9 @@ import { getPageSectionsSSR } from "@/api/pageSection/pageSectionService";
 import type { GetPageSectionsResponse, PageSection } from "@/types/types";
 import {FaXTwitter} from "react-icons/fa6";
 
+
 export default async function SiteFooter() {
-    // --- Fetch sections (SSR, public) ---
+
     let sections: Record<string, unknown> = {};
     try {
         const res: GetPageSectionsResponse = await getPageSectionsSSR({
@@ -24,7 +25,6 @@ export default async function SiteFooter() {
         const item: PageSection | undefined = res.content?.[0];
         sections = (item?.sections ?? {}) as Record<string, unknown>;
     } catch {
-        // ignore, fall back to defaults below
     }
 
     // --- Safe helpers ---

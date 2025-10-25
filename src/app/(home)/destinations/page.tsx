@@ -4,7 +4,7 @@ import PopularDestinations from "@/components/home/destinations/PopularDestinati
 import TourGridWithPagination from "@/components/home/destinations/TourGridWithPagination";
 import {GetPageSectionsResponse, PageSection} from "@/types/types";
 import {getPageSectionsSSR} from "@/api/pageSection/pageSectionService";
-
+import DestinationText from "@/components/home/destinations/DestinationText";
 
 export default async function Destinations() {
     let sections: Record<string, unknown> = {};
@@ -18,12 +18,13 @@ export default async function Destinations() {
         sections = (item?.sections ?? {}) as Record<string, unknown>;
     } catch {
     }
-
+    console.log(sections)
     return (
         <div className="">
             <WhiteNavbar/>
             <HeroDestinations data={sections?.introduction}/>
             <TourGridWithPagination pageSize={8}/>
+            <DestinationText data={sections?.destination_text}/>
             <PopularDestinations data={sections?.best_destination}/>
         </div>
     );

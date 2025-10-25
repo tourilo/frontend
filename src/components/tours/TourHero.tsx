@@ -175,14 +175,24 @@ export default function TourHero({ tour }: { tour: Tour }) {
                             )}
                         </div>
                     </div>
-
+                    <div>
+                        {tour.button_name && tour.button_link && (
+                            <div className="w-1/2 mt-3">
+                                <Button
+                                    type="primary"
+                                    className="!w-full"
+                                    href={tour.button_link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {tour.button_name}
+                                </Button>
+                            </div>
+                        )}
+                    </div>
                     {/* کارت‌های خلاصه */}
                     <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                        <SummaryCard title="تاریخ رفت">
-              <span className="inline-flex items-center gap-1">
-                <BsCalendar4 className="text-main-orange text-[0.95rem]" />
-                  {dateFa}
-              </span>
+                        <SummaryCard title="تاریخ رفت"><span className="inline-flex items-center gap-1"><BsCalendar4 className="text-main-orange text-[0.95rem]" />{dateFa}</span>
                         </SummaryCard>
 
                         <SummaryCard title="مدت زمان سفر">{durationText}</SummaryCard>
@@ -227,10 +237,10 @@ export default function TourHero({ tour }: { tour: Tour }) {
                         <div className="relative -mx-4 md:mx-0">
                             <div className="flex items-center gap-2 overflow-x-auto px-4 md:px-0 min-w-0 scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none]">
                                 <style jsx>{`
-                  div::-webkit-scrollbar {
-                    display: none;
-                  }
-                `}</style>
+                                  div::-webkit-scrollbar {
+                                    display: none;
+                                  }
+                                `}</style>
 
                                 {images.slice(1, 6).map((src, i) => (
                                     <button

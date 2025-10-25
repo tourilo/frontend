@@ -1,3 +1,4 @@
+//src/api/pageSection/pageSectionService.ts
 import apiClient from "@/lib/apiClient";
 import type {
     PageSection,
@@ -6,6 +7,7 @@ import type {
     CreatePageSectionPayload,
     UpdatePageSectionPayload,
 } from "@/types/types";
+import {pageSectionsTag} from "@/utils/tags";
 
 
 export const getPageSections = async (
@@ -35,8 +37,7 @@ export const updatePageSection = async (
 export async function getPageSectionsSSR(
     params: PageSectionListQuery
 ): Promise<GetPageSectionsResponse> {
-    const base = process.env.NEXT_PUBLIC_BACKEND_URL
-
+    const base = process.env.NEXT_PUBLIC_BACKEND_URL!;
     const qs = new URLSearchParams({
         ...(params.title ? { title: params.title } : {}),
         page: String(params.page ?? 1),
@@ -44,8 +45,10 @@ export async function getPageSectionsSSR(
     }).toString();
 
     const res = await fetch(`${base}/page-section?${qs}`, {
-        headers: { "Content-Type": "application/json" },
+        headers: { Accept: 'application/json' },
+        next: { tags: [pageSectionsTag(params.title)] },
     });
+
     if (!res.ok) throw new Error(`Failed to fetch page sections: ${res.status}`);
     return (await res.json()) as GetPageSectionsResponse;
 }

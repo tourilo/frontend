@@ -103,6 +103,9 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
             category: initial?.category ?? "",
             price: initial?.price ?? undefined,
             tour_category: initial?.tour_category ?? undefined,
+            // این دو فیلد جدید اضافه شدند
+            button_link: initial?.button_link ?? "",
+            button_name: initial?.button_name ?? "",
         };
 
         const initialFormValues: Partial<CreateTourDto & UpdateTourDto> = {
@@ -250,7 +253,11 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
                     <Input placeholder="مثلاً: تور مصر؛ جادوی نیل و شکوه تاریخ" />
                 </Form.Item>
 
-                <Form.Item name="description" label="توضیحات">
+                <Form.Item
+                    name="description"
+                    label="توضیحات"
+                    rules={[{ required: true, message: "توضیحات را وارد کنید" }]}
+                >
                     <Input.TextArea rows={4} placeholder="توضیح کوتاه درباره تور…" />
                 </Form.Item>
 
@@ -264,7 +271,11 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <Form.Item name="start_date" label="تاریخ شروع">
+                    <Form.Item
+                        name="start_date"
+                        label="تاریخ شروع"
+                        rules={[{ required: true, message: "تاریخ شروع را انتخاب کنید" }]}
+                    >
                         <PersianDateTimePicker />
                     </Form.Item>
                     <Form.Item name="enabled" label="فعال؟" valuePropName="checked">
@@ -273,10 +284,18 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <Form.Item name="duration_days" label="تعداد روز">
+                    <Form.Item
+                        name="duration_days"
+                        label="تعداد روز"
+                        rules={[{ required: true, message: "تعداد روز را وارد کنید" }]}
+                    >
                         <InputNumber className="w-full" min={0} />
                     </Form.Item>
-                    <Form.Item name="duration_nights" label="تعداد شب">
+                    <Form.Item
+                        name="duration_nights"
+                        label="تعداد شب"
+                        rules={[{ required: true, message: "تعداد شب را وارد کنید" }]}
+                    >
                         <InputNumber className="w-full" min={0} />
                     </Form.Item>
                     <Form.Item name="group_size" label="اندازه گروه">
@@ -285,14 +304,22 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <Form.Item name="category" label="دسته‌بندی (نمایشی)">
+                    <Form.Item
+                        name="category"
+                        label="دسته‌بندی (نمایشی)"
+                        rules={[{ required: true, message: "دسته‌بندی را انتخاب کنید" }]}
+                    >
                         <Select
                             placeholder="انتخاب دسته‌بندی"
                             options={CATEGORY_LABELS.map((l) => ({ value: l, label: l }))}
                         />
                     </Form.Item>
 
-                    <Form.Item name="tour_category" label="نوع تور (API)">
+                    <Form.Item
+                        name="tour_category"
+                        label="نوع تور (API)"
+                        rules={[{ required: true, message: "نوع تور را انتخاب کنید" }]}
+                    >
                         <Select
                             placeholder="انتخاب نوع تور"
                             options={TOUR_CATEGORY_OPTIONS}
@@ -340,8 +367,18 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
                     <Input placeholder="مثلاً: مناسب برای عموم…" />
                 </Form.Item>
 
+                {/* فیلدهای جدید دکمه */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <Form.Item name="button_name" label="متن دکمه">
+                        <Input placeholder="مثلاً: ثبت نام / اطلاعات بیشتر" />
+                    </Form.Item>
+                    <Form.Item name="button_link" label="لینک دکمه">
+                        <Input placeholder="مثلاً: https://example.com" />
+                    </Form.Item>
+                </div>
+
                 {/* آپلودها */}
-                <Form.Item label="تصویر اصلی">
+                <Form.Item label="تصویر اصلی" required>
                     <Upload {...mainUploadProps}>
                         {fileListMain.length >= 1 ? null : (
                             <div>
@@ -350,9 +387,15 @@ export default function TourModal({ open, onClose, initial, onSaved }: Props) {
                             </div>
                         )}
                     </Upload>
-                    <Form.Item name="main_image_url" noStyle>
-                        <Input type="hidden" />
-                    </Form.Item>
+                </Form.Item>
+
+                {/* main_image_url به صورت پنهان ولی اجباری */}
+                <Form.Item
+                    name="main_image_url"
+                    rules={[{ required: true, message: "تصویر اصلی را بارگذاری کنید" }]}
+                    style={{ display: "none" }}
+                >
+                    <Input type="hidden" />
                 </Form.Item>
 
                 <Form.Item label="گالری تصاویر">

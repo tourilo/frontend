@@ -1,17 +1,17 @@
 // app/(auth)/otp/page.tsx
 "use client";
 
-import { Button, Input } from "antd";
+import {Button, Input} from "antd";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { FiArrowRight } from "react-icons/fi";
+import {useRouter, useSearchParams} from "next/navigation";
+import {FiArrowRight} from "react-icons/fi";
 import {useEffect, useState} from "react";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
+import {Controller, useForm} from "react-hook-form";
+import {yupResolver} from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { toastError, toastSuccess } from "@/utils/toast";
-import { useSendOtp } from "@/hooks/users/useUser";
+import {toastError, toastSuccess} from "@/utils/toast";
+import {useSendOtp} from "@/hooks/users/useUser";
 import {useAuthStore} from "@/store/authStore";
 import {useLoginOtp} from "@/hooks/auth/useAuth";
 
@@ -54,14 +54,14 @@ export default function OtpPage() {
         control,
         handleSubmit,
         watch,
-        formState: { errors },
+        formState: {errors},
     } = useForm<FormValues>({
-        defaultValues: { code: "" },
+        defaultValues: {code: ""},
         resolver: yupResolver(schema),
     });
 
     const handleResend = () => {
-        sendOtp({ username: phone })
+        sendOtp({username: phone})
             .then(() => {
                 toastSuccess("کد جدید ارسال شد");
                 setSeconds(120);
@@ -72,7 +72,7 @@ export default function OtpPage() {
 
     const onSubmit = async (data: FormValues) => {
         try {
-            await loginOtp({ username: phone, otp: data.code });
+            await loginOtp({username: phone, otp: data.code});
             setHasLoggedIn(true);
         } catch {
         }
@@ -80,7 +80,7 @@ export default function OtpPage() {
 
     useEffect(() => {
         if (!hasLoggedIn) return;
-        if (!user?.role)   return;
+        if (!user?.role) return;
         if (mode === "login") {
             switch (user.role) {
                 case "admin":
@@ -100,19 +100,19 @@ export default function OtpPage() {
     const codeValue = watch("code");
 
     return (
-        <div className="relative sm:border-1 sm:border-gray-400/40 rounded-2xl bg-white flex flex-col items-center justify-center sm:px-20 sm:py-22">
-
+        <div
+            className="relative sm:border-1 sm:border-gray-400/40 rounded-2xl bg-white flex flex-col items-center justify-center sm:px-20 sm:py-22">
             <button
                 onClick={() => router.back()}
                 className="cursor-pointer absolute top-4 right-4 text-gray-600 hover:text-gray-800 transition-colors"
                 aria-label="بازگشت"
             >
-                <FiArrowRight className="text-2xl" />
+                <FiArrowRight className="text-2xl"/>
             </button>
 
 
             <div className="mb-12 flex flex-col items-center">
-                <Image src="/logo.svg" alt="Company Logo" width={150} height={150} />
+                <Image src="/logo.svg" alt="Company Logo" width={150} height={150}/>
             </div>
 
             <h4 className="mb-2 text-lg font-bold">کد تأیید را وارد کنید</h4>
@@ -127,14 +127,17 @@ export default function OtpPage() {
                 <Controller
                     name="code"
                     control={control}
-                    render={({ field }) => (
-                        <Input.OTP
-                            {...field}
-                            length={5}
-                            size="large"
-                            dir="ltr"
-                            status={errors.code ? "error" : undefined}
-                        />
+                    render={({field}) => (
+                        <div className="flex justify-center">
+                            <div className="ant-input-otp-ltr">
+                                <Input.OTP
+                                    {...field}
+                                    length={5}
+                                    size="large"
+                                    status={errors.code ? "error" : undefined}
+                                />
+                            </div>
+                        </div>
                     )}
                 />
                 {errors.code && (
@@ -166,11 +169,11 @@ export default function OtpPage() {
 
                 {seconds > 0 ? (
                     <p className="text-gray-500 text-xs">
-                        {Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 }).format(
+                        {Intl.NumberFormat("fa-IR", {minimumIntegerDigits: 2}).format(
                             Math.floor(seconds / 60)
                         )}
                         :
-                        {Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 }).format(
+                        {Intl.NumberFormat("fa-IR", {minimumIntegerDigits: 2}).format(
                             seconds % 60
                         )}{" "}
                         مانده تا دریافت مجدد کد

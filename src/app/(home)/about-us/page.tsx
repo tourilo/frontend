@@ -7,6 +7,7 @@ import {GetPageSectionsResponse, PageSection} from "@/types/types";
 import {getPageSectionsSSR} from "@/api/pageSection/pageSectionService";
 
 
+
 export default async function AboutUs() {
     let sections: Record<string, unknown> = {};
     try {
