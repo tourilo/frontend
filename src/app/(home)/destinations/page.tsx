@@ -18,7 +18,6 @@ export default async function Destinations() {
         sections = (item?.sections ?? {}) as Record<string, unknown>;
     } catch {
     }
-    console.log(sections)
     return (
         <div className="">
             <WhiteNavbar/>

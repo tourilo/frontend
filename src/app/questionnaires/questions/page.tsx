@@ -93,7 +93,7 @@ export default function QuestionsPage() {
             case "numeric":
                 return typeof val === "number";
             case "range":
-                return typeof val === "number"; // یک درجه از طیف انتخاب می‌شود
+                return typeof val === "number";
             case "string":
                 return typeof val === "string" && val.trim().length > 0;
             case "date":
@@ -316,6 +316,48 @@ export default function QuestionsPage() {
         }
     };
 
+    const renderText = (q: TQuestion) => {
+        switch (q.question_type) {
+            case "single_choice": {
+                return (
+                    <p className="mt-2 text-gray-400 text-[13px]">یک گزینه را انتخاب کن.</p>
+                );
+            }
+
+            case "multiple_choice": {
+                return (
+                    <p className="mt-2 text-gray-400 text-[13px]">یک یا چند گزینه را انتخاب کن.</p>
+                );
+            }
+
+            case "numeric": {
+                return (
+                    <p className="mt-2 text-gray-400 text-[13px]">یک مقدار عددی وارد کن</p>
+                );
+            }
+
+            case "range": {
+                return (
+                    <p className="mt-2 text-gray-400 text-[13px]">یک گزینه را انتخاب کن.</p>
+                );
+            }
+
+            case "string": {
+                return (
+                    <p className="mt-2 text-gray-400 text-[13px]">یک مقدار متنی وارد کنید</p>
+                );
+            }
+
+            case "date": {
+                return (
+                    <p className="mt-2 text-gray-400 text-[13px]">تاریخ را وارد کنید</p>
+                );
+            }
+
+            default:
+                return null;
+        }
+    };
     // --- رندر ---
     if (isExamLoading || isLatestLoading) {
         return (
@@ -350,7 +392,8 @@ export default function QuestionsPage() {
                 <div className="mt-6 md:mt-10 text-center">
                     <div className="text-sm text-blue-600 font-bold">سوال {toFa(current + 1)}</div>
                     <h1 className="mt-2 text-[18px] md:text-[22px] font-extrabold leading-9">{q.question_title}</h1>
-                    <p className="mt-2 text-gray-400 text-[13px]">یک گزینه را انتخاب کن.</p>
+                    {renderText(q)}
+
                 </div>
 
                 {/* ورودی‌ها */}
