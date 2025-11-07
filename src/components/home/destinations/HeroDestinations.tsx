@@ -118,8 +118,8 @@ export default function HeroDestinations({ data }: HeroDestinationsProps) {
 
     return (
         <section className="relative isolate">
-            <div className="relative flex h-[350px] md:h-[500px] items-center justify-center overflow-hidden rounded-b-3xl bg-[url('/destBg.jpg')] bg-no-repeat md:bg-cover bg-center">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#157eff]/50 to-[#0080ff]/90 sm:from-[#0080ff]/30 sm:to-[#0080ff]/90" />
+            <div className="relative flex h-[350px] md:h-[500px] items-center justify-center overflow-hidden rounded-b-3xl bg-[url('/destBg1.jpg')] bg-no-repeat md:bg-cover bg-center">
+                {/*<div className="absolute inset-0 bg-gradient-to-r from-[#157eff]/50 to-[#0080ff]/90 sm:from-[#0080ff]/30 sm:to-[#0080ff]/90" />*/}
                 <div className="relative z-10 flex w-full max-w-3xl items-center justify-center px-6 text-white gap-3 md:gap-0">
                     <h2 className="font-modam text-3xl md:text-5xl font-bold">{titlePart1}</h2>
                 </div>
