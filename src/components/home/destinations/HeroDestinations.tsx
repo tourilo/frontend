@@ -66,18 +66,16 @@ export default function HeroDestinations({ data }: HeroDestinationsProps) {
 
     const intro = isRecord(data) ? data : {};
     const titlePart1 = getStr(intro, "introduce_title_part_1", "برترین");
-    const titlePart2 = getStr(intro, "introduce_title_part_2", "مقاصد ایران");
+    // const titlePart2 = getStr(intro, "introduce_title_part_2", "مقاصد ایران");
 
     const buildUrl = useMemo(
         () => (nextTitle: string, nextCategoryId: string) => {
             const params = new URLSearchParams(sp?.toString());
 
-            // title
             const t = nextTitle.trim();
             if (t) params.set("title", t);
             else params.delete("title");
 
-            // category → با برچسب فارسی
             const label = labelFromId(nextCategoryId);
             if (nextCategoryId && nextCategoryId !== "all" && label) {
                 params.set("category", label);
@@ -85,7 +83,6 @@ export default function HeroDestinations({ data }: HeroDestinationsProps) {
                 params.delete("category");
             }
 
-            // وقتی فیلتر عوض شد، page ریست بشه
             params.delete("page");
 
             const qs = params.toString();
@@ -121,11 +118,10 @@ export default function HeroDestinations({ data }: HeroDestinationsProps) {
 
     return (
         <section className="relative isolate">
-            <div className="relative flex h-[350px] md:h-[500px] items-center justify-center overflow-hidden rounded-b-3xl bg-[url('/airplaneBg.png')] bg-no-repeat md:bg-cover bg-center">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#157eff]/40 to-[#0080ff]/90 sm:from-[#157eff]/10 sm:to-[#0080ff]/80" />
-                <div className="relative z-10 flex w-full max-w-3xl items-center justify-center sm:justify-between px-6 text-white gap-3 md:gap-0">
-                    <h2 className="font-modam text-4xl font-bold">{titlePart1}</h2>
-                    <h1 className="font-modam text-4xl font-bold">{titlePart2}</h1>
+            <div className="relative flex h-[350px] md:h-[500px] items-center justify-center overflow-hidden rounded-b-3xl bg-[url('/destBg.jpg')] bg-no-repeat md:bg-cover bg-center">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#157eff]/50 to-[#0080ff]/90 sm:from-[#0080ff]/30 sm:to-[#0080ff]/90" />
+                <div className="relative z-10 flex w-full max-w-3xl items-center justify-center px-6 text-white gap-3 md:gap-0">
+                    <h2 className="font-modam text-3xl md:text-5xl font-bold">{titlePart1}</h2>
                 </div>
             </div>
 
