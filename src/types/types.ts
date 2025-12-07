@@ -600,18 +600,42 @@ export type GetFavoritesParams = {
 };
 
 
+export type GptModel =
+    | "o3"
+    | "o1"
+    | "gpt-4.1"
+    | "gpt-4.1-mini"
+    | "gpt-4o"
+    | "gpt-4o-mini"
+    | "gpt-5.1"
+    | "gpt-5.1-mini";
+
+export const GPT_MODEL_OPTIONS: { value: GptModel; label: string }[] = [
+    { value: "o3", label: "OpenAI o3 (Default)" },
+    { value: "o1", label: "OpenAI o1" },
+    { value: "gpt-4.1", label: "GPT-4.1" },
+    { value: "gpt-4.1-mini", label: "GPT-4.1 Mini" },
+    { value: "gpt-4o", label: "GPT-4o" },
+    { value: "gpt-4o-mini", label: "GPT-4o Mini" },
+    { value: "gpt-5.1", label: "GPT-5.1" },
+    { value: "gpt-5.1-mini", label: "GPT-5.1 Mini" },
+];
+
 export interface Prompt {
     id: string;
     text: string;
+    gpt_model?: GptModel | null;
     user_id?: string | null;
     created_at?: string; // ISO
 }
 
 export interface CreatePromptDto {
     text: string;
+    gpt_model?: GptModel;
 }
 export interface UpdatePromptDto {
     text: string;
+    gpt_model?: GptModel;
 }
 
 export interface GetPromptsParams {
